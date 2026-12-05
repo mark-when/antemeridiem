@@ -1,0 +1,14 @@
+diff --git a/node_modules/@retronav/ixora/dist/plugins/heading.js b/node_modules/@retronav/ixora/dist/plugins/heading.js
+index fedd2e2..e009939 100644
+--- a/node_modules/@retronav/ixora/dist/plugins/heading.js
++++ b/node_modules/@retronav/ixora/dist/plugins/heading.js
+@@ -45,7 +45,8 @@ class HideHeaderMarkPlugin {
+         if (type.name === "HeaderMark" && // Setext heading's horizontal lines are not hidden.
+         /[#]/.test(view.state.sliceDoc(from, to))) {
+           const dec = Decoration.replace({});
+-          widgets.push(dec.range(from, to + 1));
++          const hideTo = Math.min(to + 1, line.to);
++          widgets.push(dec.range(from, hideTo));
+         }
+       }
+     });

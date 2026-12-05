@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm exec -- patch-package
+      - name: Prepare local assets
+        run: npm run prepare:assets:local
+      - name: Type-check, unit tests, Electron tests, and local web build
+        run: |
+          npm run type-check
+          npm run test:unit -- --run
+          npm run check:electron
+          npm run build:local
+      - name: Run local browser tests
+        run: |
+          npx playwright install chromium
+          npm run test:local -- --workers=1
+      - name: Package and smoke-test unsigned local desktop app
+        run: |
+          npm run package:electron:local
+          npm run test:desktop:local
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-test-results
+          path: test-results/

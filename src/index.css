@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+@source './';
+@import "@nuxt/ui";
+
+@config '../tailwind.config.js';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+html, body {
+  height: calc(var(--vh, 1vh) * 100);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: none;
+  --titlebar-height: auto;
+
+  --theme-primary-50: #f4f9f4;
+  --theme-primary-100: #e8f1e7;
+  --theme-primary-200: #cfe3cf;
+  --theme-primary-300: #a9cca9;
+  --theme-primary-400: #7cad7b;
+  --theme-primary-500: #598f58;
+  --theme-primary-600: #467445;
+  --theme-primary-700: #375a37;
+  --theme-primary-800: #304b30;
+  --theme-primary-900: #293e29;
+  --theme-primary-950: #132013;
+  --ink-mde-indent-marker-border: #d4d4d8;
+}
+
+@media (min-width: 48rem) {
+  html,
+  body {
+    --titlebar-height: env(titlebar-area-height, 40px);
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --ink-mde-indent-marker-border: #424447;
+}
+
+.system-ui {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+}
+.noScrollBar::-webkit-scrollbar {
+  display: none;
+}
+
+.noScrollBar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;
+}
+
+html:not(.electron) button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-app-region: no-drag;
+  user-select: none;
+  cursor: pointer;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-app-region: no-drag;
+  user-select: none;
+}
+
+button:focus-visible {
+  outline: none;
+}
+
+label {
+  user-select: none;
+}
+
+.safeBottomPadding {
+  padding-bottom: var(--safeBottomPaddingOverride, env(safe-area-inset-bottom, 0));
+}
+
+.draggable {
+  -webkit-app-region: drag;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+[data-reka-popper-content-wrapper] {
+  z-index: 20 !important;
+}
+
+@font-face {
+  font-family: "iA-Mono";
+  src: url("/_fonts/iAWriterMonoS-Regular.woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "iA-Mono";
+  src: url("/_fonts/iAWriterMonoS-Bold.woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "iA-Mono";
+  src: url("/_fonts/iAWriterMonoS-Italic.woff2");
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "iA-Mono";
+  src: url("/_fonts/iAWriterMonoS-BoldItalic.woff2");
+  font-weight: bold;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "iA-Duo";
+  src: url("/_fonts/iAWriterDuoS-Regular.woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "iA-Duo";
+  src: url("/_fonts/iAWriterDuoS-Bold.woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "iA-Duo";
+  src: url("/_fonts/iAWriterDuoS-Italic.woff2");
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "iA-Duo";
+  src: url("/_fonts/iAWriterDuoS-BoldItalic.woff2");
+  font-weight: bold;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "iA-Quattro";
+  src: url("/_fonts/iAWriterQuattroS-Regular.woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "iA-Quattro";
+  src: url("/_fonts/iAWriterQuattroS-Bold.woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "iA-Quattro";
+  src: url("/_fonts/iAWriterQuattroS-Italic.woff2");
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "iA-Quattro";
+  src: url("/_fonts/iAWriterQuattroS-BoldItalic.woff2");
+  font-weight: bold;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Virgil';
+  src: url("https://excalidraw.com/Virgil.woff2");
+}

@@ -1,0 +1,26 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": [
+    "env.d.ts",
+    "shims.d.ts",
+    "src/**/*",
+    "src/**/*.vue",
+    "products/**/*.ts",
+    "products/**/*.vue"
+  ],
+  "exclude": ["src/**/__tests__/*"],
+  "compilerOptions": {
+    "composite": true,
+    "baseUrl": ".",
+    "noUncheckedIndexedAccess": false,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@codemirror/state": ["./node_modules/@codemirror/state/dist/index.d.ts"],
+      "@codemirror/view": ["./node_modules/@codemirror/view/dist/index.d.ts"],
+      "@markwhen/parser": ["./node_modules/@markwhen/parser/lib/index.d.ts"],
+      "#build/ui": ["./node_modules/.nuxt-ui/ui"]
+    },
+    "types": ["vite-plugin-pwa/vue"],
+    "ignoreDeprecations": "5.0"
+  }
+}

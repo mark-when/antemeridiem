@@ -1,0 +1,5 @@
+export const SETTINGS_ACCOUNT_INDEX = 0;
+export const SETTINGS_APPEARANCE_INDEX = 1;
+export const SETTINGS_APPS_INDEX = 2;
+export const SETTINGS_EDITOR_INDEX = 3;
+export const SETTINGS_DEVELOPER_INDEX = 4;

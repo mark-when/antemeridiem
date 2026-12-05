@@ -1,0 +1,30 @@
+{
+  "files": [
+    "favicon.ico",
+    "favicon.svg",
+    "apple-touch-icon.png",
+    "logo.svg",
+    "logo3.svg",
+    "pwa-192x192.png",
+    "pwa-512x512.png",
+    "maskable_icon.png",
+    "icons/icon.ico",
+    "icons/icon.icns",
+    "images/example.png",
+    "images/screenshot.png",
+    "images/twitter.png",
+    "_fonts/OFL.txt",
+    "_fonts/iAWriterDuoS-Bold.woff2",
+    "_fonts/iAWriterDuoS-BoldItalic.woff2",
+    "_fonts/iAWriterDuoS-Italic.woff2",
+    "_fonts/iAWriterDuoS-Regular.woff2",
+    "_fonts/iAWriterMonoS-Bold.woff2",
+    "_fonts/iAWriterMonoS-BoldItalic.woff2",
+    "_fonts/iAWriterMonoS-Italic.woff2",
+    "_fonts/iAWriterMonoS-Regular.woff2",
+    "_fonts/iAWriterQuattroS-Bold.woff2",
+    "_fonts/iAWriterQuattroS-BoldItalic.woff2",
+    "_fonts/iAWriterQuattroS-Italic.woff2",
+    "_fonts/iAWriterQuattroS-Regular.woff2"
+  ]
+}

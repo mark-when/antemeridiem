@@ -1,0 +1,16 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.lib.json",
+  "include": [
+    "vite.config.*",
+    "vitest.config.*",
+    "cypress.config.*",
+    "forge.config.*",
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "types": ["node"],
+    "ignoreDeprecations": "5.0",
+    "moduleResolution": "nodenext",
+    "module": "NodeNext"
+  }
+}

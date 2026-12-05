@@ -1,0 +1,82 @@
+diff --git a/node_modules/reka-ui/dist/Tooltip/TooltipContentHoverable.js b/node_modules/reka-ui/dist/Tooltip/TooltipContentHoverable.js
+index 95b2bb0..7a65b3d 100644
+--- a/node_modules/reka-ui/dist/Tooltip/TooltipContentHoverable.js
++++ b/node_modules/reka-ui/dist/Tooltip/TooltipContentHoverable.js
+@@ -4,7 +4,7 @@ import { useGraceArea } from "../shared/useGraceArea.js";
+ import { injectTooltipProviderContext } from "./TooltipProvider.js";
+ import { injectTooltipRootContext } from "./TooltipRoot.js";
+ import { TooltipContentImpl_default } from "./TooltipContentImpl.js";
+-import { createBlock, defineComponent, mergeProps, openBlock, renderSlot, unref, withCtx } from "vue";
++import { createBlock, defineComponent, mergeProps, onBeforeUnmount, openBlock, renderSlot, unref, withCtx } from "vue";
+ 
+ //#region src/Tooltip/TooltipContentHoverable.vue?vue&type=script&setup=true&lang.ts
+ var TooltipContentHoverable_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
+@@ -82,6 +82,10 @@ var TooltipContentHoverable_vue_vue_type_script_setup_true_lang_default = /* @__
+ 		onPointerExit(() => {
+ 			onClose();
+ 		});
++		onBeforeUnmount(() => {
++			providerContext.isPointerInTransitRef.value = false;
++			onClose();
++		});
+ 		return (_ctx, _cache) => {
+ 			return openBlock(), createBlock(TooltipContentImpl_default, mergeProps({ ref: unref(forwardRef) }, unref(forwardedProps)), {
+ 				default: withCtx(() => [renderSlot(_ctx.$slots, "default")]),
+diff --git a/node_modules/reka-ui/dist/shared/useGraceArea.js b/node_modules/reka-ui/dist/shared/useGraceArea.js
+index e16b714..4932732 100644
+--- a/node_modules/reka-ui/dist/shared/useGraceArea.js
++++ b/node_modules/reka-ui/dist/shared/useGraceArea.js
+@@ -8,6 +8,10 @@ function useGraceArea(triggerElement, containerElement) {
+ 		isPointerInTransit.value = false;
+ 	});
+ 	const pointerGraceArea = ref(null);
++	tryOnScopeDispose(() => {
++		pointerGraceArea.value = null;
++		isPointerInTransit.value = false;
++	});
+ 	const pointerExit = createEventHook();
+ 	function handleRemoveGraceArea() {
+ 		pointerGraceArea.value = null;
+diff --git a/node_modules/reka-ui/src/Tooltip/TooltipContentHoverable.vue b/node_modules/reka-ui/src/Tooltip/TooltipContentHoverable.vue
+index a9f558a..24861bd 100644
+--- a/node_modules/reka-ui/src/Tooltip/TooltipContentHoverable.vue
++++ b/node_modules/reka-ui/src/Tooltip/TooltipContentHoverable.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import type { TooltipContentImplProps } from './TooltipContentImpl.vue'
+ import { useForwardExpose, useForwardProps, useGraceArea } from '@/shared'
++import { onBeforeUnmount } from 'vue'
+ import TooltipContentImpl from './TooltipContentImpl.vue'
+ import { injectTooltipProviderContext } from './TooltipProvider.vue'
+ import { injectTooltipRootContext } from './TooltipRoot.vue'
+@@ -18,6 +19,13 @@ providerContext.isPointerInTransitRef = isPointerInTransit
+ onPointerExit(() => {
+   onClose()
+ })
++
++// If the content is removed while the pointer is "in transit", clear the flag
++// so future tooltips are allowed to open.
++onBeforeUnmount(() => {
++  providerContext.isPointerInTransitRef.value = false
++  onClose()
++})
+ </script>
+ 
+ <template>
+diff --git a/node_modules/reka-ui/src/shared/useGraceArea.ts b/node_modules/reka-ui/src/shared/useGraceArea.ts
+index d53d298..3d0ef50 100644
+--- a/node_modules/reka-ui/src/shared/useGraceArea.ts
++++ b/node_modules/reka-ui/src/shared/useGraceArea.ts
+@@ -14,6 +14,12 @@ export function useGraceArea(triggerElement: Ref<HTMLElement | undefined>, conta
+   })
+ 
+   const pointerGraceArea = ref<Polygon | null>(null)
++  // Ensure we never leave the provider thinking the pointer is still "in transit"
++  // when the trigger/content unmounts mid-hover (e.g. panel gets swapped).
++  tryOnScopeDispose(() => {
++    pointerGraceArea.value = null
++    isPointerInTransit.value = false
++  })
+   const pointerExit = createEventHook<void>()
+ 
+   function handleRemoveGraceArea() {
