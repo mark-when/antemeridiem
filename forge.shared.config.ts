@@ -135,7 +135,7 @@ const stageMacDockTilePlugin = (
         { stdio: "inherit" },
       );
     } else {
-      compile(arch, pluginExecutable);
+      compile(arch === "x64" ? "x86_64" : arch, pluginExecutable);
     }
 
     fs.copyFileSync(

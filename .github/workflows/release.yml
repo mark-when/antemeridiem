@@ -62,9 +62,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Install dependencies
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm exec -- patch-package
+        run: npm ci --no-audit --no-fund
       - name: Prepare local assets
         run: npm run prepare:assets:local
       - name: Build macOS app
@@ -95,9 +93,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Install dependencies
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm exec -- patch-package
+        run: npm ci --no-audit --no-fund
       - name: Prepare local assets
         run: npm run prepare:assets:local
       - name: Build Windows installer
