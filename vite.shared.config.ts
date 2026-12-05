@@ -12,12 +12,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import ui from "@nuxt/ui/vite";
 
 const isDevelopment = process.env.NODE_ENV === "development";
-const devAppOrigin = process.env.WEB_ORIGIN ?? "http://localhost:8788";
-const prodAppOrigin =
-  process.env.WEB_PROD_ORIGIN ?? "https://meridiem.markwhen.com";
 const devServerPort = Number(process.env.WEB_DEV_PORT || 5173);
-const withTrailingSlash = (url: string) =>
-  url.endsWith("/") ? url : `${url}/`;
 const bundledViewsPrefix = "/_bundled-views/";
 const applicationRoot = fileURLToPath(new URL(".", import.meta.url));
 
@@ -161,15 +156,22 @@ const serveBundledViewsPlugin = (publicDir: string): Plugin => ({
   },
 });
 
-const pwaPlugin = (hosted: boolean) =>
+interface ProductPwaOptions {
+  name?: string;
+  shortName?: string;
+  startUrl?: string;
+  id?: string;
+  navigateFallbackDenylist?: RegExp[];
+}
+
+const pwaPlugin = (pwa: ProductPwaOptions = {}) =>
   VitePWA({
     workbox: {
       globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
       globIgnores: ["/api/*"],
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       navigateFallbackDenylist: [
-        // Workbox matches pathname + search; allow query strings after path boundaries.
-        /^\/(api|oauth|_stripe|_mcp|\.well-known|docs|blog)([/?]|$)/,
+        ...(pwa.navigateFallbackDenylist ?? []),
         /^[^?]*\.(raw|json|ical|ics)(\?|$)/,
       ],
       navigateFallback: "index.html",
@@ -185,12 +187,10 @@ const pwaPlugin = (hosted: boolean) =>
       "public/**/*",
     ],
     manifest: {
-      name: hosted ? "Meridiem" : "Ante Meridiem",
-      short_name: hosted ? "Meridiem" : "Ante Meridiem",
-      start_url: hosted
-        ? withTrailingSlash(isDevelopment ? devAppOrigin : prodAppOrigin)
-        : "./",
-      id: hosted ? (isDevelopment ? devAppOrigin : prodAppOrigin) : "/",
+      name: pwa.name ?? "Ante Meridiem",
+      short_name: pwa.shortName ?? "Ante Meridiem",
+      start_url: pwa.startUrl ?? "./",
+      id: pwa.id ?? "/",
       description: "Create, view, and share markwhen documents and timelines.",
       scope: "/",
       display: "standalone",
@@ -225,14 +225,18 @@ const pwaPlugin = (hosted: boolean) =>
     },
   }).map((plugin): Plugin => ({
     ...plugin,
-    // The Cloudflare build also has a server environment; only the browser is a PWA.
+    // Restrict PWA generation to the browser client environment.
     applyToEnvironment: (environment) => environment.name === "client",
   }));
 
 // https://vitejs.dev/config/
 export const createProductViteConfig = (
   product: ProductBuildManifest,
-  options: { root?: string } = {},
+  options: {
+    root?: string;
+    pwa?: ProductPwaOptions;
+    testInclude?: string[];
+  } = {},
 ) => {
   const webRoot = options.root ?? applicationRoot;
   const cloudDocumentsEnabled = product.hostedServices;
@@ -248,12 +252,7 @@ export const createProductViteConfig = (
     build: { outDir: path.join(webRoot, "dist", product.id) },
     test: {
       environment: "jsdom",
-      include: [
-        "src/**/*.{test,spec}.ts",
-        ...(cloudDocumentsEnabled
-          ? ["products/connected/src/**/*.{test,spec}.ts"]
-          : []),
-      ],
+      include: ["src/**/*.{test,spec}.ts", ...(options.testInclude ?? [])],
       exclude: ["tests/**", "node_modules/**", "dist/**"],
     },
     plugins: [
@@ -338,7 +337,7 @@ export const createProductViteConfig = (
       }),
       vueDevTools(),
       serveBundledViewsPlugin(publicDir),
-      pwaPlugin(cloudDocumentsEnabled),
+      pwaPlugin(options.pwa),
       // {
       //   name: "headers",
       //   apply: "serve",
@@ -378,7 +377,6 @@ export const createProductViteConfig = (
       host: "0.0.0.0",
       port: devServerPort,
       strictPort: true,
-      allowedHosts: ["rob.local"],
     },
     optimizeDeps: {
       include: ["fast-deep-equal"],

@@ -11,7 +11,6 @@ import { useRouteWatcherStore } from "@/router/useRouteWatcherStore";
 import { useAppHead } from "./composables/useAppHead";
 import { useWindowChrome } from "./composables/useWindowChrome";
 import { useResizeObserver } from "@vueuse/core";
-import Banner from "@/Banner/Banner.vue";
 import Toolbar from "@/Toolbar/Toolbar.vue";
 import { useFeatureFlagsStore } from "@/FeatureFlags/featureFlagsStore";
 import Panes from "@/Pages/Panes.vue";
@@ -164,7 +163,6 @@ const wheel = (e: WheelEvent) => {
     <div
       class="flex flex-col h-full !bg-vscode-editor-background bg-zinc-100 dark:bg-zinc-900 dark:text-white text-zinc-900 relative w-full"
     >
-      <Banner></Banner>
       <SidebarButtons />
       <Toolbar></Toolbar>
       <div class="flex flex-row min-h-0 w-full grow">

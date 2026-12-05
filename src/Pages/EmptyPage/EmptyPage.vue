@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { productName, productUi } from "@/ProductPackages/productComposition";
 import Links from "./Links.vue";
-import { onMounted, ref } from "vue";
+import { ref } from "vue";
 import { usePageStore } from "../pageStore";
 import LogoFlat from "@/LogoFlat.vue";
 import { useStartingText } from "@/Storage/startingText";
 import { useDraftsStore } from "@/Storage/draftsStore";
 import { getOptionalApplicationSessionApi } from "@/AppServices/applicationHost";
-import { useSettingsStore } from "@/Settings/settingsStore";
 import OverflowShadowContainer from "@/Storage/OverflowShadowContainer.vue";
 import { DraftStorage } from "@/Storage/Storager";
 import { saveDocumentText } from "@/Documents/documentApiForStorage";
@@ -16,12 +15,10 @@ import { PanelEditor, PanelVisualization } from "@/Panels/panelStore";
 import { randomName } from "../randomName";
 import FileIcon from "@/Menu/Account/Tree/FileIcon.vue";
 import { DateTime } from "luxon";
-import { hostedServicesEnabled } from "@/ProductPackages/productProfile";
 
 const pageStore = usePageStore();
 const draftsStore = useDraftsStore();
 const session = getOptionalApplicationSessionApi();
-const settingsStore = useSettingsStore();
 const startingText = useStartingText();
 
 const createNew = () => {
@@ -59,15 +56,6 @@ const showShare = ref(false);
 
 const goToAccountSettings = () => {
   session?.requestSignIn();
-};
-
-onMounted(() => {
-  // @ts-ignore
-  window.remarking?.scan();
-});
-
-const shouldShowPaywall = () => {
-  return !!draftsStore.getMostRecentDraft();
 };
 
 const openExampleAcrossPanes = async () => {
@@ -193,37 +181,10 @@ const openExampleAcrossPanes = async () => {
             </svg>
           </button>
         </div>
-        <div
-          v-if="hostedServicesEnabled && settingsStore.showMarkwhenUpdates"
-          class="pt-4 remarking-embed grow pr-4 border-t border-zinc-100 dark:border-zinc-700"
-        >
-          <div class="flex flex-row-items-center">
-            <p class="px-4 text-sm items-center font-medium text-zinc-400">
-              The latest about markwhen, written in markwhen, via
-              <a href="https://remark.ing" class="underline">remark.ing</a>:
-            </p>
-            <button
-              class="pointer-events-auto ml-auto flex items-center justify-center text-stone-500"
-              @click="settingsStore.showMarkwhenUpdates = false"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-4 w-4"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  data-v-f6d6ffe5=""
-                  data-v-30913dd0=""
-                  fill-rule="evenodd"
-                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-            </button>
-          </div>
-          <blockquote data-remarking-uri="/markwhen"></blockquote>
-        </div>
+        <component
+          :is="productUi.emptyPageFooter"
+          v-if="productUi.emptyPageFooter"
+        />
       </div>
       <component
         :is="productUi.shareDialog"

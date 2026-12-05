@@ -32,13 +32,10 @@ dev-dist
 /test-results/
 /playwright-report/
 /playwright/.cache/
-.dev.vars*
-!.dev.vars.example
 
 # Electron
 out/
 
-.wrangler/
 .vite/
 .env
 .local-assets/

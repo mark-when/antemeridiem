@@ -114,7 +114,6 @@
     "@rollup/rollup-linux-x64-gnu": "4.9.5"
   },
   "allowScripts": {
-    "@firebase/util@1.13.0": true,
     "vue-demi@0.14.10": true,
     "@parcel/watcher@2.5.6": true,
     "electron@40.1.0": true,
@@ -123,8 +122,7 @@
     "esbuild@0.27.2": true,
     "esbuild@0.27.0": true,
     "protobufjs@7.5.4": true,
-    "sharp@0.34.5": true,
-    "workerd@1.20260128.0": true
+    "sharp@0.34.5": true
   },
   "private": true,
   "workspaces": [

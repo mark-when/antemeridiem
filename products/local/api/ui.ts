@@ -14,7 +14,6 @@ export { default as ContextMenu } from "../../../src/ContextMenu/ContextMenu.vue
 export { default as MenuOption } from "../../../src/ContextMenu/MenuOption.vue";
 export { default as MenuSpacer } from "../../../src/Editor/CodeMirror/NodeOptionsMenu/MenuSpacer.vue";
 export { default as SettingsSubsection } from "../../../src/Settings/SettingsSubsection.vue";
-export { default as ExportLink } from "../../../src/Export/ExportLink.vue";
 export { default as FileIcon } from "../../../src/Menu/Account/Tree/FileIcon.vue";
 export { useNativeContextMenu } from "../../../src/ContextMenu/useNativeContextMenu";
 export { default as CollabIndicator } from "../../../src/Drawer/PageButtons/CollabIndicator.vue";

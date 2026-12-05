@@ -34,4 +34,5 @@ export interface ProductUiContributions {
   editorOverlay?: Component;
   hasEditorOverlay?: (pageId: number) => boolean;
   fileStatus?: Component;
+  emptyPageFooter?: Component;
 }
