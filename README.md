@@ -20,6 +20,7 @@ npm run prepare:assets:local
 - **Desktop (Electron) app:** `npm run start:local` (if Electron's postinstall script was skipped, run `node node_modules/electron/install.js` first)
 - **Production web build:** `npm run build:local`
 - **Unsigned desktop package / distributables:** `npm run package:electron:local` or `npm run make:local`
+- **GitHub Releases (macOS & Windows):** see [docs/desktop-releases.md](docs/desktop-releases.md)
 
 The desktop display name is **Ante Meridiem**. The `meridiem-local` protocol and **Meridiem Local** user-data and custom-icon profiles are retained so existing installs keep their data.
 

@@ -1,0 +1,142 @@
+name: Release desktop binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: "Create as a draft GitHub Release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    name: Prepare release metadata
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate version and tag
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ -z "$VERSION" ]; then
+            echo "Version missing from package.json" >&2
+            exit 1
+          fi
+          TAG="v${VERSION}"
+          if [[ "${{ github.ref_type }}" == "tag" && "${{ github.ref_name }}" != "$TAG" ]]; then
+            echo "Git tag (${{ github.ref_name }}) does not match package.json version ($TAG)" >&2
+            exit 1
+          fi
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "GitHub Release $TAG already exists" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  build-macos:
+    name: Build macOS (${{ matrix.arch }})
+    needs: prepare
+    runs-on: macos-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm exec -- patch-package
+      - name: Prepare local assets
+        run: npm run prepare:assets:local
+      - name: Build macOS app
+        run: npm run make:local -- --platform=darwin --arch=${{ matrix.arch }}
+      - name: List macOS artifacts
+        run: ls -la "out/local/make/zip/darwin/${{ matrix.arch }}/"
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}-release
+          retention-days: 1
+          path: out/local/make/zip/darwin/${{ matrix.arch }}/*.zip
+
+  build-windows:
+    name: Build Windows (${{ matrix.arch }})
+    needs: prepare
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm exec -- patch-package
+      - name: Prepare local assets
+        run: npm run prepare:assets:local
+      - name: Build Windows installer
+        run: npm run make:local -- --platform=win32 --arch=${{ matrix.arch }}
+      - name: List Windows artifacts
+        shell: pwsh
+        run: Get-ChildItem -Recurse out/local/make
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.arch }}-release
+          retention-days: 1
+          path: out/local/make/squirrel.windows/${{ matrix.arch }}/*.exe
+
+  publish:
+    name: Publish GitHub Release
+    needs: [prepare, build-macos, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+      - name: Collect release assets
+        run: |
+          mkdir -p release-files
+          find release-artifacts -type f -exec cp {} release-files/ \;
+          ls -la release-files/
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          IS_DRAFT: ${{ github.event_name == 'workflow_dispatch' && inputs.draft == true }}
+        run: |
+          DRAFT_FLAG=""
+          if [ "$IS_DRAFT" = "true" ]; then
+            DRAFT_FLAG="--draft"
+          fi
+          gh release create "$TAG" release-files/* \
+            --repo "${{ github.repository }}" \
+            --title "Ante Meridiem $TAG" \
+            --generate-notes \
+            $DRAFT_FLAG
