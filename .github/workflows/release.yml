@@ -49,7 +49,7 @@ jobs:
     name: Build macOS (${{ matrix.arch }})
     needs: prepare
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -61,12 +61,72 @@ jobs:
           node-version: 24.x
           cache: npm
           cache-dependency-path: package-lock.json
+      - name: Check Apple signing configuration
+        id: signing
+        env:
+          APPLE_SIGNING_CERTIFICATE_BASE64: ${{ secrets.APPLE_SIGNING_CERTIFICATE_BASE64 }}
+          APPLE_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_SIGNING_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_ID_PASSWORD: ${{ secrets.APPLE_ID_PASSWORD }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+        run: |
+          MISSING=()
+          for VAR in \
+            APPLE_SIGNING_CERTIFICATE_BASE64 \
+            APPLE_SIGNING_CERTIFICATE_PASSWORD \
+            KEYCHAIN_PASSWORD \
+            APPLE_ID \
+            APPLE_ID_PASSWORD \
+            TEAM_ID; do
+            if [ -z "${!VAR}" ]; then
+              MISSING+=("$VAR")
+            fi
+          done
+
+          if [ ${#MISSING[@]} -eq 0 ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.repository }}" = "mark-when/antemeridiem" ]; then
+            echo "Missing required Apple signing secrets for official release: ${MISSING[*]}" >&2
+            exit 1
+          else
+            echo "Apple signing secrets not configured on fork; building unsigned macOS app."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Prepare local assets
         run: npm run prepare:assets:local
+      - name: Install Apple codesigning certificate
+        if: steps.signing.outputs.enabled == 'true'
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.APPLE_SIGNING_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.APPLE_SIGNING_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          CERTIFICATE_PATH="$RUNNER_TEMP/build_certificate.p12"
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+
+          echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o "$CERTIFICATE_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+          security import "$CERTIFICATE_PATH" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
       - name: Build macOS app
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_ID_PASSWORD: ${{ secrets.APPLE_ID_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.TEAM_ID }}
         run: npm run make:local -- --platform=darwin --arch=${{ matrix.arch }}
+      - name: Verify macOS code signature and Gatekeeper assessment
+        if: steps.signing.outputs.enabled == 'true'
+        run: |
+          APP_PATH="out/local/Ante Meridiem-darwin-${{ matrix.arch }}/Ante Meridiem.app"
+          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
+          spctl --assess --type execute --verbose=2 "$APP_PATH"
       - name: List macOS artifacts
         run: ls -la "out/local/make/zip/darwin/${{ matrix.arch }}/"
       - name: Upload macOS artifact
@@ -75,12 +135,18 @@ jobs:
           name: macos-${{ matrix.arch }}-release
           retention-days: 1
           path: out/local/make/zip/darwin/${{ matrix.arch }}/*.zip
+      - name: Clean up keychain
+        if: always() && steps.signing.outputs.enabled == 'true'
+        run: security delete-keychain "$RUNNER_TEMP/app-signing.keychain-db"
 
   build-windows:
     name: Build Windows (${{ matrix.arch }})
     needs: prepare
     runs-on: windows-latest
     timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -96,6 +162,42 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Prepare local assets
         run: npm run prepare:assets:local
+      - name: Auth with Azure (optional Windows signing)
+        if: vars.AZURE_CLIENT_ID != '' && vars.AZURE_TENANT_ID != '' && vars.AZURE_SUBSCRIPTION_ID != ''
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Prepare Azure Trusted Signing (optional)
+        if: vars.AZURE_CLIENT_ID != '' && vars.AZURE_ARTIFACT_SIGNING_ENDPOINT != '' && vars.AZURE_ARTIFACT_SIGNING_ACCOUNT_NAME != '' && vars.AZURE_ARTIFACT_SIGNING_CERTIFICATE_PROFILE_NAME != ''
+        shell: pwsh
+        env:
+          AZURE_ARTIFACT_SIGNING_ENDPOINT: ${{ vars.AZURE_ARTIFACT_SIGNING_ENDPOINT }}
+          AZURE_ARTIFACT_SIGNING_ACCOUNT_NAME: ${{ vars.AZURE_ARTIFACT_SIGNING_ACCOUNT_NAME }}
+          AZURE_ARTIFACT_SIGNING_CERTIFICATE_PROFILE_NAME: ${{ vars.AZURE_ARTIFACT_SIGNING_CERTIFICATE_PROFILE_NAME }}
+        run: |
+          $clientRoot = Join-Path $env:RUNNER_TEMP "trusted-signing-client"
+          nuget install Microsoft.Trusted.Signing.Client -Version 1.0.95 -OutputDirectory $clientRoot -ExcludeVersion -NonInteractive
+
+          $dlib = Get-ChildItem $clientRoot -Recurse -Filter "Azure.CodeSigning.Dlib.dll" |
+            Where-Object { $_.FullName -match "\\bin\\x64\\" } |
+            Select-Object -First 1
+
+          if (-not $dlib) {
+            Write-Error "Azure.CodeSigning.Dlib.dll was not found in the Trusted Signing client package."
+            exit 1
+          }
+
+          $metadataPath = Join-Path $env:RUNNER_TEMP "trusted-signing-metadata.json"
+          @{
+            Endpoint = $env:AZURE_ARTIFACT_SIGNING_ENDPOINT
+            CodeSigningAccountName = $env:AZURE_ARTIFACT_SIGNING_ACCOUNT_NAME
+            CertificateProfileName = $env:AZURE_ARTIFACT_SIGNING_CERTIFICATE_PROFILE_NAME
+          } | ConvertTo-Json | Set-Content -Path $metadataPath -Encoding utf8
+
+          "AZURE_TRUSTED_SIGNING_DLIB_PATH=$($dlib.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "AZURE_TRUSTED_SIGNING_METADATA_PATH=$metadataPath" | Out-File -FilePath $env:GITHUB_ENV -Append
       - name: Build Windows installer
         run: npm run make:local -- --platform=win32 --arch=${{ matrix.arch }}
       - name: List Windows artifacts

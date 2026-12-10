@@ -274,6 +274,20 @@ export const createForgeConfig = (product: {
       ...(local
         ? {
             async postPackage(_config, result) {
+              if (
+                result.platform === "darwin" &&
+                process.platform === "darwin" &&
+                !product.signing?.osxSign
+              ) {
+                for (const outputPath of result.outputPaths) {
+                  const appBundlePath = getMacAppBundlePath(outputPath);
+                  execFileSync(
+                    "codesign",
+                    ["--force", "--deep", "--sign", "-", appBundlePath],
+                    { stdio: "inherit" },
+                  );
+                }
+              }
               if (process.env.MERIDIEM_LOCAL_PACKAGE_RECEIPT) {
                 fs.writeFileSync(
                   process.env.MERIDIEM_LOCAL_PACKAGE_RECEIPT,

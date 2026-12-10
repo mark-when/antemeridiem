@@ -82,7 +82,43 @@ for a local override. Return to released
 dependencies with `npm ci`. Never replace an already-published version; bump the
 affected package, update the consuming version, and prepare a new candidate.
 
-## Publish the reviewed bytes
+## Stage releases with GitHub Actions
+
+The [Stage Antemeridiem npm packages workflow](../../../../.github/workflows/stage-antemeridiem-npm.yml)
+runs on `main`. It builds the four tarballs and verifies them against the
+committed lockfile. Only the jobs that stage the verified tarballs can request
+an npm credential through GitHub OIDC. A version already on npm is skipped if
+its integrity matches. If the bytes differ, bump the package version.
+
+### One-time setup
+
+1. Once the workflow is on `main`, create a GitHub Actions environment named
+   `npm-staging` and limit its deployment branches to `main`.
+2. For any future new package not yet on npm, run the workflow with **stage**
+   cleared, download the `antemeridiem-npm-candidates` artifact, stage it from a
+   maintainer's local terminal (`npm stage publish <tarball> --access public --ignore-scripts`),
+   and approve it on npmjs.com. (`@markwhen/editor`, `@markwhen/timeline`,
+   `@markwhen/calendar`, and `@markwhen/resume` already exist on npm.)
+3. In each package's npm settings, add a GitHub Actions trusted publisher with
+   owner `mark-when`, repository `monorepo`, workflow filename
+   `stage-antemeridiem-npm.yml`, and environment `npm-staging`. Leave direct
+   publishing and dist-tag permissions disabled. Configure each publisher
+   shortly before it has an unpublished version to stage. npm expires new
+   connections that go unverified for two days, and a version already
+   published does not exercise that package's connection.
+
+See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) and
+[npm staged publishing](https://docs.npmjs.com/staged-publishing/).
+
+### Stage and approve a release
+
+Run the workflow on `main` with **stage** selected. Review and approve the
+staged versions in **Staged Packages** on npmjs.com using 2FA. If only some
+staging jobs fail, re-run the failed jobs from that workflow run. After approval,
+verify a fresh standalone export with the committed lockfile and normal
+`npm ci`.
+
+## Publish the reviewed bytes manually
 
 For a future release, publish the newly versioned tarballs that passed
 verification, rather than rebuilding from a directory. The following commands
