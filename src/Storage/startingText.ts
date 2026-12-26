@@ -19,7 +19,7 @@ timeline:
       line:
         stroke-width: 4
     
-# Welcome #welcome
+section Welcome #welcome
 now: This example timeline showcases some of markwhen's features.
 
 Feel free to delete everything to start making your own timeline #welcome
@@ -31,7 +31,8 @@ Or you can save this timeline so you can refer to it later, by going to File -> 
 now: For more information, view the documentation [here](https://docs.markwhen.com) or join the [discord](https://discord.gg/3rTpUD94ac)
 #welcome
 
-# Projects
+endSection
+section Projects
 // Supports ISO8601
 2026-01/2026-03: Sub task #John
   id: ProjectStart
@@ -49,6 +50,7 @@ More info about sub task 2
 !ProjectStart.start / !verification.end: Continuous testing
 
 2026-07-28 / 2026-08-01: Yearly planning #milestone
+endSection
 `;
 
 export const useStartingText = defineStore("startingText", () => {

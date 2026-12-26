@@ -20,6 +20,7 @@ const omitted = new Set([
   ".gitrepo",
   ".DS_Store",
   "dist",
+  "dist-cli",
   "dist-ios",
   ".vite",
   ".local-assets",

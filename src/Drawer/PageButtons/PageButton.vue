@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import type { Page } from "@/Pages/src/Page";
 import PageButtonInner from "./PageButtonInner.vue";
-import type { DraftStorage, FileHandleStorage } from "@/Storage/Storager";
+import type {
+  DraftStorage,
+  FileHandleStorage,
+  NativeFileStorage,
+} from "@/Storage/Storager";
 import { computed, ref, watch, unref, onMounted } from "vue";
 import CollabIndicator from "./CollabIndicator.vue";
 import { usePageStore } from "@/Pages/pageStore";
@@ -32,6 +36,10 @@ const title = computed(() => {
   if (storage.type === "fileHandle") {
     const s = storage as FileHandleStorage;
     return s.fileHandle.name;
+  }
+  if (storage.type === "nativeFile") {
+    const s = storage as NativeFileStorage;
+    return s.name;
   }
   if (storage.type === "collab") {
     const parts = (storage.providerMetadata?.path ?? "")

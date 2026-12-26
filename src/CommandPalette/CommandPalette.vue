@@ -4,6 +4,9 @@ import { useMagicKeys, useMediaQuery } from "@vueuse/core";
 import { useCommandPaletteStore } from "./commandPaletteStore";
 import { usePageStore } from "@/Pages/pageStore";
 import { useDraftsStore } from "@/Storage/draftsStore";
+import { isElectron } from "@/App/composables/isElectron";
+import { productName } from "@/ProductPackages/productComposition";
+import type { CliPathStatus } from "@/types/desktopElectron";
 import {
   Search,
   Check,
@@ -29,6 +32,75 @@ const isMobile = useMediaQuery("(max-width: 1023px)");
 const dialog = ref<HTMLDialogElement>();
 const commandPaletteContainer = ref<HTMLDivElement>();
 const closing = ref(false);
+const cliPathStatus = ref<CliPathStatus | null>(null);
+const hasCliPathControls = computed(
+  () =>
+    isElectron() &&
+    typeof window !== "undefined" &&
+    Boolean(window.electronAPI?.installCliInPath),
+);
+
+const refreshCliPathStatus = async () => {
+  if (!hasCliPathControls.value || !window.electronAPI?.getCliPathStatus) {
+    return;
+  }
+  try {
+    cliPathStatus.value = await window.electronAPI.getCliPathStatus();
+  } catch (error) {
+    console.error("Failed to check CLI PATH status", error);
+  }
+};
+
+const handleInstallCliInPath = async () => {
+  const install = window.electronAPI?.installCliInPath;
+  if (!install) {
+    return;
+  }
+  try {
+    const result = await install();
+    cliPathStatus.value = result.status;
+    if (result.ok) {
+      const details = [
+        `Installed 'mw' command in PATH${result.status.installPath ? ` (${result.status.installPath})` : ""}.`,
+        result.status.warning,
+        "Open a new terminal window to use 'mw'.",
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+      alert(details);
+    } else {
+      alert(result.error || "Could not install 'mw' command in PATH.");
+    }
+  } catch (error) {
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Could not install 'mw' command in PATH.",
+    );
+  }
+};
+
+const handleUninstallCliFromPath = async () => {
+  const uninstall = window.electronAPI?.uninstallCliFromPath;
+  if (!uninstall) {
+    return;
+  }
+  try {
+    const result = await uninstall();
+    cliPathStatus.value = result.status;
+    if (result.ok) {
+      alert("Removed 'mw' command from PATH.");
+    } else {
+      alert(result.error || "Could not uninstall 'mw' command from PATH.");
+    }
+  } catch (error) {
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Could not uninstall 'mw' command from PATH.",
+    );
+  }
+};
 const { ctrl, meta, p } = useMagicKeys({
   passive: false,
   onEventFired(e) {
@@ -117,6 +189,38 @@ const commands = computed<CommandItem[]>(() => [
       draftsStore.showingDialog = true;
     },
   },
+  ...(hasCliPathControls.value
+    ? [
+        {
+          id: "install-cli-path",
+          label: "Install 'mw' command in PATH",
+          suffix: cliPathStatus.value?.installed
+            ? `Already installed (${cliPathStatus.value.installPath})`
+            : cliPathStatus.value?.installedByOtherApp
+              ? `Currently linked to ${cliPathStatus.value.installedByOtherApp} — switch to ${productName}`
+              : cliPathStatus.value &&
+                  !cliPathStatus.value.supported &&
+                  cliPathStatus.value.warning
+                ? cliPathStatus.value.warning
+                : "Add the 'mw' CLI command to your terminal PATH",
+          onSelect: () => {
+            void handleInstallCliInPath();
+          },
+        },
+        {
+          id: "uninstall-cli-path",
+          label: "Uninstall 'mw' command in PATH",
+          suffix: cliPathStatus.value?.installed
+            ? `Remove ${cliPathStatus.value.installPath ?? "'mw'"} from your terminal PATH`
+            : cliPathStatus.value?.installedByOtherApp
+              ? `Currently linked to ${cliPathStatus.value.installedByOtherApp}`
+              : "Remove the 'mw' CLI command from your terminal PATH",
+          onSelect: () => {
+            void handleUninstallCliFromPath();
+          },
+        },
+      ]
+    : []),
 ]);
 
 const groups = computed(() => [
@@ -155,6 +259,7 @@ const handleKeydown = (e: KeyboardEvent) => {
 
 const syncDialogOpen = (open: boolean) => {
   if (open) {
+    void refreshCliPathStatus();
     dialog.value?.showModal();
     nextTick(() => {
       const input = commandPaletteContainer.value?.querySelector("input");

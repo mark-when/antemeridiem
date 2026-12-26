@@ -24,6 +24,9 @@ vi.mock("../router", () => ({ useRouter }));
 vi.mock("@nuxt/ui/vue-plugin", () => ({ default: {} }));
 vi.mock("@vueuse/head", () => ({ createHead: () => ({}) }));
 vi.mock("../electronDeepLink", () => ({ setupElectronDeepLinking: vi.fn() }));
+vi.mock("../electronNativeFiles", () => ({
+  setupElectronNativeFiles: vi.fn(),
+}));
 vi.mock("@/Toolbar/setupElectronMenu", () => ({ setupElectronMenu: vi.fn() }));
 
 import { startApplication } from "./startApplication";

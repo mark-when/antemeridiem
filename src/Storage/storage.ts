@@ -1,7 +1,12 @@
 import type { Timeline } from "@markwhen/parser";
 import type { ChangeSet } from "@codemirror/state";
 
-export type StorageType = "draft" | "file" | "fileHandle" | "collab";
+export type StorageType =
+  | "draft"
+  | "file"
+  | "fileHandle"
+  | "nativeFile"
+  | "collab";
 export type EditState = "error" | "saving" | "saved" | "loading";
 
 export type FileType = "markwhen" | "markdown" | "plaintext";

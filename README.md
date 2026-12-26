@@ -18,17 +18,19 @@ npm run prepare:assets:local
 
 - **Browser app:** `npm run dev`
 - **Desktop (Electron) app:** `npm run start:local` (if Electron's postinstall script was skipped, run `node node_modules/electron/install.js` first)
+- **Standalone `mw` CLI:** `npm run build:cli` then `./dist-cli/mw --help`
 - **Production web build:** `npm run build:local`
 - **Unsigned desktop package / distributables:** `npm run package:electron:local` or `npm run make:local`
 - **GitHub Releases (macOS & Windows):** see [docs/desktop-releases.md](docs/desktop-releases.md)
 
-The desktop display name is **Ante Meridiem**. The `meridiem-local` protocol and **Meridiem Local** user-data and custom-icon profiles are retained so existing installs keep their data.
+The desktop display name is **Ante Meridiem**. The `meridiem-local` protocol and **Meridiem Local** user-data and custom-icon profiles are retained so existing installs keep their data. Packaged desktop builds bundle the standalone `mw` CLI (`parse`, `render`, `serve`, `convert`, `check`, `open`); install it in your `PATH` from the Command Palette (`Install 'mw' command in PATH`).
 
 ### Verify & test
 
 ```sh
 npm run type-check
 npm run test:unit -- --run
+npm run test:cli
 npm run check:electron
 npm run build:local
 npx playwright install chromium

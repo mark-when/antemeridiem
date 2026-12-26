@@ -14,6 +14,7 @@ import {
 // Local storage implementations retain this entrypoint. Shared contracts live
 // separately so trusted providers never import browser file implementations.
 export * from "./storage";
+export { NativeFileStorage } from "./NativeFileStorage";
 
 const fileHandleIds = new WeakMap<FileSystemFileHandle, string>();
 

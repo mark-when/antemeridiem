@@ -94,6 +94,30 @@ test("the local installer restores the release lockfile after npm succeeds or fa
   }
 });
 
+test("postinstall patches the app only during its own install", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "linked app "));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const app = path.join(root, "app");
+  await mkdir(app);
+  const hook = path.join(app, "postinstall.mjs");
+  await writeFile(hook, await readFile(path.join(scriptRoot, "postinstall.mjs")));
+  const install = (prefix) => spawnSync(process.execPath, [hook], {
+    cwd: app, encoding: "utf8",
+    env: { ...process.env, npm_config_local_prefix: prefix },
+  });
+
+  // The parent can install its file: dependency before the app has any tools.
+  const linked = install(root);
+  assert.equal(linked.status, 0, linked.stderr);
+  assert.notEqual(install(app).status, 0, "missing patch tooling must fail a direct install");
+
+  const patcher = path.join(app, "node_modules/patch-package");
+  await mkdir(patcher, { recursive: true });
+  await writeFile(path.join(patcher, "index.js"), 'console.log("patched")');
+  assert.equal(install(root).stdout, "");
+  assert.equal(install(app).stdout.trim(), "patched");
+});
+
 test("CI installs candidates before connected dependencies and shares them with release runners", async (t) => {
   const githubRoot = path.resolve(scriptRoot, "../../../../.github");
   if (!existsSync(githubRoot)) {

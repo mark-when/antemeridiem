@@ -27,5 +27,22 @@ test("local preload exposes native menus without sync or update capabilities", a
   expect(state.invoke).toHaveBeenCalledWith("set-application-menu", [
     { id: "open", label: "Open" },
   ]);
+
+  await api.getInitialOpenFiles();
+  expect(state.invoke).toHaveBeenCalledWith("get-initial-open-files");
+  await api.readNativeFile("/tmp/test.mw");
+  expect(state.invoke).toHaveBeenCalledWith("native-file:read", "/tmp/test.mw");
+  await api.writeNativeFile("/tmp/test.mw", "hello");
+  expect(state.invoke).toHaveBeenCalledWith(
+    "native-file:write",
+    "/tmp/test.mw",
+    "hello",
+  );
+  await api.getCliPathStatus();
+  expect(state.invoke).toHaveBeenCalledWith("cli:status");
+  await api.installCliInPath();
+  expect(state.invoke).toHaveBeenCalledWith("cli:install");
+  await api.uninstallCliFromPath();
+  expect(state.invoke).toHaveBeenCalledWith("cli:uninstall");
 });
 

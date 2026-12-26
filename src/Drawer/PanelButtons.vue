@@ -9,6 +9,7 @@ import {
   DraftStorage,
   FileHandleStorage,
   FileStorage,
+  NativeFileStorage,
 } from "@/Storage/Storager";
 import FileIcon from "./PageButtons/FileIcon.vue";
 
@@ -45,6 +46,9 @@ const pageName = (page: SomePage) => {
   }
   if (page.storage instanceof FileHandleStorage) {
     return page.storage.fileHandle.name;
+  }
+  if (page.storage instanceof NativeFileStorage) {
+    return page.storage.name;
   }
   return "Unknown";
 };

@@ -2,6 +2,7 @@ import {
   DraftStorage,
   FileHandleStorage,
   FileStorage,
+  NativeFileStorage,
   type Storager,
 } from "@/Storage/Storager";
 import { ChangeSet } from "@codemirror/state";
@@ -20,12 +21,17 @@ import {
   type TextEdit,
 } from "./documentApi";
 
-type LocalStorager = DraftStorage | FileStorage | FileHandleStorage;
+type LocalStorager =
+  | DraftStorage
+  | FileStorage
+  | FileHandleStorage
+  | NativeFileStorage;
 
 const isLocalStorager = (storage: Storager): storage is LocalStorager =>
   storage instanceof DraftStorage ||
   storage instanceof FileStorage ||
-  storage instanceof FileHandleStorage;
+  storage instanceof FileHandleStorage ||
+  storage instanceof NativeFileStorage;
 
 const documents = new WeakMap<LocalStorager, LocalStoragerDocumentApi>();
 const coordinators = new WeakMap<LocalStorager, LocalDocumentCoordinator>();

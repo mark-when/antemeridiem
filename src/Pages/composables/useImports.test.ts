@@ -100,7 +100,7 @@ describe("provider-backed hosted imports", () => {
   it("filters imported groups through the timeline transform", async () => {
     const imported = JSON.parse(
       JSON.stringify(
-        parse("# Imported group\n2026: Keep #keep\n2027: Drop #drop"),
+        parse("section Imported group\n2026: Keep #keep\n2027: Drop #drop\nendSection"),
       ),
     );
     load.mockResolvedValueOnce({ ...result, data: imported });

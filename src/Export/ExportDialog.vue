@@ -2,18 +2,86 @@
 import Dialog from "@/Dialog/Dialog.vue";
 import { usePage } from "@/Pages/composables/usePage";
 import SaveAsDialog from "@/MenuBar/SaveAsDialog.vue";
-import { ref } from "vue";
+import { computed, ref, toRaw, watch } from "vue";
 import { FileHandleStorage, inferFileType } from "@/Storage/Storager";
 import { PendingPage } from "@/Pages/src/Page";
 import { usePageStore } from "@/Pages/pageStore";
+import { useSettingsStore } from "@/Settings/settingsStore";
 import { fileSave } from "browser-fs-access";
 import { productUi } from "@/ProductPackages/productComposition";
+import { parse } from "@markwhen/parser";
+import {
+  defaultSourceName,
+  exportIcal,
+  exportJson,
+  renderSelfContainedHtml,
+  type BundledViewId,
+} from "@/core";
 
-const { codeMirror, page, markwhen } = usePage();
+const { codeMirror, page, markwhen, transform, colorMap, exportDialogShowing } =
+  usePage();
 const pageStore = usePageStore();
-const { exportDialogShowing } = usePage();
+const settingsStore = useSettingsStore();
+
+const isMarkwhen = computed(() => page.storage.fileType === "markwhen");
+const showingSaveToBrowser = ref(false);
+const exportingKey = ref<string | null>(null);
+const exportError = ref<string | null>(null);
+
+const htmlViews: { id: BundledViewId; label: string }[] = [
+  { id: "timeline", label: "Timeline" },
+  { id: "calendar", label: "Calendar" },
+  { id: "resume", label: "Resume" },
+];
+
+watch(exportDialogShowing, (showing) => {
+  if (showing) {
+    exportError.value = null;
+  }
+});
+
+const isAbortError = (err: unknown) =>
+  err instanceof DOMException && err.name === "AbortError";
+
+const getStorageName = (): string | undefined => {
+  const s = page.storage;
+  if (s.providerMetadata?.name) {
+    return s.providerMetadata.name;
+  }
+  if ("name" in s && typeof s.name === "string" && s.name) {
+    return s.name;
+  }
+  if (
+    "fileHandle" in s &&
+    s.fileHandle &&
+    typeof s.fileHandle === "object" &&
+    "name" in s.fileHandle &&
+    typeof s.fileHandle.name === "string"
+  ) {
+    return s.fileHandle.name;
+  }
+  return undefined;
+};
+
+const getExportBaseName = () => {
+  const headerTitle =
+    typeof markwhen.markwhen.value.header?.title === "string"
+      ? markwhen.markwhen.value.header.title.trim()
+      : "";
+  const raw =
+    headerTitle ||
+    getStorageName()?.replace(/\.[^.]+$/, "") ||
+    "Timeline";
+  return raw.replace(/[<>:"/\\|?*]/g, "-").trim() || "Timeline";
+};
+
+const resolveBundledViewHtmlUrl = (viewId: BundledViewId): string => {
+  const base = new URL(import.meta.env.BASE_URL, window.location.href);
+  return new URL(`_bundled-views/${viewId}/index.html`, base).toString();
+};
 
 const copyToClipboard = () => {
+  exportError.value = null;
   navigator.clipboard
     .writeText(codeMirror.currentText())
     .then(() => {
@@ -23,9 +91,8 @@ const copyToClipboard = () => {
     .catch(console.error);
 };
 
-const showingSaveToBrowser = ref(false);
-
 const saveToFile = async () => {
+  exportError.value = null;
   const s = codeMirror.currentText();
   const ft = page.storage.fileType;
   const mime =
@@ -40,28 +107,148 @@ const saveToFile = async () => {
   const fileName = baseName.endsWith(extension)
     ? baseName
     : `${baseName}${extension}`;
-  const handle = await fileSave(
-    new Blob([s], {
-      type: mime,
-    }),
-    {
-      fileName,
-    },
-  );
-  exportDialogShowing.value = false;
-  if (handle && confirm(`Open ${handle.name}?`)) {
-    const fileType = inferFileType(
-      handle.name,
-      undefined,
-      page.storage.fileType,
+  try {
+    const handle = await fileSave(
+      new Blob([s], {
+        type: mime,
+      }),
+      {
+        fileName,
+      },
     );
-    const storage = new FileHandleStorage(handle, s, fileType);
-    const pending = new PendingPage(handle.name, {
-      type: "fileHandle",
-      fileType,
-      loader: () => ({ ok: storage }),
+    exportDialogShowing.value = false;
+    if (handle && confirm(`Open ${handle.name}?`)) {
+      const fileType = inferFileType(
+        handle.name,
+        undefined,
+        page.storage.fileType,
+      );
+      const storage = new FileHandleStorage(handle, s, fileType);
+      const pending = new PendingPage(handle.name, {
+        type: "fileHandle",
+        fileType,
+        loader: () => ({ ok: storage }),
+      });
+      pageStore.addPage(pending);
+    }
+  } catch (err) {
+    if (!isAbortError(err)) {
+      exportError.value =
+        err instanceof Error ? err.message : "Failed to save file.";
+    }
+  }
+};
+
+const exportAsHtml = async (viewId: BundledViewId) => {
+  exportError.value = null;
+  exportingKey.value = `html:${viewId}`;
+  try {
+    const templateUrl = resolveBundledViewHtmlUrl(viewId);
+    const resp = await fetch(templateUrl);
+    if (!resp.ok) {
+      throw new Error(
+        `Could not load bundled ${viewId} view template (HTTP ${resp.status}).`,
+      );
+    }
+    const templateHtml = await resp.text();
+    const rawText = codeMirror.currentText();
+    const parsed = parse(rawText);
+    const baseName = getExportBaseName();
+    const html = renderSelfContainedHtml(
+      templateHtml,
+      {
+        markwhenState: {
+          rawText,
+          parsed,
+          transformed: toRaw(transform.transformedEvents.value),
+        },
+        appState: {
+          isDark: settingsStore.inferredDarkMode,
+          colorMap: toRaw(colorMap.value),
+        },
+      },
+      {
+        title:
+          (typeof parsed.header?.title === "string" && parsed.header.title) ||
+          baseName,
+      },
+    );
+    await fileSave(new Blob([html], { type: "text/html;charset=utf-8" }), {
+      fileName: `${baseName}-${viewId}.html`,
+      extensions: [".html"],
     });
-    pageStore.addPage(pending);
+    exportDialogShowing.value = false;
+  } catch (err) {
+    if (!isAbortError(err)) {
+      exportError.value =
+        err instanceof Error
+          ? err.message
+          : `Failed to export ${viewId} HTML.`;
+    }
+  } finally {
+    exportingKey.value = null;
+  }
+};
+
+const exportAsJson = async () => {
+  exportError.value = null;
+  exportingKey.value = "json";
+  try {
+    const rawText = codeMirror.currentText();
+    const activeTags = transform.filter[defaultSourceName] ?? [];
+    const hasActiveTransform =
+      activeTags.length > 0 ||
+      transform.filterUntagged.value ||
+      transform.sort.value !== "none";
+    const json = exportJson(rawText, {
+      pretty: true,
+      sort: transform.sort.value,
+      tags: activeTags.length ? [...activeTags] : undefined,
+      includeUntagged: transform.filterUntagged.value,
+      transformed: hasActiveTransform,
+      isDark: settingsStore.inferredDarkMode,
+    });
+    const baseName = getExportBaseName();
+    await fileSave(
+      new Blob([json], { type: "application/json;charset=utf-8" }),
+      {
+        fileName: `${baseName}.json`,
+        extensions: [".json"],
+      },
+    );
+    exportDialogShowing.value = false;
+  } catch (err) {
+    if (!isAbortError(err)) {
+      exportError.value =
+        err instanceof Error ? err.message : "Failed to export JSON.";
+    }
+  } finally {
+    exportingKey.value = null;
+  }
+};
+
+const exportAsIcal = async () => {
+  exportError.value = null;
+  exportingKey.value = "ical";
+  try {
+    const rawText = codeMirror.currentText();
+    const baseName = getExportBaseName();
+    const ical = exportIcal(rawText, { name: baseName });
+    await fileSave(
+      new Blob([ical], { type: "text/calendar;charset=utf-8" }),
+      {
+        fileName: `${baseName}.ics`,
+        extensions: [".ics"],
+      },
+    );
+    exportDialogShowing.value = false;
+  } catch (err) {
+    if (!isAbortError(err)) {
+      exportError.value =
+        err instanceof Error ? err.message : "Failed to export iCal.";
+    }
+  } finally {
+    exportingKey.value = null;
   }
 };
 </script>
@@ -70,7 +257,7 @@ const saveToFile = async () => {
   <Dialog
     v-model="exportDialogShowing"
     :is-mobile-sheet="true"
-    class="md:max-w-64"
+    class="md:max-w-72"
     ><template #header>
       <div
         class="ml-2 p-2 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold w-full"
@@ -86,7 +273,7 @@ const saveToFile = async () => {
       <!-- <ExportToImage /> -->
       <div class="flex flex-col px-2">
         <button
-          class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 px-2 py-2"
+          class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
           @click="copyToClipboard"
         >
           <svg
@@ -105,7 +292,7 @@ const saveToFile = async () => {
           >Copy text to clipboard
         </button>
         <button
-          class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 px-2 py-2"
+          class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
           @click="saveToFile"
         >
           <svg
@@ -120,30 +307,100 @@ const saveToFile = async () => {
             ></path></svg
           >Save to file
         </button>
-        <!-- <button
-          class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 px-2 py-2"
-          @click="saveToBrowser"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4"
-            width="40"
-            height="40"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+
+        <template v-if="isMarkwhen">
+          <div
+            class="mt-2 pt-2 border-t border-zinc-200 dark:border-zinc-800 flex flex-col"
           >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path d="M 14 3 V 7 A 1 1 0 0 0 15 8 H 19"></path>
-            <line x1="11" x2="21" y1="13" y2="23"></line>
-            <path
-              d="M 8 21 H 7 A 2 2 0 0 1 5 19 V 5 A 2 2 0 0 1 7 3 H 14 L 19 8 V 10 M 17.91 20.89 H 13.455 C 11.8832 20.89 10.6084 19.6709 10.6084 18.1675 S 11.8832 15.445 13.455 15.445 M 15.0655 13.4146 C 15.2645 13.3094 15.4769 13.2216 15.7008 13.1545 C 16.8503 12.806 18.1189 13.0371 19.0283 13.7595 C 19.9375 14.4806 20.3501 15.5847 20.11 16.655 H 20.715 A 2.1175 2.1175 90 0 1 22.0533 20.4133"
-            ></path></svg
-          >Save to browser...
-        </button> -->
+            <div
+              class="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400"
+            >
+              Export as HTML
+            </div>
+            <button
+              v-for="view in htmlViews"
+              :key="view.id"
+              :disabled="exportingKey !== null"
+              class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
+              @click="exportAsHtml(view.id)"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                />
+              </svg>
+              <span>{{
+                exportingKey === `html:${view.id}`
+                  ? `Exporting ${view.label}...`
+                  : `${view.label} (.html)`
+              }}</span>
+            </button>
+          </div>
+
+          <div
+            class="mt-2 pt-2 border-t border-zinc-200 dark:border-zinc-800 flex flex-col"
+          >
+            <button
+              :disabled="exportingKey !== null"
+              class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
+              @click="exportAsJson"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7 8h10M7 12h6m-6 4h10M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"
+                />
+              </svg>
+              <span>Export as JSON (.json)</span>
+            </button>
+            <button
+              :disabled="exportingKey !== null"
+              class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
+              @click="exportAsIcal"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+              <span>Export as iCal (.ics)</span>
+            </button>
+          </div>
+        </template>
+
+        <p
+          v-if="exportError"
+          role="alert"
+          class="mt-2 px-2 py-1.5 text-xs rounded-sm bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300"
+        >
+          {{ exportError }}
+        </p>
       </div>
       <SaveAsDialog v-model="showingSaveToBrowser" /></div
   ></Dialog>

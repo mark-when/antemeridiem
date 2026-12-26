@@ -17,6 +17,11 @@ import { dirname } from "path";
 import { fileURLToPath } from "url";
 import log from "electron-log/main";
 import type { ElectronMenuTemplateItem } from "../src/types/desktopElectron";
+import {
+  AuthorizedNativeFileRegistry,
+  extractOpenFilePaths,
+} from "./nativeFiles";
+import { createCliPathInstaller } from "./cliPathInstaller";
 
 declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
 declare const MAIN_WINDOW_VITE_NAME: string;
@@ -41,6 +46,8 @@ export const startDesktop = (options: {
   const require = createRequire(import.meta.url);
   let mainWindow: BrowserWindow | null = null;
   let pendingDeepLink: string | null = null;
+  let rendererReadyForOpenFiles = false;
+  const nativeFileRegistry = new AuthorizedNativeFileRegistry();
   const MAX_CUSTOM_DOCK_ICON_BYTES = 2 * 1024 * 1024;
   const CUSTOM_DOCK_ICON_SCALE_FACTOR = 2;
 
@@ -71,6 +78,34 @@ export const startDesktop = (options: {
       }
     }
   };
+
+  const handleOpenFiles = (filePaths: readonly string[]) => {
+    const descriptors = nativeFileRegistry.authorizeMany(filePaths);
+    if (descriptors.length === 0) {
+      return;
+    }
+    if (
+      mainWindow &&
+      rendererReadyForOpenFiles &&
+      !mainWindow.isDestroyed() &&
+      !mainWindow.webContents.isLoadingMainFrame()
+    ) {
+      mainWindow.webContents.send("open-files", descriptors);
+    } else {
+      nativeFileRegistry.enqueue(descriptors);
+    }
+  };
+
+  const getCliPathInstaller = () =>
+    createCliPathInstaller({
+      app: {
+        appName: app.getName(),
+        isPackaged: app.isPackaged,
+        resourcesPath: process.resourcesPath,
+        appPath: app.getAppPath(),
+        execPath: process.execPath,
+      },
+    });
 
   const registerDeepLinkProtocol = () => {
     if (process.defaultApp && process.argv.length >= 2) {
@@ -198,6 +233,7 @@ export const startDesktop = (options: {
   };
 
   const createWindow = () => {
+    rendererReadyForOpenFiles = false;
     // Create the browser window
     mainWindow = new BrowserWindow({
       width: 1200,
@@ -225,6 +261,7 @@ export const startDesktop = (options: {
 
     mainWindow.on("closed", () => {
       mainWindow = null;
+      rendererReadyForOpenFiles = false;
     });
     mainWindow.on("enter-full-screen", sendFullScreenState);
     mainWindow.on("leave-full-screen", sendFullScreenState);
@@ -425,10 +462,18 @@ export const startDesktop = (options: {
     process.exit(0);
   }
 
-  app.on("second-instance", (_event, argv) => {
+  app.on("second-instance", (_event, argv, workingDirectory) => {
     const url = extractDeepLink(argv);
     if (url) {
       handleDeepLink(url);
+    }
+    const filePaths = extractOpenFilePaths(argv, {
+      deepLinkScheme: DEEP_LINK_SCHEME,
+      isPackaged: app.isPackaged && !process.defaultApp,
+      cwd: workingDirectory || process.cwd(),
+    });
+    if (filePaths.length > 0) {
+      handleOpenFiles(filePaths);
     }
     if (!services?.isQuitting()) ensureWindowVisible();
   });
@@ -436,6 +481,14 @@ export const startDesktop = (options: {
   app.on("open-url", (event, url) => {
     event.preventDefault();
     handleDeepLink(url);
+  });
+
+  app.on("open-file", (event, filePath) => {
+    event.preventDefault();
+    handleOpenFiles([filePath]);
+    if (app.isReady() && !services?.isQuitting()) {
+      ensureWindowVisible();
+    }
   });
 
   if (!isHandlingSquirrelStartup) {
@@ -509,6 +562,14 @@ export const startDesktop = (options: {
       if (initialDeepLink) {
         handleDeepLink(initialDeepLink);
       }
+      const initialFilePaths = extractOpenFilePaths(process.argv, {
+        deepLinkScheme: DEEP_LINK_SCHEME,
+        isPackaged: app.isPackaged && !process.defaultApp,
+        cwd: process.cwd(),
+      });
+      if (initialFilePaths.length > 0) {
+        handleOpenFiles(initialFilePaths);
+      }
     });
   }
 
@@ -542,6 +603,27 @@ export const startDesktop = (options: {
   });
 
   ipcMain.handle("get-initial-deep-link", () => pendingDeepLink);
+
+  ipcMain.handle("get-initial-open-files", () => {
+    rendererReadyForOpenFiles = true;
+    return nativeFileRegistry.drainPending();
+  });
+
+  ipcMain.handle("native-file:read", async (_event, filePath: string) =>
+    nativeFileRegistry.read(filePath),
+  );
+
+  ipcMain.handle(
+    "native-file:write",
+    async (_event, filePath: string, content: string) =>
+      nativeFileRegistry.write(filePath, content),
+  );
+
+  ipcMain.handle("cli:status", async () => getCliPathInstaller().getStatus());
+  ipcMain.handle("cli:install", async () => getCliPathInstaller().install());
+  ipcMain.handle("cli:uninstall", async () =>
+    getCliPathInstaller().uninstall(),
+  );
 
   ipcMain.handle(
     "get-is-full-screen",

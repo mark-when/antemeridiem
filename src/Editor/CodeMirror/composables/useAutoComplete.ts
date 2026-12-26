@@ -244,23 +244,18 @@ export const useAutoComplete = (tags: ReturnType<typeof useTags>) => {
   };
 
   const sectionSource: CompletionSource = (context) => {
-    const word = context.matchBefore(/^\w*$/);
-    if (!word) {
-      return null;
-    }
-    const snippets = [
-      snippetCompletion("section\n${}\nend", { label: "section" }),
-      snippetCompletion("group\n${}\nend", { label: "group" }),
-    ];
-    const kws: Completion[] = ["end", "endSection", "endGroup"].map(keyword);
-    if (word) {
-      return {
-        from: word!.from,
-        options: kws.concat(snippets),
-        validFor: /^(\w*)?$/,
-      };
-    }
-    return null;
+    const word = context.matchBefore(/^\s*\w*$/);
+    if (!word) return null;
+    return {
+      from: word.from + word.text.length - word.text.trimStart().length,
+      options: [
+        snippetCompletion("section ${Title}\n${}\nendSection", {
+          label: "section",
+        }),
+        keyword("endSection"),
+      ],
+      validFor: /^\w*$/,
+    };
   };
 
   const tagSource: CompletionSource = (context) => {

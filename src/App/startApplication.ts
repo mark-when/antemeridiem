@@ -6,6 +6,7 @@ import Root from "../Root.vue";
 import { useRouter } from "../router";
 import { createHead } from "@vueuse/head";
 import { setupElectronDeepLinking } from "../electronDeepLink";
+import { setupElectronNativeFiles } from "../electronNativeFiles";
 import { setupElectronMenu } from "@/Toolbar/setupElectronMenu";
 import { pinia } from "./pinia";
 import {
@@ -46,6 +47,7 @@ export const startApplication = (composition?: ProductComposition) => {
     app.use(createHead());
     app.use(ui);
     setupElectronMenu(pinia);
+    setupElectronNativeFiles(pinia);
     app.mount("#app");
     return { app, router, pinia };
   } catch (error) {

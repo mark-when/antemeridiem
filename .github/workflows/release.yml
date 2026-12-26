@@ -97,6 +97,19 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Prepare local assets
         run: npm run prepare:assets:local
+      - name: Build CLI bundle
+        run: npm run build:cli
+      - name: Prepare x64 CLI Node runtime
+        if: matrix.arch == 'x64'
+        run: |
+          NODE_VERSION=$(node -p "process.versions.node")
+          ARCHIVE_PATH="$RUNNER_TEMP/node-v${NODE_VERSION}-darwin-x64.tar.gz"
+          EXTRACT_DIR="$RUNNER_TEMP/node-v${NODE_VERSION}-darwin-x64"
+          curl --fail --silent --show-error --location \
+            "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-darwin-x64.tar.gz" \
+            -o "$ARCHIVE_PATH"
+          tar -xzf "$ARCHIVE_PATH" -C "$RUNNER_TEMP"
+          echo "MERIDIEM_CLI_NODE_PATH=${EXTRACT_DIR}/bin/node" >> "$GITHUB_ENV"
       - name: Install Apple codesigning certificate
         if: steps.signing.outputs.enabled == 'true'
         env:
@@ -162,6 +175,18 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Prepare local assets
         run: npm run prepare:assets:local
+      - name: Build CLI bundle
+        run: npm run build:cli
+      - name: Prepare ARM64 CLI Node runtime
+        if: matrix.arch == 'arm64'
+        shell: pwsh
+        run: |
+          $nodeVersion = (node --version).TrimStart("v")
+          $archivePath = Join-Path $env:RUNNER_TEMP "node-v$nodeVersion-win-arm64.zip"
+          $extractPath = Join-Path $env:RUNNER_TEMP "node-v$nodeVersion-win-arm64"
+          Invoke-WebRequest "https://nodejs.org/dist/v$nodeVersion/node-v$nodeVersion-win-arm64.zip" -OutFile $archivePath
+          Expand-Archive -Path $archivePath -DestinationPath $env:RUNNER_TEMP
+          "MERIDIEM_CLI_NODE_PATH=$(Join-Path $extractPath 'node.exe')" | Out-File -FilePath $env:GITHUB_ENV -Append
       - name: Auth with Azure (optional Windows signing)
         if: vars.AZURE_CLIENT_ID != '' && vars.AZURE_TENANT_ID != '' && vars.AZURE_SUBSCRIPTION_ID != ''
         uses: azure/login@v2

@@ -39,6 +39,10 @@ export default createForgeConfig({
   main: "products/local/electron/main.ts",
   preload: "products/local/electron/preload.ts",
   renderer: "vite.renderer.local.config.ts",
+  cli: {
+    enabled: true,
+    appName: "Ante Meridiem",
+  },
   signing: {
     ...(windowsSigning
       ? { windowsSign: { ...windowsSigning, hashes: ["sha256" as HASHES] } }

@@ -7,6 +7,7 @@ import type {
   DesktopElectronAPI,
   ElectronContextMenuOptions,
   ElectronMenuTemplateItem,
+  NativeOpenFileDescriptor,
 } from "../src/types/desktopElectron";
 
 export const exposeDesktopApi = <T extends Partial<DesktopElectronAPI>>(
@@ -25,6 +26,20 @@ export const exposeDesktopApi = <T extends Partial<DesktopElectronAPI>>(
       return () => ipcRenderer.removeListener("deep-link", listener);
     },
     getInitialDeepLink: () => ipcRenderer.invoke("get-initial-deep-link"),
+    getInitialOpenFiles: () => ipcRenderer.invoke("get-initial-open-files"),
+    onOpenFiles: (callback: (files: NativeOpenFileDescriptor[]) => void) => {
+      const listener = (_event: unknown, files: NativeOpenFileDescriptor[]) =>
+        callback(files);
+      ipcRenderer.on("open-files", listener);
+      return () => ipcRenderer.removeListener("open-files", listener);
+    },
+    readNativeFile: (filePath: string) =>
+      ipcRenderer.invoke("native-file:read", filePath),
+    writeNativeFile: (filePath: string, content: string) =>
+      ipcRenderer.invoke("native-file:write", filePath, content),
+    getCliPathStatus: () => ipcRenderer.invoke("cli:status"),
+    installCliInPath: () => ipcRenderer.invoke("cli:install"),
+    uninstallCliFromPath: () => ipcRenderer.invoke("cli:uninstall"),
     getIsFullScreen: () => ipcRenderer.invoke("get-is-full-screen"),
     onFullScreenChange: (callback: (isFullScreen: boolean) => void) => {
       const listener = (_event: unknown, isFullScreen: boolean) =>

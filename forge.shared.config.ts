@@ -175,6 +175,225 @@ const registerMacDockTilePlugin = (buildPath: string) => {
   }
 };
 
+export const getPackagedResourcesDirectory = (
+  buildPath: string,
+  platform: string,
+) => {
+  if (platform !== "darwin" && platform !== "mas") {
+    return path.join(buildPath, "resources");
+  }
+
+  const appBundlePath = getMacAppBundlePath(buildPath);
+  return path.join(appBundlePath, "Contents", "Resources");
+};
+
+export type CliPackagingOptions = {
+  enabled?: boolean;
+  /**
+   * Relative path from `<resourcesDir>/cli/` to the Node executable.
+   * May be a function of target `platform`. When omitted, Node is copied into
+   * `<resourcesDir>/cli/node` (or `node.exe` on Windows).
+   */
+  nodeRelativePath?: string | ((platform: string) => string);
+  appName?: string;
+  viewsDir?: string;
+};
+
+const renderPosixCliLauncher = (appName: string, posixNodeRel: string) => {
+  const escapedAppName = appName.replace(/'/g, "'\\''");
+  const normalizedNodeRel =
+    posixNodeRel.startsWith("./") ||
+    posixNodeRel.startsWith("../") ||
+    posixNodeRel.startsWith("/")
+      ? posixNodeRel
+      : `./${posixNodeRel}`;
+
+  return [
+    "#!/bin/sh",
+    "set -eu",
+    "",
+    'SOURCE="$0"',
+    'while [ -L "$SOURCE" ]; do',
+    '  DIR="$(CDPATH= cd -P -- "$(dirname -- "$SOURCE")" && pwd)"',
+    '  LINK="$(readlink -- "$SOURCE")"',
+    '  case "$LINK" in',
+    '    /*) SOURCE="$LINK" ;;',
+    '    *) SOURCE="$DIR/$LINK" ;;',
+    "  esac",
+    "done",
+    'CLI_DIR="$(CDPATH= cd -P -- "$(dirname -- "$SOURCE")" && pwd)"',
+    "",
+    'if [ -z "${MW_APP_NAME:-}" ]; then',
+    `  MW_APP_NAME='${escapedAppName}'`,
+    "  export MW_APP_NAME",
+    "fi",
+    "",
+    'if [ -z "${MW_VIEWS_DIR:-}" ] && [ -d "$CLI_DIR/views" ]; then',
+    '  MW_VIEWS_DIR="$CLI_DIR/views"',
+    "  export MW_VIEWS_DIR",
+    "fi",
+    "",
+    'if [ -z "${MW_APP_PATH:-}" ]; then',
+    '  CHECK_DIR="$CLI_DIR"',
+    '  while [ "$CHECK_DIR" != "/" ]; do',
+    '    case "$CHECK_DIR" in',
+    "      *.app)",
+    '        MW_APP_PATH="$CHECK_DIR"',
+    "        export MW_APP_PATH",
+    "        break",
+    "        ;;",
+    "    esac",
+    '    CHECK_DIR="$(dirname -- "$CHECK_DIR")"',
+    "  done",
+    "fi",
+    "",
+    `NODE_BIN="$CLI_DIR/${normalizedNodeRel}"`,
+    'if [ ! -x "$NODE_BIN" ]; then',
+    '  NODE_BIN="node"',
+    "fi",
+    'exec "$NODE_BIN" "$CLI_DIR/cli.mjs" "$@"',
+    "",
+  ].join("\n");
+};
+
+const renderWindowsCliLauncher = (appName: string, winNodeRel: string) => {
+  const normalizedNodeRel = winNodeRel
+    .replace(/^\.[\\/]/, "")
+    .replace(/\//g, "\\");
+
+  return [
+    "@echo off",
+    "setlocal",
+    'set "CLI_DIR=%~dp0"',
+    `if not defined MW_APP_NAME set "MW_APP_NAME=${appName}"`,
+    'if not defined MW_VIEWS_DIR if exist "%CLI_DIR%views" set "MW_VIEWS_DIR=%CLI_DIR%views"',
+    `set "NODE_BIN=%CLI_DIR%${normalizedNodeRel}"`,
+    'if not exist "%NODE_BIN%" set "NODE_BIN=node"',
+    '"%NODE_BIN%" "%CLI_DIR%cli.mjs" %*',
+    'set "EXIT_CODE=%ERRORLEVEL%"',
+    "endlocal & exit /b %EXIT_CODE%",
+    "",
+  ].join("\r\n");
+};
+
+export const createStageCliBundleHook = (options: {
+  antemeridiemRoot: string;
+  productRoot: string;
+  local: boolean;
+  appName: string;
+  nodeRelativePath?: string | ((platform: string) => string);
+  viewsDir?: string;
+}) => {
+  return (
+    buildPath: string,
+    _electronVersion: string,
+    platform: string,
+    arch: string,
+    done: (error?: Error) => void,
+  ) => {
+    try {
+      const cliBundleSource = path.join(
+        options.antemeridiemRoot,
+        "dist-cli",
+        "cli.mjs",
+      );
+      if (!fs.existsSync(cliBundleSource)) {
+        throw new Error(
+          `CLI bundle is missing at ${cliBundleSource}. Run "npm run build:cli" before packaging.`,
+        );
+      }
+
+      const viewsCandidates = options.viewsDir
+        ? [path.resolve(options.productRoot, options.viewsDir)]
+        : [
+            path.join(
+              options.productRoot,
+              options.local ? ".local-assets" : "public",
+              "_bundled-views",
+            ),
+            path.join(
+              options.antemeridiemRoot,
+              ".local-assets",
+              "_bundled-views",
+            ),
+          ];
+      const viewsSource = viewsCandidates.find((candidate) =>
+        fs.existsSync(candidate),
+      );
+      if (!viewsSource) {
+        throw new Error(
+          `Bundled views directory is missing (checked: ${viewsCandidates.join(", ")}). ` +
+            `Run "npm run prepare:assets${options.local ? ":local" : ""}" before packaging.`,
+        );
+      }
+
+      const resourcesDir = getPackagedResourcesDirectory(buildPath, platform);
+      const cliDir = path.join(resourcesDir, "cli");
+      fs.rmSync(cliDir, { recursive: true, force: true });
+      fs.mkdirSync(cliDir, { recursive: true });
+
+      fs.copyFileSync(cliBundleSource, path.join(cliDir, "cli.mjs"));
+      fs.cpSync(viewsSource, path.join(cliDir, "views"), { recursive: true });
+
+      let posixNodeRel: string;
+      let winNodeRel: string;
+
+      if (options.nodeRelativePath) {
+        const resolvedRel =
+          typeof options.nodeRelativePath === "function"
+            ? options.nodeRelativePath(platform)
+            : options.nodeRelativePath;
+        posixNodeRel = resolvedRel.replace(/\\/g, "/");
+        winNodeRel = resolvedRel;
+      } else {
+        const configuredRuntimePath = process.env.MERIDIEM_CLI_NODE_PATH?.trim();
+        const runtimePath = configuredRuntimePath || process.execPath;
+        const runtimePlatform = platform === "mas" ? "darwin" : platform;
+        const targetMatchesHost =
+          runtimePlatform === process.platform &&
+          arch !== "universal" &&
+          arch === process.arch;
+
+        if (!configuredRuntimePath && !targetMatchesHost) {
+          throw new Error(
+            `Cannot bundle host Node ${process.platform}/${process.arch} for target ${platform}/${arch}. ` +
+              "Set MERIDIEM_CLI_NODE_PATH to a Node executable built for the target.",
+          );
+        }
+
+        const nodeFilename = platform === "win32" ? "node.exe" : "node";
+        const packagedNodePath = path.join(cliDir, nodeFilename);
+        fs.copyFileSync(runtimePath, packagedNodePath);
+        if (platform !== "win32") {
+          fs.chmodSync(packagedNodePath, 0o755);
+        }
+        posixNodeRel = `./${nodeFilename}`;
+        winNodeRel = nodeFilename;
+      }
+
+      const posixLauncherPath = path.join(cliDir, "mw");
+      const windowsLauncherPath = path.join(cliDir, "mw.cmd");
+      fs.writeFileSync(
+        posixLauncherPath,
+        renderPosixCliLauncher(options.appName, posixNodeRel),
+        "utf8",
+      );
+      if (platform !== "win32") {
+        fs.chmodSync(posixLauncherPath, 0o755);
+      }
+      fs.writeFileSync(
+        windowsLauncherPath,
+        renderWindowsCliLauncher(options.appName, winNodeRel),
+        "utf8",
+      );
+
+      done();
+    } catch (error) {
+      done(error instanceof Error ? error : new Error(String(error)));
+    }
+  };
+};
+
 export const createForgeConfig = (product: {
   local?: boolean;
   root?: string;
@@ -193,6 +412,7 @@ export const createForgeConfig = (product: {
   afterCopyExtraResources?: NonNullable<
     ForgeConfig["packagerConfig"]
   >["afterCopyExtraResources"];
+  cli?: CliPackagingOptions;
 }): ForgeConfig => {
   const local = !!product.local;
   const productRoot = product.root ?? __dirname;
@@ -201,6 +421,27 @@ export const createForgeConfig = (product: {
     product.iconsDirectory ?? "public/icons",
   );
   const name = local ? "Ante Meridiem" : "Meridiem";
+  const existingAfterCopyExtraResources = Array.isArray(
+    product.afterCopyExtraResources,
+  )
+    ? product.afterCopyExtraResources
+    : product.afterCopyExtraResources
+      ? [product.afterCopyExtraResources]
+      : [];
+  const afterCopyExtraResources =
+    product.cli?.enabled === false
+      ? existingAfterCopyExtraResources
+      : [
+          ...existingAfterCopyExtraResources,
+          createStageCliBundleHook({
+            antemeridiemRoot: __dirname,
+            productRoot,
+            local,
+            appName: product.cli?.appName ?? name,
+            nodeRelativePath: product.cli?.nodeRelativePath,
+            viewsDir: product.cli?.viewsDir,
+          }),
+        ];
   const config: ForgeConfig = {
     ...(local ? { outDir: "out/local" } : {}),
     packagerConfig: {
@@ -209,7 +450,7 @@ export const createForgeConfig = (product: {
       ...(local ? { appBundleId: "com.markwhen.antemeridiem" } : {}),
       icon: path.join(iconsDirectory, "icon"),
       extraResource: [iconsDirectory, ...(product.extraResource ?? [])],
-      afterCopyExtraResources: product.afterCopyExtraResources,
+      afterCopyExtraResources,
       ...product.signing,
     },
     rebuildConfig: {},

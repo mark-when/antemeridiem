@@ -22,9 +22,38 @@ export type ElectronUpdateInfo = {
   updateURL?: string;
 };
 
+export type NativeOpenFileDescriptor = {
+  path: string;
+  name: string;
+};
+
+export type CliPathStatus = {
+  supported: boolean;
+  installed: boolean;
+  installedByOtherApp?: string;
+  cliPath: string | null;
+  installPath: string | null;
+  warning?: string;
+};
+
+export type CliPathActionResult = {
+  ok: boolean;
+  status: CliPathStatus;
+  error?: string;
+};
+
 export type DesktopElectronAPI = {
   onDeepLink: (callback: (url: string) => void) => () => void;
   getInitialDeepLink?: () => Promise<string | null>;
+  getInitialOpenFiles?: () => Promise<NativeOpenFileDescriptor[]>;
+  onOpenFiles?: (
+    callback: (files: NativeOpenFileDescriptor[]) => void,
+  ) => () => void;
+  readNativeFile?: (filePath: string) => Promise<string>;
+  writeNativeFile?: (filePath: string, content: string) => Promise<void>;
+  getCliPathStatus?: () => Promise<CliPathStatus>;
+  installCliInPath?: () => Promise<CliPathActionResult>;
+  uninstallCliFromPath?: () => Promise<CliPathActionResult>;
   getIsFullScreen?: () => Promise<boolean>;
   onFullScreenChange?: (
     callback: (isFullScreen: boolean) => void,

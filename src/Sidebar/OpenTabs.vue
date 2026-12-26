@@ -10,6 +10,7 @@ import {
   DraftStorage,
   FileHandleStorage,
   FileStorage,
+  NativeFileStorage,
   type StorageType,
 } from "@/Storage/Storager";
 import { pathWithSlash } from "@/Menu/Account/utilities";
@@ -42,6 +43,11 @@ const pageLabel = (page: SomePage) => {
       page.storage instanceof FileHandleStorage
     ) {
       label = page.storage.fileHandle.name;
+    } else if (
+      page.storage.type === "nativeFile" &&
+      page.storage instanceof NativeFileStorage
+    ) {
+      label = page.storage.name;
     } else if (
       page.storage.type === "file" &&
       page.storage instanceof FileStorage

@@ -1,10 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { promisify } from "node:util";
 import { listPackage, extractFile } from "@electron/asar";
 
 import { launch, resources } from "./app";
+
+const execFileAsync = promisify(execFile);
 
 test("packaged local app omits connected services and private views", async () => {
   const files = listPackage(path.join(resources, "app.asar"), {
@@ -51,6 +55,65 @@ test("packaged local app omits connected services and private views", async () =
   await expect(
     readFile(path.join(resources, "sync-agent/package.json")),
   ).rejects.toThrow();
+});
+
+test("packaged local app bundles standalone headless mw CLI", async () => {
+  const cliDir = path.join(resources, "cli");
+  const cliEntries = await readdir(cliDir);
+  expect(cliEntries).toContain("cli.mjs");
+  expect(cliEntries).toContain("mw");
+  expect(cliEntries).toContain("mw.cmd");
+  expect(cliEntries).toContain("views");
+  expect(cliEntries).toContain(process.platform === "win32" ? "node.exe" : "node");
+
+  const launcher = path.join(
+    cliDir,
+    process.platform === "win32" ? "mw.cmd" : "mw",
+  );
+  const { stdout: versionOut } = await execFileAsync(launcher, ["--version"]);
+  expect(versionOut.trim()).toContain("Ante Meridiem");
+
+  const workDir = await mkdtemp(path.join(os.tmpdir(), "meridiem-cli-smoke-"));
+  try {
+    const mwFile = path.join(workDir, "smoke.mw");
+    const htmlFile = path.join(workDir, "timeline.html");
+    const icsFile = path.join(workDir, "smoke.ics");
+    await writeFile(mwFile, "2026-05-01: Packaged CLI event #work\n", "utf8");
+
+    const { stdout: parsedOut } = await execFileAsync(launcher, [
+      "parse",
+      mwFile,
+    ]);
+    const parsed = JSON.parse(parsedOut);
+    expect(parsed.events).toBeTruthy();
+
+    await execFileAsync(launcher, [
+      "render",
+      mwFile,
+      "--view",
+      "timeline",
+      "--theme",
+      "dark",
+      "-o",
+      htmlFile,
+    ]);
+    const html = await readFile(htmlFile, "utf8");
+    expect(html).toContain("__markwhen_initial_state");
+    expect(html).toContain("__markwhen_initial_app_state");
+
+    await execFileAsync(launcher, ["convert", mwFile, "-o", icsFile]);
+    const ics = await readFile(icsFile, "utf8");
+    expect(ics).toContain("BEGIN:VCALENDAR");
+
+    const { stdout: checkOut } = await execFileAsync(launcher, [
+      "check",
+      mwFile,
+      "--json",
+    ]);
+    expect(JSON.parse(checkOut).ok).toBe(true);
+  } finally {
+    await rm(workDir, { recursive: true, force: true });
+  }
 });
 
 test("packaged local app restores edits after restart and round-trips a disk file offline", async ({}, testInfo) => {
