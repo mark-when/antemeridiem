@@ -198,8 +198,3 @@ body:has(dialog[open]) {
   font-weight: bold;
   font-style: italic;
 }
-
-@font-face {
-  font-family: 'Virgil';
-  src: url("https://excalidraw.com/Virgil.woff2");
-}

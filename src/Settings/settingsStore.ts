@@ -46,6 +46,23 @@ export const useSettingsStore = defineStore("appSettings", () => {
     },
   };
   const editorAppearance = ref<EditorAppearance>(defaultEditorAppearance);
+  // Register the remote face only while an editor setting opts into it.
+  if (typeof FontFace !== "undefined" && document.fonts) {
+    let virgil: FontFace | undefined;
+    watchEffect((onCleanup) => {
+      const { defaults, byFileType } = editorAppearance.value;
+      const selected = [defaults, ...Object.values(byFileType)].some(
+        (entry) => entry?.font === "Virgil"
+      );
+      if (!selected) return;
+      const face = (virgil ??= new FontFace(
+        "Virgil",
+        'url("https://excalidraw.com/Virgil.woff2")'
+      ));
+      document.fonts.add(face);
+      onCleanup(() => document.fonts.delete(face));
+    });
+  }
   const clampFontSize = (value: number) => Math.max(8, Math.min(20, value));
   const convertLegacyPercentToPt = (value: number) =>
     Math.round((value / 100) * 12);

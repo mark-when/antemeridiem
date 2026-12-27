@@ -16,4 +16,4 @@ Ante Meridiem is licensed under the [MIT License](LICENSE). It bundles or refere
 
 ### Virgil
 
-- `src/index.css` declares an optional `@font-face` referencing `https://excalidraw.com/Virgil.woff2`. No font file is bundled in this repository; it is only requested if the user selects `Virgil` in editor settings.
+- The editor registers the optional font at `https://excalidraw.com/Virgil.woff2` when you select Virgil in editor settings. The app does not bundle the font file.

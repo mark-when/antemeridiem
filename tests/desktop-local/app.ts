@@ -74,9 +74,15 @@ export const launch = async (profile: string) => {
     const errors: string[] = [];
     const requests: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await context.route(/^https?:/, (route) => {
-      requests.push(route.request().url());
-      return route.abort();
+    // Playwright routing can stall Electron's file: iframe navigations.
+    // Block web traffic in Chromium while observing requests across the context.
+    const session = await context.newCDPSession(page);
+    await session.send("Network.enable");
+    await session.send("Network.setBlockedURLs", {
+      urls: ["http://*", "https://*"],
+    });
+    context.on("request", (request) => {
+      if (/^https?:/.test(request.url())) requests.push(request.url());
     });
     return { page, errors, requests, close: () => close(child, browser) };
   } catch (error) {
