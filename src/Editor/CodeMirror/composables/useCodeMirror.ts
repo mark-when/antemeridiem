@@ -701,7 +701,10 @@ export const useCodeMirror = (
 
   const toHuman = (d: Duration) => {
     const rescaled = roundToMinutes(d).rescale();
-    return rescaled.toHuman();
+    // These units are written back into Markwhen syntax, not displayed as UI.
+    return rescaled
+      .reconfigure({ locale: "en-US", numberingSystem: "latn" })
+      .toHuman();
   };
 
   const rangeStringFromDiff = (
@@ -778,7 +781,51 @@ export const useCodeMirror = (
             ? relativeMatches[1]
             : undefined;
 
-      if (movingFrom && movingTo) {
+      // RELATIVE_TIME_REGEX captures the direction and event reference first.
+      // The parser records the actual anchor, even for non-adjacent events.
+      const direction = fromRelative?.[1];
+      const before = direction === "before" || direction === "by";
+      const anchor = before ? event.toRelativeTo : event.fromRelativeTo;
+      const reference = fromRelative?.[2]?.trim();
+      const endReference = toRelative?.[2]?.trim();
+      const relativeEnd =
+        endReference && event.toRelativeTo && !before
+          ? [
+              endReference,
+              toHuman(
+                range.toDateTime.diff(DateTime.fromISO(event.toRelativeTo.dt)),
+              ),
+            ].join(" ")
+          : undefined;
+      if (
+        fromRelative &&
+        anchor &&
+        (toRelative || fromRelative[0] === event.firstLine.datePart)
+      ) {
+        const origin = DateTime.fromISO(anchor.dt);
+        // Crossing a "before" anchor requires a forward expression. Its
+        // implicit reference is the event start, unlike "after".
+        const crossed = before && +range.toDateTime > +origin;
+        const offset =
+          before && !crossed
+            ? origin.diff(range.toDateTime)
+            : range.fromDateTime.diff(origin);
+        const first = [
+          crossed ? "" : direction,
+          crossed && !reference?.includes(".")
+            ? `${reference ?? ""}.start`
+            : reference,
+          +offset ? toHuman(offset) : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        const second =
+          relativeEnd ?? toHuman(range.toDateTime.diff(range.fromDateTime));
+        newDateRangeString = first ? `${first} / ${second}` : second;
+      } else if (relativeEnd && !fromRelative) {
+        const start = range.fromDateTime.toISODate();
+        newDateRangeString = `${start} / ${relativeEnd}`;
+      } else if (movingFrom && (movingTo || (!fromRelative && toRelative))) {
         if (fromRelative && toRelative) {
           const newRangeString = rangeStringFromDiff(
             originalRange,
@@ -870,8 +917,6 @@ export const useCodeMirror = (
           if (newRangeString) {
             newDateRangeString = newRangeString;
           }
-        } else if (toRelative) {
-          console.log("unimplemented");
         }
       } else if (movingTo) {
         if (fromRelative && toRelative) {
