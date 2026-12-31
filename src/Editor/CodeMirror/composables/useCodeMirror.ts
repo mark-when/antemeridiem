@@ -699,10 +699,26 @@ export const useCodeMirror = (
     return d;
   };
 
-  const toHuman = (d: Duration) => {
-    const rescaled = roundToMinutes(d).rescale();
-    return rescaled.toHuman();
-  };
+  // These units are written back into Markwhen syntax, not displayed as UI.
+  const syntaxLocale = { locale: "en-US", numberingSystem: "latn" };
+  const toHuman = (d: Duration) =>
+    roundToMinutes(d).rescale().reconfigure(syntaxLocale).toHuman();
+
+  // Diff the endpoints in calendar weeks and smaller units. Rescaling an
+  // elapsed duration can turn four weeks into a month of a different length.
+  const relativeDiff = (end: DateTime, start: DateTime) =>
+    end
+      .diff(start, [
+        "weeks",
+        "days",
+        "hours",
+        "minutes",
+        "seconds",
+        "milliseconds",
+      ])
+      .removeZeros()
+      .reconfigure(syntaxLocale)
+      .toHuman({ useGrouping: false });
 
   const rangeStringFromDiff = (
     originalRange: DateRange,
@@ -750,9 +766,8 @@ export const useCodeMirror = (
     const inTextFrom = event.textRanges.datePart.from;
     const inTextTo = event.textRanges.datePart.to;
 
-    const relativeMatches = getRelativeTimeMatches(
-      event.firstLine.datePart || "",
-    );
+    const datePart = event.firstLine.datePart ?? "";
+    const relativeMatches = getRelativeTimeMatches(datePart);
     if (relativeMatches.length) {
       if (relativeMatches.length > 2) {
         console.warn("We shouldn't have more than 2 relative matches");
@@ -764,21 +779,67 @@ export const useCodeMirror = (
       const movingFrom = +originalRange.fromDateTime !== +range.fromDateTime;
       const movingTo = +originalRange.toDateTime !== +range.toDateTime;
 
-      const indexOfFirst = event.firstLine.datePart!.indexOf(
-        relativeMatches[0][0],
-      );
-      const indexOfSecond = event.firstLine.datePart!.indexOf(
-        relativeMatches[1]?.[0],
-      );
-      const fromRelative = indexOfFirst === 0 ? relativeMatches[0] : undefined;
-      const toRelative =
-        indexOfFirst > 0
-          ? relativeMatches[0]
-          : indexOfSecond > 0
-            ? relativeMatches[1]
-            : undefined;
+      const startsRelative = relativeMatches[0].index === 0;
+      const fromRelative = startsRelative ? relativeMatches[0] : undefined;
+      const toRelative = relativeMatches[startsRelative ? 1 : 0];
 
-      if (movingFrom && movingTo) {
+      // RELATIVE_TIME_REGEX captures the direction and event reference first.
+      // The parser records the actual anchor, even for non-adjacent events.
+      const direction = fromRelative?.[1];
+      const before = direction === "before" || direction === "by";
+      const anchor = before ? event.toRelativeTo : event.fromRelativeTo;
+      const reference = fromRelative?.[2]?.trim();
+      const endReference = toRelative?.[2]?.trim();
+      const relativeEnd =
+        endReference && event.toRelativeTo && !before
+          ? [
+              endReference,
+              relativeDiff(
+                range.toDateTime,
+                DateTime.fromISO(event.toRelativeTo.dt),
+              ),
+            ]
+              .filter(Boolean)
+              .join(" ")
+          : undefined;
+      if (
+        fromRelative &&
+        anchor &&
+        (toRelative || fromRelative[0] === datePart)
+      ) {
+        const origin = DateTime.fromISO(anchor.dt);
+        // Crossing a "before" anchor requires a forward expression. Its
+        // implicit reference is the event start, unlike "after".
+        const crossed = before && +range.toDateTime > +origin;
+        const offset =
+          before && !crossed
+            ? relativeDiff(origin, range.toDateTime)
+            : relativeDiff(range.fromDateTime, origin);
+        const first = [
+          crossed ? "" : direction,
+          crossed && !reference?.includes(".")
+            ? `${reference ?? ""}.start`
+            : reference,
+          offset,
+        ]
+          .filter(Boolean)
+          .join(" ");
+        const second =
+          relativeEnd ??
+          (relativeDiff(range.toDateTime, range.fromDateTime) || "0 days");
+        newDateRangeString = first ? `${first} / ${second}` : second;
+      } else if (relativeEnd && !fromRelative) {
+        // Keep the authored start and separator on a right-edge resize.
+        // When the start moves, a date alone would silently drop its time.
+        const from = range.fromDateTime;
+        const format = from.equals(from.startOf("day"))
+          ? "yyyy-MM-dd"
+          : "yyyy-MM-dd HH:mm";
+        const prefix = movingFrom
+          ? `${from.toFormat(format, syntaxLocale)} /`
+          : datePart.slice(0, toRelative.index).trimEnd();
+        newDateRangeString = `${prefix} ${relativeEnd}`;
+      } else if (movingFrom && (movingTo || (!fromRelative && toRelative))) {
         if (fromRelative && toRelative) {
           const newRangeString = rangeStringFromDiff(
             originalRange,
@@ -870,8 +931,6 @@ export const useCodeMirror = (
           if (newRangeString) {
             newDateRangeString = newRangeString;
           }
-        } else if (toRelative) {
-          console.log("unimplemented");
         }
       } else if (movingTo) {
         if (fromRelative && toRelative) {
