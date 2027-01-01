@@ -1,6 +1,6 @@
 <template>
   <a
-    class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-zinc-600 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400 dark:hover:bg-zinc-700/50 hover:bg-zinc-50"
+    class="px-4 py-2 border font-medium font-sans shrink-0 text-sm border-mw-border flex flex-row items-center gap-2 disabled:text-mw-text-muted/60 hover:bg-mw-hover"
     target="_blank"
     href="https://docs.markwhen.com"
     ><svg
@@ -39,7 +39,7 @@
       <path d="M13 18l6 -6"></path>
       <path d="M13 6l6 6"></path></svg></a
   ><a
-    class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-zinc-600 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400 dark:hover:bg-zinc-700/50 hover:bg-zinc-50"
+    class="px-4 py-2 border font-medium font-sans shrink-0 text-sm border-mw-border flex flex-row items-center gap-2 disabled:text-mw-text-muted/60 hover:bg-mw-hover"
     href="https://github.com/mark-when/antemeridiem"
     target="_blank"
     ><svg
@@ -70,7 +70,7 @@
       <path d="M13 18l6 -6"></path>
       <path d="M13 6l6 6"></path></svg></a
   ><a
-    class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-zinc-600 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400 dark:hover:bg-zinc-700/50 hover:bg-zinc-50"
+    class="px-4 py-2 border font-medium font-sans shrink-0 text-sm border-mw-border flex flex-row items-center gap-2 disabled:text-mw-text-muted/60 hover:bg-mw-hover"
     target="_blank"
     href="https://discord.gg/3rTpUD94ac"
     ><svg

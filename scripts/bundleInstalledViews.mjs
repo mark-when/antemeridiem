@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { resolveViewBundles } from "./viewBundles.mjs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,11 +11,12 @@ const { meridiem } = JSON.parse(
 );
 const destination = path.join(root, ".local-assets/_bundled-views");
 // Resolve every input before replacing the previous bundle.
-const views = meridiem.bundledVisualizations.map(({ id, packageName, aliases }) => ({
+const installed = meridiem.bundledVisualizations.map(({ id, packageName, aliases }) => ({
   id,
   aliases,
   source: require.resolve(`${packageName}/index.html`),
 }));
+const views = await resolveViewBundles(installed);
 await rm(destination, { recursive: true, force: true });
 await mkdir(destination, { recursive: true });
 for (const { id, source } of views) {
@@ -30,4 +32,4 @@ await writeFile(
     })),
   }, null, 2) + "\n",
 );
-console.log(`Bundled ${views.length} installed view packages.`);
+console.log(`Bundled ${views.length} View Protocol v2 packages.`);

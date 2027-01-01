@@ -86,6 +86,7 @@ const search = computed({
       </UTooltip>
       <UTooltip text="Settings" arrow>
         <SidebarButton
+          aria-label="Open settings"
           :selected="false"
           @click="settingsStore.showingDialog = true"
           ><svg

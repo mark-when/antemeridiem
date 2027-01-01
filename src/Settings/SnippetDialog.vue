@@ -61,25 +61,25 @@ const save = () => {
   <Dialog v-model="dialogShowing">
     <template #header>
       <div
-        class="p-2 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold"
+        class="p-mw-dialog flex flex-row items-center text-mw-text text-sm font-bold"
       >
         Snippet
       </div></template
     >
-    <form class="w-full flex px-2 pb-2 flex-col gap-2" @submit.prevent="save">
+    <form class="w-full flex px-mw-dialog pb-mw-dialog flex-col gap-2" @submit.prevent="save">
       <input
         ref="prefixInput"
         type="text"
         placeholder="prefix"
         v-model="prefix"
-        class="w-full py-1 px-2 rounded-sm outline-hidden dark:bg-zinc-700 font-bold dark:text-white bg-zinc-100 font-mono text-sm"
+        class="w-full py-1 px-2 rounded-sm outline-hidden bg-mw-elevated border border-mw-border font-bold text-mw-text font-mono text-sm"
         required
       />
       <input
         type="text"
         placeholder="template"
         v-model="template"
-        class="w-full py-1 px-2 rounded-sm outline-hidden dark:bg-zinc-700 font-bold dark:text-white bg-zinc-100 font-mono text-sm"
+        class="w-full py-1 px-2 rounded-sm outline-hidden bg-mw-elevated border border-mw-border font-bold text-mw-text font-mono text-sm"
         required
       />
       <div class="flex flex-row mt-2 gap-2">

@@ -41,13 +41,13 @@ const plaintextFontSize = makeFontSizeBinding("plaintext");
   <div class="flex flex-col gap-6 pb-4">
     <SettingsSubsection>
       <div class="flex flex-col w-full gap-2">
-        <div class="flex items-center text-sm text-zinc-600 dark:text-zinc-200">
+        <div class="flex items-center text-sm text-mw-text-secondary">
           <label for="editorKeymap" class="mr-auto">Autosave</label>
           <Switch v-model="settingsStore.autosave"></Switch>
         </div>
       </div>
       <div class="flex flex-col w-full gap-2">
-        <div class="flex items-center text-sm text-zinc-600 dark:text-zinc-200">
+        <div class="flex items-center text-sm text-mw-text-secondary">
           <label for="editorKeymap" class="mr-auto">Keymap</label
           ><SettingsSelect
             id="editorKeymap"
@@ -107,14 +107,14 @@ const plaintextFontSize = makeFontSizeBinding("plaintext");
               v-model="settingsStore.incrementalParsing"
             ></Switch>
           </div>
-          <div class="text-sm text-zinc-400">
+          <div class="text-sm text-mw-text-muted">
             Reparse only sections of the document that have been edited instead
             of the whole document. Should make for faster editing.
           </div>
         </div>
         <div class="flex flex-col gap-1">
           <p class="font-medium text-sm">Snippets</p>
-          <div class="text-sm text-zinc-400">
+          <div class="text-sm text-mw-text-muted">
             Snippets let you define completions that activate while you type.
             Read more
             <a
@@ -143,7 +143,7 @@ const plaintextFontSize = makeFontSizeBinding("plaintext");
               v-model="settingsStore.collapseOld"
             ></Switch>
           </div>
-          <div class="text-sm text-zinc-400">
+          <div class="text-sm text-mw-text-muted">
             Collapse groups of events that are more than 30 days old.
           </div>
         </div>

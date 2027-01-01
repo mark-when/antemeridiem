@@ -1,0 +1,55 @@
+/* Things (Obsidian Benchmark) — soft pill tabs, gentle card elevation, tactile checkboxes */
+
+[data-mw-region="sidebar"] {
+  background-color: var(--mw-sidebar-bg);
+  border-right: 1px solid var(--mw-border-subtle);
+}
+
+[data-mw-region="sidebar"] button,
+[data-mw-region="sidebar"] a {
+  border-radius: var(--mw-radius-md);
+}
+
+[data-mw-region="tabs"] {
+  background-color: var(--mw-tab-bg);
+  gap: 0.25rem;
+  padding-inline: 0.375rem;
+}
+
+[data-mw-region="tabs"] [data-mw-tab] {
+  border-radius: var(--mw-radius-lg);
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+[data-mw-region="tabs"] [data-mw-tab][data-mw-active="true"] {
+  background-color: var(--mw-tab-active-bg);
+  box-shadow: var(--mw-shadow-sm);
+}
+
+[data-mw-region="toolbar"] {
+  background-color: var(--mw-toolbar-bg);
+  border-bottom: 1px solid var(--mw-border-subtle);
+}
+
+[data-mw-region="editor"],
+[data-mw-region="view"] {
+  border-radius: var(--mw-radius-lg);
+  box-shadow: var(--mw-shadow-sm);
+}
+
+[data-mw-region="editor"] .ink-mde-task-marker {
+  accent-color: var(--mw-accent);
+  border-radius: 9999px;
+}
+
+[data-mw-region="right-sidebar"] {
+  background-color: var(--mw-sidebar-bg);
+  border-left: 1px solid var(--mw-border-subtle);
+}
+
+[data-mw-region="dialog"]:not([data-mw-protected]) {
+  background-color: var(--mw-dialog-bg);
+  border: 1px solid var(--mw-border-default);
+  border-radius: var(--mw-radius-lg);
+  box-shadow: var(--mw-shadow-md);
+}

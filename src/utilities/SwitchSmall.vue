@@ -6,7 +6,7 @@ const model = defineModel();
   <label class="inline-flex items-center cursor-pointer">
     <input type="checkbox" value="" class="sr-only peer" v-model="model" />
     <div
-      class="relative bg-zinc-400 w-7 h-4 peer-focus:outline-hidden rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:rtl:after:-translate-x-full peer-checked:after:border-zinc-200 after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-zinc-200 after:border-zinc-400 after:border after:rounded-full after:h-3 after:w-3 after:transition-all dark:border-zinc-600 peer-checked:bg-zinc-500"
+      class="relative bg-mw-active w-7 h-4 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:rtl:after:-translate-x-full peer-checked:after:border-mw-border after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-mw-primary after:border-mw-border-strong after:border after:rounded-full after:h-3 after:w-3 after:transition-all border-mw-border-strong peer-checked:bg-mw-accent"
     ></div>
   </label>
 </template>

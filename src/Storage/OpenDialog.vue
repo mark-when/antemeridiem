@@ -75,7 +75,7 @@ watch(
     class="lg:h-[600px] lg:w-[800px] overflow-hidden"
     ><template #header>
       <div
-        class="ml-2 p-2 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold w-full"
+        class="ml-mw-dialog p-mw-dialog flex flex-row items-center text-mw-text text-sm font-bold w-full"
       >
         <span>Open</span>
       </div></template

@@ -2,12 +2,16 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnNpmSync } from "./npmCommand.mjs";
+import { buildViewPackage, supportsViewProtocolV2 } from "./viewBundles.mjs";
 import { packageDirectories } from "./dependencyReleases.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const destination = path.resolve(process.argv[2] ?? path.join(root, ".dependency-releases"));
 const sourceRoot = path.resolve(process.argv[3] ?? path.join(root, ".."));
 await mkdir(destination, { recursive: true });
+// The views link to the local v2 client. A clean checkout has no dist yet.
+buildViewPackage(path.join(sourceRoot, "view-client"));
+
 const packages = [];
 for (const directory of packageDirectories) {
   const cwd = path.join(sourceRoot, directory);
@@ -16,6 +20,9 @@ for (const directory of packageDirectories) {
   const build = spawnNpmSync(["run", "prepack"], { cwd, stdio: "inherit" });
   if (build.error) throw build.error;
   if (build.status !== 0) throw new Error(`Build failed: ${pkg.name}`);
+  if (directory !== "editor" && !(await supportsViewProtocolV2(path.join(cwd, "dist/index.html")))) {
+    throw new Error(`${pkg.name} must embed View Protocol v2`);
+  }
   const pack = spawnNpmSync(["pack", "--ignore-scripts", "--json", "--pack-destination", destination], {
     cwd, encoding: "utf8", maxBuffer: 10 * 1024 * 1024,
   });

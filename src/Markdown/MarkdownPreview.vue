@@ -20,13 +20,13 @@ const empty = computed(() => !rawText.value.trim().length);
   <div class="markdown-preview overflow-y-auto w-full h-full">
     <div
       v-if="empty"
-      class="text-sm text-zinc-500 dark:text-zinc-400 px-6 py-4"
+      class="text-sm text-mw-text-muted px-6 py-4"
     >
       Nothing to preview yet. Add some markdown in the editor to see it rendered here.
     </div>
     <div
       v-else
-      class="px-6 py-5 prose-base leading-6 text-zinc-800 dark:text-zinc-100 markdown-preview__body"
+      class="px-6 py-5 prose-base leading-6 text-mw-text markdown-preview__body"
       v-html="rendered"
     ></div>
   </div>
@@ -36,12 +36,8 @@ const empty = computed(() => !rawText.value.trim().length);
 @reference "../index.css";
 
 .markdown-preview {
-  @apply dark:bg-zinc-800;
-  color: #111827;
-}
-
-.dark .markdown-preview {
-  color: #e5e7eb;
+  @apply bg-mw-primary;
+  color: var(--mw-text-primary);
 }
 
 .markdown-preview__body :deep(h1),
@@ -53,6 +49,7 @@ const empty = computed(() => !rawText.value.trim().length);
   font-weight: 700;
   letter-spacing: -0.01em;
   margin: 0.75em 0 0.4em;
+  color: var(--mw-syntax-heading);
 }
 
 .markdown-preview__body :deep(p) {
@@ -60,36 +57,23 @@ const empty = computed(() => !rawText.value.trim().length);
 }
 
 .markdown-preview__body :deep(a) {
-  color: #0f766e;
+  color: var(--mw-syntax-link);
   text-decoration: underline;
 }
 
-.dark .markdown-preview__body :deep(a) {
-  color: #5eead4;
-}
-
 .markdown-preview__body :deep(code) {
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--mw-syntax-code-bg);
   padding: 0.15rem 0.35rem;
   border-radius: 0.3rem;
-  font-family: ui-monospace, SFMono-Regular, SFMono-Regular, Menlo, Monaco,
-    Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: var(--mw-font-mono);
   font-size: 0.95em;
 }
 
-.dark .markdown-preview__body :deep(code) {
-  background: rgba(255, 255, 255, 0.06);
-}
-
 .markdown-preview__body :deep(pre) {
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--mw-syntax-code-bg);
   padding: 0.9rem 1rem;
   border-radius: 0.5rem;
   overflow-x: auto;
-}
-
-.dark .markdown-preview__body :deep(pre) {
-  background: rgba(255, 255, 255, 0.06);
 }
 
 .markdown-preview__body :deep(ul),
@@ -99,15 +83,10 @@ const empty = computed(() => !rawText.value.trim().length);
 }
 
 .markdown-preview__body :deep(blockquote) {
-  border-left: 4px solid #e5e7eb;
+  border-left: 4px solid var(--mw-syntax-blockquote-border);
   padding-left: 0.9rem;
-  color: #4b5563;
+  color: var(--mw-text-secondary);
   margin: 0.6em 0;
-}
-
-.dark .markdown-preview__body :deep(blockquote) {
-  border-left-color: #27272a;
-  color: #d1d5db;
 }
 
 .markdown-preview__body :deep(table) {
@@ -117,12 +96,7 @@ const empty = computed(() => !rawText.value.trim().length);
 
 .markdown-preview__body :deep(th),
 .markdown-preview__body :deep(td) {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--mw-border-default);
   padding: 0.35rem 0.6rem;
-}
-
-.dark .markdown-preview__body :deep(th),
-.dark .markdown-preview__body :deep(td) {
-  border-color: #27272a;
 }
 </style>

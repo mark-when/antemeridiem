@@ -30,7 +30,7 @@ watch(
 
 <template>
   <div
-    class="flex flex-row w-full h-full overflow-hidden relative dark:bg-zinc-800 rounded-lg shadow-xs"
+    class="flex flex-row w-full h-full overflow-hidden relative bg-mw-primary rounded-lg shadow-xs"
     ref="panelContainer"
   >
     <EditorPanel v-show="editorVisible" />

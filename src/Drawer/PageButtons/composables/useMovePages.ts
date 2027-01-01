@@ -24,10 +24,8 @@ export const useMovePages = (
   const moving = (pageIndex: number, translationAmount: number) => {
     moveFrom.value = pageIndex;
     const positions = buttons.value.map((button) => {
-      const b = button;
-      const offsetLeft = b.offsetLeft - (b.parentElement?.offsetLeft ?? 0);
-      const from = offsetLeft;
-      const to = offsetLeft + b.clientWidth + 2;
+      const from = button.offsetLeft;
+      const to = from + button.offsetWidth;
       return {
         from,
         to,
@@ -53,24 +51,16 @@ export const useMovePages = (
 
     moveTo.value = newIndex;
 
-    // We only need to change elements that are between `newIndex` and `timelineIndex`
     const rangeStart = Math.min(newIndex, pageIndex);
     const rangeEnd = Math.max(newIndex, pageIndex);
-    const padding = 0;
+    // Measure adjacent slots so the divider and themed gaps move with each tab.
     for (let i = 0; i < positions.length; i++) {
       if (i >= rangeStart && i <= rangeEnd) {
         if (i === pageIndex) {
           continue;
         }
-        if (i > pageIndex) {
-          translations.value[i] = -(
-            movingButton.to -
-            movingButton.from +
-            padding
-          );
-        } else {
-          translations.value[i] = movingButton.to - movingButton.from + padding;
-        }
+        const neighbor = i > pageIndex ? i - 1 : i + 1;
+        translations.value[i] = positions[neighbor].from - positions[i].from;
       } else {
         translations.value[i] = 0;
       }

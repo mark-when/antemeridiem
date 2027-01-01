@@ -50,7 +50,7 @@ const select = () => eventDetail.setDetailEventPath(props.eventPath);
     class="rounded-sm pt-px text-xs select-none pl-1 relative"
     :class="{
       'text-transparent': !hovering,
-      'text-zinc-400 dark:text-zinc-500': hovering,
+      'text-mw-text-muted': hovering,
     }"
     style="font-family: system-ui"
     v-on="events"

@@ -37,14 +37,14 @@ watch(resizing, (r) => {
       left: `calc(${left + xDiff}px - 0.125rem)`,
     }"
     :class="{
-      'hover:bg-theme-400 cursor-ew-resize z-30': !page.panels.isMoving.value,
+      'hover:bg-mw-accent cursor-ew-resize z-30': !page.panels.isMoving.value,
     }"
   >
     <div
       class="w-px h-full transition rounded-sm"
       :class="{
         'bg-transparent': page.panels.isMoving.value,
-        'bg-zinc-300 dark:bg-zinc-700 group-hover:bg-theme-400':
+        'bg-mw-border group-hover:bg-mw-accent':
           !page.panels.isMoving.value,
       }"
     ></div>

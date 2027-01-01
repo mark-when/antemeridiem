@@ -1,9 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <section class="rounded-sm p-2 dark:bg-zinc-800 bg-zinc-200 relative shadow-sm">
+  <section class="rounded-sm p-2 bg-mw-secondary relative shadow-sm">
     <button
-      class="absolute right-0 top-0 p-2 dark:bg-zinc-800 bg-zinc-200 rounded-sm"
+      class="absolute right-0 top-0 p-2 bg-mw-secondary hover:bg-mw-hover rounded-sm"
       @click="$emit('close')"
     >
       <svg
@@ -32,7 +32,7 @@
       <div class="flex pt-2 gap-2 overflow-x-auto overflow-y-hidden noScrollBar">
         <a
           href="https://github.com/mark-when/antemeridiem"
-          class="underline font-medium flex flex-row items-center gap-1 px-2 py-1 bg-zinc-100 dark:bg-zinc-700 rounded-sm shrink-0"
+          class="underline font-medium flex flex-row items-center gap-1 px-2 py-1 bg-mw-elevated hover:bg-mw-hover rounded-sm shrink-0"
           target="_blank"
           ><svg
             viewBox="0 0 16 16"
@@ -72,7 +72,7 @@
         ></a>
         <a
           href="https://marketplace.visualstudio.com/items?itemName=Markwhen.markwhen"
-          class="underline font-medium flex flex-row items-center gap-1 px-2 py-1 bg-zinc-100 dark:bg-zinc-700 rounded-sm shrink-0"
+          class="underline font-medium flex flex-row items-center gap-1 px-2 py-1 bg-mw-elevated hover:bg-mw-hover rounded-sm shrink-0"
           target="_blank"
           ><svg
             width="100"
@@ -268,7 +268,7 @@
         ></a>
         <a
           href="https://discord.gg/3rTpUD94ac"
-          class="underline font-medium flex flex-row items-center gap-1 px-2 py-1 bg-zinc-100 dark:bg-zinc-700 rounded-sm shrink-0"
+          class="underline font-medium flex flex-row items-center gap-1 px-2 py-1 bg-mw-elevated hover:bg-mw-hover rounded-sm shrink-0"
           target="_blank"
           ><svg
             xmlns="http://www.w3.org/2000/svg"
@@ -318,7 +318,7 @@
         ></a>
         <a
           href="https://docs.markwhen.com"
-          class="underline font-medium flex flex-row items-center gap-1 px-2 py-1 bg-theme-600 text-zinc-50 rounded-sm shrink-0"
+          class="underline font-medium flex flex-row items-center gap-1 px-2 py-1 bg-mw-accent hover:bg-mw-accent-hover text-mw-text-on-accent rounded-sm shrink-0"
           target="_blank"
           ><svg
             xmlns="http://www.w3.org/2000/svg"

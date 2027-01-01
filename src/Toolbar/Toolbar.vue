@@ -70,7 +70,8 @@ const { isWco } = useWindowChrome();
 
 <template>
   <div
-    class="flex flex-row text-sm dark:bg-zinc-700/50 bg-white dark:border-zinc-700 border-zinc-300 select-none"
+    data-mw-region="toolbar"
+    class="flex flex-row text-sm bg-mw-toolbar border-mw-border select-none"
     :class="{
       'border-t': visibleMenus.length && isStandalone,
       hidden: isWco,

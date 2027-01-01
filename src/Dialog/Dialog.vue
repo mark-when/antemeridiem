@@ -86,7 +86,8 @@ onMounted(() => {
 <template>
   <dialog
     ref="dialog"
-    class="lg:shadow-xl flex-col p-0 bg-white dark:bg-zinc-950 dark:text-zinc-50 text-zinc-800 shadow-zinc-500/25 dark:shadow-zinc-900/75 lg:border-2 border-zinc-100 dark:border-zinc-800 lg:rounded-lg"
+    data-mw-region="dialog"
+    class="lg:shadow-xl flex-col p-0 bg-mw-dialog text-mw-text shadow-mw-backdrop lg:border-2 border-mw-border lg:rounded-lg"
     :class="{
       closing,
       'overflow-visible': overflow === 'visible',
@@ -99,7 +100,7 @@ onMounted(() => {
       <slot name="header"></slot>
       <button
         v-if="dismissable"
-        class="ml-auto p-1 m-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:text-zinc-800 dark:active:text-zinc-300 dark:text-zinc-400 text-zinc-600 rounded-sm"
+        class="ml-auto p-1 m-mw-dialog hover:bg-mw-hover active:text-mw-text text-mw-text-muted rounded-sm"
         @click="close"
       >
         <svg
@@ -116,7 +117,7 @@ onMounted(() => {
         </svg>
       </button>
       <!-- For maintaining same height as if we were dismissable -->
-      <div class="py-1 my-2" v-else>
+      <div class="py-1 my-mw-dialog" v-else>
         <div class="h-5 w-0"></div>
       </div>
     </header>
@@ -178,7 +179,7 @@ onMounted(() => {
     }
 
     &::backdrop {
-      @apply dark:bg-zinc-800/50 bg-zinc-300/50;
+      @apply bg-mw-backdrop;
     }
   }
 }

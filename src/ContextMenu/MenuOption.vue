@@ -2,7 +2,7 @@
 
 <template>
   <button
-    class="px-2 hover:bg-theme-600 hover:text-zinc-100 rounded-sm flex flex-row py-px cursor-default whitespace-nowrap items-center gap-2"
+    class="px-mw-menu-x hover:bg-mw-accent hover:text-mw-text-on-accent rounded-sm flex flex-row py-mw-menu-y cursor-default whitespace-nowrap items-center gap-2"
   >
     <slot></slot>
   </button>

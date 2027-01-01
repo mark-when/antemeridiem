@@ -15,7 +15,7 @@ onMounted(() => {
 
 <template>
   <div
-    class="h-full border-t dark:border-t-zinc-900 border-t-zinc-100 overflow-auto dark:bg-zinc-900 bg-zinc-100"
+    class="h-full border-t border-t-mw-border-subtle overflow-auto bg-mw-sidebar"
     :class="{
       'absolute shadow-sm': appStore.isMobile,
     }"

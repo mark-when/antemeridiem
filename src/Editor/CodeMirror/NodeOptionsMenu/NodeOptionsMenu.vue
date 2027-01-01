@@ -48,15 +48,7 @@ const showDetail = () => {
   >
     <div class="fixed inset-0 cursor-default" @click="dismiss"></div>
     <div
-      class="absolute dark:bg-zinc-900 bg-zinc-100 text-zinc-600 font-semibold rounded-lg p-1 border border-zinc-300 dark:border-zinc-700 text-sm shadow-sm flex flex-col dark:text-zinc-200"
-      style="
-        z-index: 202;
-        top: 100%;
-        left: 0;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-          Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue',
-          sans-serif;
-      "
+      class="node-options-menu absolute font-semibold rounded-lg p-1 border text-sm flex flex-col"
     >
       <MenuOption @click="showDetail"
         ><svg
@@ -88,4 +80,23 @@ const showDetail = () => {
   </Teleport>
 </template>
 
-<style scoped></style>
+<style scoped>
+.node-options-menu {
+  z-index: 202;
+  top: 100%;
+  left: 0;
+  background-color: var(--mw-dialog-bg, #ffffff);
+  color: var(--mw-text-secondary, #3f3f46);
+  border-color: var(--mw-border-strong, #d4d4d8);
+  box-shadow: var(--mw-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.06));
+  font-family: var(
+    --mw-font-ui,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif
+  );
+}
+</style>

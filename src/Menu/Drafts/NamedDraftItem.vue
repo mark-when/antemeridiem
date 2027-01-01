@@ -237,7 +237,7 @@ const contextmenu = (e: MouseEvent) => {
   <Dialog v-model="dialogOpen">
     <template #header>
       <div
-        class="p-2 flex flex-row items-center dark:text-white text-zinc-800 overflow-hidden"
+        class="p-2 flex flex-row items-center text-mw-text overflow-hidden"
         style="max-width: 500px"
       >
         <span

@@ -17,6 +17,9 @@ import {
   type Sort,
   type Sourced,
 } from "./transform";
+import { DEFAULT_DARK_TOKENS, DEFAULT_LIGHT_TOKENS } from "../Theme/defaultTheme";
+import { renderThemeCssVariables } from "../Theme/applyTheme";
+import type { ViewThemePayload } from "../Theme/tokens";
 
 export type BundledViewId = "timeline" | "calendar" | "resume";
 export const BUNDLED_VIEW_IDS: readonly BundledViewId[] = [
@@ -49,6 +52,8 @@ export interface RenderHtmlOptions {
   title?: string;
   favicon?: string;
   wssUrl?: string;
+  theme?: ViewThemePayload;
+  documentKey?: string;
 }
 
 export interface CheckDiagnostic {
@@ -169,7 +174,29 @@ export function renderSelfContainedHtml(
       ? state.markwhenState.parsed.header.title
       : undefined);
 
+  const isDark = Boolean(options?.theme?.isDark ?? state.appState.isDark);
+  const resolvedTheme: ViewThemePayload = options?.theme ?? {
+    id: isDark ? "default:dark" : "default:light",
+    isDark,
+    colorScheme: isDark ? "dark" : "light",
+    tokens: isDark ? { ...DEFAULT_DARK_TOKENS } : { ...DEFAULT_LIGHT_TOKENS },
+  };
+  const initialDocument = {
+    key: options?.documentKey ?? defaultSourceName,
+    rawText: state.markwhenState.rawText,
+    parsed: state.markwhenState.parsed,
+    transformed: state.markwhenState.transformed,
+    colorMap: state.appState.colorMap,
+  };
+
+  const themeStyleTag = `<style data-mw-theme>${renderThemeCssVariables(
+    resolvedTheme,
+    ":root"
+  )}</style>`;
+
   const scriptLines = [
+    `window.__markwhen_initial_theme = ${escapeScriptJson(resolvedTheme)};`,
+    `window.__markwhen_initial_document = ${escapeScriptJson(initialDocument)};`,
     `window.__markwhen_initial_state = ${escapeScriptJson(state.markwhenState)};`,
     `window.__markwhen_initial_app_state = ${escapeScriptJson(state.appState)};`,
   ];
@@ -180,8 +207,8 @@ export function renderSelfContainedHtml(
   }
   const injectedScript = `<script>${scriptLines.join("\n")}</script>`;
 
-  // Only search/replace <title> and <link rel="icon"> before the first <script>
-  // so we never touch strings inside bundled inline JavaScript.
+  // Only search/replace <html>, <title>, and <link rel="icon"> before the first
+  // <script> so we never touch strings inside bundled inline JavaScript.
   const firstScriptMatch = /<script\b/i.exec(templateHtml);
   let prefix = firstScriptMatch
     ? templateHtml.slice(0, firstScriptMatch.index)
@@ -190,7 +217,34 @@ export function renderSelfContainedHtml(
     ? templateHtml.slice(firstScriptMatch.index)
     : "";
 
-  const headInjections: string[] = [injectedScript];
+  prefix = prefix.replace(/<html\b([^>]*)>/i, (_match, attrs: string) => {
+    const mode = resolvedTheme.isDark ? "dark" : "light";
+    let nextAttrs = attrs;
+    if (/\bdata-theme\s*=/i.test(nextAttrs)) {
+      nextAttrs = nextAttrs.replace(
+        /\bdata-theme\s*=\s*["'][^"']*["']/i,
+        `data-theme="${mode}"`
+      );
+    } else {
+      nextAttrs += ` data-theme="${mode}"`;
+    }
+    if (resolvedTheme.isDark) {
+      if (/\bclass\s*=\s*["']([^"']*)["']/i.test(nextAttrs)) {
+        nextAttrs = nextAttrs.replace(
+          /\bclass\s*=\s*["']([^"']*)["']/i,
+          (_m, classes: string) =>
+            /\bdark\b/.test(classes)
+              ? `class="${classes}"`
+              : `class="${classes ? `${classes} ` : ""}dark"`
+        );
+      } else {
+        nextAttrs += ` class="dark"`;
+      }
+    }
+    return `<html${nextAttrs}>`;
+  });
+
+  const headInjections: string[] = [themeStyleTag, injectedScript];
 
   if (resolvedTitle) {
     const escapedTitle = escapeHtml(resolvedTitle);

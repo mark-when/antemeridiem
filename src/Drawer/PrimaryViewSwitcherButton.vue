@@ -23,8 +23,8 @@ const events = canHover.value
 <template>
   <button
     v-on="events"
-    class="px-[0.3rem] py-[0.2rem] text-zinc-100 disabled:text-zinc-400 dark:disabled:text-zinc-500 relative rounded-sm"
-    :class="hovering ? 'bg-theme-700' : 'bg-theme-600'"
+    class="px-[0.3rem] py-[0.2rem] text-mw-text-on-accent disabled:text-mw-text-muted/60 relative rounded-sm"
+    :class="hovering ? 'bg-mw-accent-hover' : 'bg-mw-accent'"
   >
     <slot></slot>
     <HoverHint
@@ -36,8 +36,4 @@ const events = canHover.value
   </button>
 </template>
 
-<style scoped>
-/* button {
-  background: var(--theme-primary-700)
-} */
-</style>
+<style scoped></style>

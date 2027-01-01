@@ -70,16 +70,38 @@ test.describe("mw CLI self-contained HTML rendering", () => {
           await expect(page.locator("#app")).not.toBeEmpty();
         }
 
-        // Verify dark mode state was injected
-        const hasDarkState = await page.evaluate(() => {
-          const appState = (
-            window as unknown as {
-              __markwhen_initial_app_state?: { isDark?: boolean };
-            }
-          ).__markwhen_initial_app_state;
-          return appState?.isDark === true;
+        // Verify View Protocol v2 dark theme & document bootstrap state
+        const v2Bootstrap = await page.evaluate(() => {
+          const w = window as unknown as {
+            __markwhen_initial_theme?: {
+              isDark?: boolean;
+              tokens?: Record<string, string>;
+            };
+            __markwhen_initial_document?: {
+              key?: string;
+              rawText?: string;
+              parsed?: unknown;
+            };
+          };
+          return {
+            isDark: w.__markwhen_initial_theme?.isDark === true,
+            hasTokens: Boolean(
+              w.__markwhen_initial_theme?.tokens?.["bg-primary"],
+            ),
+            hasDocument: Boolean(w.__markwhen_initial_document?.parsed),
+            dataTheme: document.documentElement.dataset.theme,
+            hasThemeStyle: Boolean(
+              document.querySelector("style[data-mw-theme]"),
+            ),
+          };
         });
-        expect(hasDarkState).toBe(true);
+        expect(v2Bootstrap).toEqual({
+          isDark: true,
+          hasTokens: true,
+          hasDocument: true,
+          dataTheme: "dark",
+          hasThemeStyle: true,
+        });
 
         // Verify rendered content reflects our sample events
         if (view === "timeline" || view === "resume") {

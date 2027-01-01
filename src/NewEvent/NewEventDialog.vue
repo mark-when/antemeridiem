@@ -79,19 +79,19 @@ watch(dialogShowing, (showing) => {
   >
     <template #header
       ><div
-        class="p-2 pl-4 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold"
+        class="p-mw-dialog pl-mw-dialog-double flex flex-row items-center text-mw-text text-sm font-bold"
       >
         Create event
       </div></template
     >
-    <div class="flex px-2 pb-2 flex-col">
+    <div class="flex px-mw-dialog pb-mw-dialog flex-col">
       <form class="flex flex-col w-full" @submit.prevent="save">
         <input
           ref="titleInput"
           type="text"
           placeholder="Event title"
           v-model="newEventTitle"
-          class="mb-1 w-full p-2 outline-hidden rounded-sm dark:bg-zinc-800 font-bold dark:text-white bg-white font-mono text-sm"
+          class="mb-1 w-full p-2 outline-hidden rounded-sm bg-mw-elevated border border-mw-border font-bold text-mw-text font-mono text-sm"
         />
         <RangePicker
           @is-open="rangePickerToggled"
@@ -100,30 +100,19 @@ watch(dialogShowing, (showing) => {
         <textarea
           placeholder="Details"
           v-model="newEventDetails"
-          class="w-full p-2 outline-hidden rounded-sm dark:bg-zinc-800 font-bold dark:text-white bg-white font-mono text-sm"
+          class="w-full p-2 outline-hidden rounded-sm bg-mw-elevated border border-mw-border font-bold text-mw-text font-mono text-sm"
         ></textarea>
         <div class="flex flex-row w-full pt-2">
-          <!-- <div
-            class="dark:text-zinc-400 text-zinc-500 font-bold"
-            v-if="name"
-            style="
-              overflow: hidden;
-              text-overflow: ellipsis;
-              whitespace: nowrap;
-            "
-          >
-            markwhen.com{{ derivedPath }}
-          </div> -->
           <div class="flex flex-row ml-auto">
             <DialogSecondaryButton
               role="button"
               type="button"
-              class="rounded-sm px-2 ml-auto dark:bg-zinc-800 dark:text-white font-bold"
+              class="rounded-sm px-2 ml-auto font-bold"
               @click.prevent="dialogShowing = false"
             >
               Cancel</DialogSecondaryButton
             ><DialogPrimaryButton
-              class="rounded-sm px-2 dark:bg-theme-200 bg-theme-100 text-theme-800 font-bold ml-2 flex flex-row items-center justify-center"
+              class="rounded-sm px-2 font-bold ml-2 flex flex-row items-center justify-center"
               role="submit"
             >
               Save

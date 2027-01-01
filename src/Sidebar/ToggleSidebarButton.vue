@@ -34,9 +34,9 @@ const events = canHover.value
     <button
       v-on="events"
       :selected="false"
-      class="tsb h-7 w-8 p-0 inline-flex items-center justify-center text-zinc-500 dark:text-zinc-400 border-transparent focus:border-transparent focus:ring-0 rounded-sm active:text-zinc-800 dark:active:text-zinc-200"
+      class="tsb h-7 w-8 p-0 inline-flex items-center justify-center text-mw-text-muted border-transparent focus:border-transparent focus:ring-0 rounded-sm active:text-mw-text"
       :class="{
-        'hover:bg-zinc-200 hover:dark:bg-zinc-800': true,
+        'hover:bg-mw-hover': true,
       }"
       @click="toggleSidebar"
     >

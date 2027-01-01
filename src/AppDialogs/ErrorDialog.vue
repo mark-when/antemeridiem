@@ -67,17 +67,18 @@ onMounted(() => {
 <template>
   <dialog
     ref="dialog"
-    class="lg:shadow-md flex-col p-0 bg-orange-50 dark:bg-orange-900 dark:text-zinc-50 text-zinc-800 shadow-orange-500/25 dark:shadow-zinc-900/75 md:border-2 border-orange-200 dark:border-orange-800 text-start"
+    data-mw-region="dialog"
+    class="lg:shadow-md flex-col p-0 bg-mw-warning-bg text-mw-text shadow-mw-backdrop md:border-2 border-mw-warning text-start"
     :class="{ closing }"
     @click.capture="click"
     @keydown.stop="keydown"
   >
     <header class="flex flex-row">
       <div
-        class="ml-2 p-2 flex flex-row items-center dark:text-white text-zinc-800 font-bold w-full gap-2"
+        class="ml-2 p-2 flex flex-row items-center text-mw-text font-bold w-full gap-2"
       >
         <div
-          class="rounded-full bg-orange-200 text-orange-800 border-orange-700 border-2"
+          class="rounded-full bg-mw-warning-bg text-mw-warning border-mw-warning border-2"
         >
           <svg
             class="h-4 w-4 p-px"
@@ -93,7 +94,7 @@ onMounted(() => {
         <span class="text-base">{{ error?.title }}</span>
       </div>
       <button
-        class="ml-auto rounded-sm bg-zinc-200 dark:bg-zinc-700 dark:hover:bg-zinc-600 hover:bg-zinc-300 dark:text-white p-1 m-2"
+        class="ml-auto rounded-sm bg-mw-elevated hover:bg-mw-hover text-mw-text p-1 m-2"
         @click="close"
       >
         <svg
@@ -120,7 +121,7 @@ onMounted(() => {
       <div class="flex flex-row ml-auto">
         <button
           @click="close"
-          class="rounded-sm px-2 dark:bg-theme-200 bg-theme-100 text-theme-800 font-bold ml-2 flex flex-row items-center justify-center text-base"
+          class="rounded-sm px-2 bg-mw-accent-subtle text-mw-accent hover:bg-mw-accent-muted font-bold ml-2 flex flex-row items-center justify-center text-base"
           role="submit"
         >
           OK

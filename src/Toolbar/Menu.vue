@@ -55,9 +55,9 @@ const subMenuCheckable = computed(() => {
   <div class="flex flex-col">
     <button
       @click="setActive"
-      class="md:px-2 md:py-1 px-3 py-2 gap-1 flex flex-row items-center dark:disabled:text-zinc-600 disabled:text-zinc-400 dark:hover:bg-zinc-700 hover:bg-zinc-200"
+      class="md:px-[clamp(0px,var(--mw-toolbar-padding-x),1.5rem)] md:h-(--toolbar-height) md:py-0 px-3 py-2 gap-1 flex flex-row items-center disabled:text-mw-text-muted/60 hover:bg-mw-hover"
       :class="{
-        'dark:bg-zinc-700 bg-zinc-200': isActive,
+        'bg-mw-hover': isActive,
       }"
     >
       <span>{{ menu.name }}</span>

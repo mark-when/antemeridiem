@@ -16,15 +16,15 @@ const amounts = [
 
 <template>
   <div
-    class="rounded-sm flex flex-row items-center dark:bg-zinc-700 bg-zinc-200 mt-px"
+    class="rounded-sm flex flex-row items-center bg-mw-secondary mt-px"
   >
     <button
       @click="emit('update:modelValue', amount)"
-      class="rounded-sm hover:bg-zinc-50 dark:border-zinc-900 dark:hover:bg-zinc-900 dark:hover:text-zinc-100 px-2 text-sm font-bold"
+      class="rounded-sm hover:bg-mw-hover border-mw-border hover:text-mw-text px-2 text-sm font-bold"
       v-for="amount in amounts"
       :class="{
-        'bg-zinc-50 dark:bg-zinc-800': amount === modelValue,
-        'bg-zinc-200 dark:bg-zinc-700': amount !== modelValue,
+        'bg-mw-elevated text-mw-text': amount === modelValue,
+        'bg-mw-secondary text-mw-text-muted': amount !== modelValue,
       }"
     >
       {{ amount }}

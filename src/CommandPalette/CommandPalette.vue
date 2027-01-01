@@ -4,6 +4,7 @@ import { useMagicKeys, useMediaQuery } from "@vueuse/core";
 import { useCommandPaletteStore } from "./commandPaletteStore";
 import { usePageStore } from "@/Pages/pageStore";
 import { useDraftsStore } from "@/Storage/draftsStore";
+import { useSettingsStore } from "@/Settings/settingsStore";
 import { isElectron } from "@/App/composables/isElectron";
 import { productName } from "@/ProductPackages/productComposition";
 import type { CliPathStatus } from "@/types/desktopElectron";
@@ -28,6 +29,7 @@ type CommandItem = {
 const commandPalette = useCommandPaletteStore();
 const pageStore = usePageStore();
 const draftsStore = useDraftsStore();
+const settingsStore = useSettingsStore();
 const isMobile = useMediaQuery("(max-width: 1023px)");
 const dialog = ref<HTMLDialogElement>();
 const commandPaletteContainer = ref<HTMLDivElement>();
@@ -189,6 +191,14 @@ const commands = computed<CommandItem[]>(() => [
       draftsStore.showingDialog = true;
     },
   },
+  {
+    id: "appearance-reset-theme-snippets",
+    label: "Appearance: Reset theme and disable all CSS snippets",
+    suffix: "Restore Default theme, clear accent override, and turn off snippets",
+    onSelect: () => {
+      settingsStore.resetThemeAndDisableSnippets();
+    },
+  },
   ...(hasCliPathControls.value
     ? [
         {
@@ -298,6 +308,7 @@ onMounted(() => {
 <template>
   <dialog
     ref="dialog"
+    data-mw-region="dialog"
     class="lg:mt-32 rounded-lg mx-auto"
     :class="{
       closing,
@@ -307,16 +318,16 @@ onMounted(() => {
     @keydown.stop="handleKeydown"
   >
     <div
-      class="w-full lg:shadow-xl flex-col p-0 bg-white dark:bg-zinc-950 dark:text-zinc-50 text-zinc-800 shadow-zinc-500/25 dark:shadow-zinc-900/75 lg:border-2 border-zinc-100 dark:border-zinc-800 lg:rounded-lg"
+      class="w-full lg:shadow-xl flex-col p-0 bg-mw-dialog text-mw-text lg:border-2 border-mw-border lg:rounded-lg"
     >
       <header v-if="isMobile" class="flex flex-row draggable select-none">
         <div
-          class="p-2 pl-4 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold"
+          class="p-2 pl-4 flex flex-row items-center text-mw-text text-sm font-bold"
         >
           Command palette
         </div>
         <button
-          class="ml-auto p-1 m-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:text-zinc-800 dark:active:text-zinc-300 dark:text-zinc-400 text-zinc-600 rounded-sm"
+          class="ml-auto p-1 m-2 hover:bg-mw-hover active:text-mw-text text-mw-text-muted rounded-sm"
           @click="closeDialog"
         >
           <svg
@@ -402,7 +413,7 @@ onMounted(() => {
     }
 
     &::backdrop {
-      @apply dark:bg-zinc-800/50 bg-zinc-300/50;
+      background-color: var(--mw-bg-backdrop);
     }
   }
 }

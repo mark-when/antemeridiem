@@ -61,21 +61,21 @@ watch(dialogShowing, (showing) => {
   <Dialog v-model="dialogShowing" overflow="scroll">
     <template #header>
       <div
-        class="ml-2 p-2 flex flex-row items-center dark:text-white text-zinc-800 font-bold text-sm"
+        class="ml-mw-dialog p-mw-dialog flex flex-row items-center text-mw-text font-bold text-sm"
       >
         Filter tags
       </div></template
     >
-    <div class="flex flex-col dark:text-white text-zinc-800 gap-1 mb-2">
+    <div class="flex flex-col text-mw-text gap-1 mb-2">
       <input
         ref="input"
         type="text"
         placeholder="Search"
         v-model="filterText"
-        class="py-1 px-2 mx-2 outline-hidden rounded-sm dark:bg-zinc-700 font-bold dark:text-white bg-white"
+        class="py-1 px-2 mx-mw-dialog outline-hidden rounded-sm bg-mw-elevated border border-mw-border font-bold text-mw-text"
       />
       <button
-        class="mx-2 p-1 text-sm lg:text-base rounded-sm hover:bg-zinc-200 transition dark:border-zinc-900 dark:hover:bg-zinc-900 dark:hover:text-zinc-100 flex flex-row shrink-0 items-center tagButton font-bold print-hidden"
+        class="mx-2 p-1 text-sm lg:text-base rounded-sm hover:bg-mw-hover transition border-mw-border hover:text-mw-text flex flex-row shrink-0 items-center tagButton font-bold print-hidden"
         @click="clearFilters"
       >
         <span
@@ -96,17 +96,17 @@ watch(dialogShowing, (showing) => {
       </button>
       <button
         :class="{
-          'dark:border-zinc-100 border-zinc-900': filterUntagged,
+          'border-mw-text': filterUntagged,
           'border-transparent': !filterUntagged,
         }"
-        class="mx-2 p-1 text-sm lg:text-base rounded-sm border bg-white hover:bg-zinc-100 transition dark:hover:bg-zinc-900 dark:bg-zinc-800 dark:hover:text-zinc-100 flex flex-row shrink-0 items-center tagButton font-bold print-hidden"
+        class="mx-2 p-1 text-sm lg:text-base rounded-sm border bg-mw-elevated hover:bg-mw-hover transition hover:text-mw-text flex flex-row shrink-0 items-center tagButton font-bold print-hidden"
         @click="filterUntagged = !filterUntagged"
       >
         <div
           class="h-4 w-4 rounded-sm border-2 border-dotted"
           :class="{
-            'border-zinc-900 dark:border-zinc-100': filterUntagged,
-            'border-zinc-400 dark:border-zinc-400': !filterUntagged,
+            'border-mw-text': filterUntagged,
+            'border-mw-border-strong': !filterUntagged,
           }"
         ></div>
         <span class="ml-2">Untagged</span>
@@ -116,7 +116,7 @@ watch(dialogShowing, (showing) => {
         v-for="[path, tags] in tagsFilteredViaSearch"
       >
         <div
-          class="text-sm font-bold px-3 mt-1 text-zinc-400"
+          class="text-sm font-bold px-3 mt-1 text-mw-text-muted"
           v-if="path !== 'default'"
         >
           {{ path }}

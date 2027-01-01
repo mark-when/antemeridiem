@@ -11,7 +11,7 @@ const color = useTagColor(props.path, props.tag);
   <button
     role="button"
     :title="selected ? `Filtering by ${tag}` : `Filter by ${tag}`"
-    class="flex border flex-row items-center mr-2 md:px-2 md:py-0 px-1 rounded-sm bg-white transition dark:bg-zinc-800 tagButton font-bold text-sm lg:text-base"
+    class="flex border flex-row items-center mr-2 md:px-2 md:py-0 px-1 rounded-sm bg-mw-elevated transition tagButton font-bold text-sm lg:text-base"
     @click="emit('click')"
     :class="{
       'border-transparent': !selected,

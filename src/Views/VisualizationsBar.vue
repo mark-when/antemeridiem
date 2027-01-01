@@ -93,37 +93,7 @@ const vizIconPath = computed(() => selectedView.value?.iconSvgPath);
         </CommandBarButton>
       </CommandBarButtonGroup>
     </div>
-    <div class="justify-center grow hidden @lg:flex">
-      <!-- <CommandBarButton
-        v-show="
-          !visualizations.showingVisualizationsPicker.value &&
-          selectedView?.repo &&
-          selectedView.repo.startsWith('https://github.com') &&
-          selectedView.id !== 'markwhen.dial'
-        "
-        @click="editInDial(selectedView!)"
-        class="hover:text-theme-700 dark:hover:text-theme-200"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="h-4 w-4 p-px"
-        >
-          <path
-            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
-          />
-          <circle cx="12" cy="12" r="4" />
-        </svg>
-        Edit in Dial
-      </CommandBarButton> -->
-    </div>
+    <div class="justify-center grow hidden @lg:flex"></div>
     <div class="flex flex-row ml-auto">
     </div>
   </div>

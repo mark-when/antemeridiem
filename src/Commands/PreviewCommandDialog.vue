@@ -99,14 +99,14 @@ const fork = () => {
     class="lg:h-[600px] lg:w-[800px] overflow-hidden"
     ><template #header>
       <div
-        class="p-2 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold w-full"
+        class="p-mw-dialog flex flex-row items-center text-mw-text text-sm font-bold w-full"
       >
         <span class="text-sm font-mono mt-px">{{ previewCommand?.name }}</span
         >&nbsp;<span> v{{ previewCommand?.version }}</span>
         <div class="flex flex-row ml-auto gap-2">
           <button
             @click="fork"
-            class="flex flex-row items-center gap-1 px-2 rounded-sm bg-zinc-200 dark:bg-zinc-700 dark:hover:bg-zinc-600 hover:bg-zinc-300 dark:text-white py-[2px]"
+            class="flex flex-row items-center gap-1 px-2 rounded-sm bg-mw-elevated hover:bg-mw-hover text-mw-text py-[2px]"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -129,7 +129,7 @@ const fork = () => {
             ><span>Fork</span>
           </button>
           <button
-            class="rounded-sm font-bold px-4 py-[2px] ml-auto bg-zinc-600 text-zinc-50 hover:bg-zinc-700"
+            class="rounded-sm font-bold px-4 py-[2px] ml-auto bg-mw-accent text-mw-text-on-accent hover:bg-mw-accent-hover"
             v-if="!added"
             @click="add"
           >
@@ -138,15 +138,15 @@ const fork = () => {
           <button
             v-else
             @click="remove"
-            class="rounded-sm font-bold px-4 py-[2px] ml-auto dark:text-zinc-300 dark:hover:text-zinc-50 text-zinc-800 hover:text-zinc-50 hover:bg-zinc-700"
+            class="rounded-sm font-bold px-4 py-[2px] ml-auto text-mw-text hover:bg-mw-hover"
           >
             Remove
           </button>
         </div>
       </div></template
     >
-    <div class="flex flex-col gap-2 px-2 overflow-hidden">
-      <div class="dark:text-zinc-300 font-medium">
+    <div class="flex flex-col gap-2 px-mw-dialog overflow-hidden">
+      <div class="text-mw-text-secondary font-medium">
         {{ previewCommand?.description }}
       </div>
       <div class="flex flex-col grow overflow-hidden">
@@ -166,7 +166,7 @@ const fork = () => {
           <div
             id="previewScriptCodemirrorContainer"
             ref="codeMirrorContainer"
-            class="dark:bg-zinc-800 bg-zinc-100 overflow-auto grow pl-3"
+            class="bg-mw-secondary overflow-auto grow pl-3"
           ></div>
         </OverflowShadowContainer>
         <span
@@ -183,10 +183,10 @@ const fork = () => {
 @reference "../index.css";
 
 #previewScriptCodemirrorContainer .cm-gutters {
-  @apply dark:bg-zinc-800 bg-zinc-100;
+  @apply bg-mw-secondary;
 }
 #previewScriptCodemirrorContainer .cm-gutter {
-  @apply dark:bg-zinc-800 bg-zinc-100;
+  @apply bg-mw-secondary;
 }
 
 #previewScriptCodemirrorContainer .cm-content {

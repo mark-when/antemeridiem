@@ -7,7 +7,7 @@ defineProps<{ user: CollabUser }>();
   <div
     role="img"
     :aria-label="`Collaboration participant ${user.name}`"
-    class="h-4 w-4 rounded-full border-2 flex items-center justify-center text-black dark:text-white bg-white dark:bg-zinc-800 shadow-sm"
+    class="h-4 w-4 rounded-full border-2 flex items-center justify-center text-mw-text bg-mw-elevated shadow-sm"
     :style="{
       borderColor: `rgb(${user.color})`,
       fontSize: '70%',

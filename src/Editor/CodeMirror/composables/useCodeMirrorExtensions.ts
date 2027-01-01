@@ -201,19 +201,14 @@ export const keymapFromKeyboard = (kb: Keyboard): Extension => {
             EditorView.theme({
               ".cm-fat-cursor": {
                 position: "absolute",
-                background: "rgb(161, 161, 161)",
-                border: "none",
-                whiteSpace: "pre",
-              },
-              ".dark .cm-fat-cursor": {
-                position: "absolute",
-                background: "rgb(229, 229, 229)",
+                background:
+                  "color-mix(in srgb, var(--mw-editor-cursor, #18181b) 55%, transparent)",
                 border: "none",
                 whiteSpace: "pre",
               },
               "&:not(.cm-focused) .cm-fat-cursor": {
                 background: "none",
-                outline: "solid 1px rgb(80, 69, 67)",
+                outline: "solid 1px var(--mw-editor-cursor, #18181b)",
                 color: "transparent !important",
               },
             }),
@@ -484,7 +479,7 @@ export const useCodeMirrorExtensions = (
     EditorView.lineWrapping,
     // pageField.extension,
     useFoldingService(),
-    useColorPickerExtension(),
+    useColorPickerExtension(colorMap),
     hoverExtension,
     useCheckboxExtension(),
     useDetailExtension(eventFinder),

@@ -28,7 +28,7 @@ watch(resizing, (r) => {
   <div
     @mousedown.prevent="resizeMouseDown"
     @touchstart.prevent="resizeMouseDown"
-    class="absolute top-0 bottom-0 w-1 group transition flex flex-row items-center justify-center hover:bg-theme-400 cursor-col-resize z-30"
+    class="absolute top-0 bottom-0 w-1 group transition flex flex-row items-center justify-center hover:bg-mw-accent cursor-col-resize z-30"
     id="sidebarResizer"
     :style="{
       left: `${clampSidebarWidth(sidebarStore.width + xDiff) - 2}px`,

@@ -5,7 +5,7 @@ defineProps<{ keyboardKey: string }>();
 <template>
   <div class="ml-2 z-10 flex flex-row items-center justify-center mb-px">
     <div
-      class="bg-theme-100 dark:bg-theme-900 rounded-sm px-1 text-sm text-theme-900 dark:text-theme-50 key relative"
+      class="bg-mw-accent-subtle rounded-sm px-1 text-sm text-mw-accent key relative"
     >
       {{ keyboardKey }}
     </div>
@@ -20,7 +20,7 @@ defineProps<{ keyboardKey: string }>();
   min-width: 16px;
 }
 .key::before {
-  @apply bg-theme-400 dark:bg-theme-700 rounded shadow;
+  @apply bg-mw-accent-border rounded shadow;
   content: "";
   position: absolute;
   bottom: calc(1px * -1.5);

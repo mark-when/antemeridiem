@@ -41,7 +41,7 @@
     "@codemirror/view": "^6.39.9",
     "@lezer/highlight": "^1.2.3",
     "@markwhen/codemirror-tables": "^0.1.1",
-    "@markwhen/editor": "0.1.2",
+    "@markwhen/editor": "0.2.0",
     "@markwhen/parser": "^2.0.0",
     "@nuxt/ui": "^4.3.0",
     "@popperjs/core": "^2.11.8",

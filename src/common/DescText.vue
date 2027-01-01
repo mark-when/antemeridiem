@@ -1,3 +1,3 @@
 <template>
-  <p class="text-sm dark:text-zinc-400 text-zinc-500 font-medium"><slot></slot></p>
+  <p class="text-sm text-mw-text-muted font-medium"><slot></slot></p>
 </template>

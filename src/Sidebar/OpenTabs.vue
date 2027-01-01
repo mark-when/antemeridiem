@@ -204,7 +204,7 @@ const click = () => {
           >{{ item.label }}</span
         ><span v-else
           ><span>{{ item.label.substring(0, item.label.length - 3) }}</span
-          ><span class="dark:text-zinc-500 text-zinc-400">{{
+          ><span class="text-mw-text-muted">{{
             item.label.substring(item.label.length - 3)
           }}</span></span
         >

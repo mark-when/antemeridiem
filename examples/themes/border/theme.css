@@ -1,0 +1,56 @@
+/* Border (Obsidian Benchmark) — framed pane cards with recessed outer chrome and focus border */
+
+[data-mw-region="sidebar"] {
+  background-color: var(--mw-sidebar-bg);
+  padding: 0.375rem;
+}
+
+[data-mw-region="right-sidebar"] {
+  background-color: var(--mw-sidebar-bg);
+  border: 1px solid var(--mw-border-default);
+  border-radius: var(--mw-radius-lg);
+  box-shadow: var(--mw-shadow-sm);
+}
+
+[data-mw-region="tabs"] {
+  background-color: var(--mw-tab-bg);
+  gap: 0.25rem;
+  padding-inline: 0.375rem;
+}
+
+[data-mw-region="tabs"] [data-mw-tab] {
+  border: 1px solid transparent;
+  border-radius: var(--mw-radius-md);
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+[data-mw-region="tabs"] [data-mw-tab][data-mw-active="true"] {
+  background-color: var(--mw-tab-active-bg);
+  border-color: var(--mw-border-default);
+  box-shadow: var(--mw-shadow-sm);
+}
+
+[data-mw-region="toolbar"] {
+  background-color: var(--mw-toolbar-bg);
+  border-bottom: 1px solid var(--mw-border-default);
+}
+
+[data-mw-region="editor"],
+[data-mw-region="view"] {
+  border: 1px solid var(--mw-border-default);
+  border-radius: var(--mw-radius-lg);
+  box-shadow: var(--mw-shadow-sm);
+  transition: border-color 140ms ease;
+}
+
+[data-mw-region="editor"]:focus-within,
+[data-mw-region="view"]:focus-within {
+  border-color: var(--mw-accent-border);
+}
+
+[data-mw-region="dialog"]:not([data-mw-protected]) {
+  background-color: var(--mw-dialog-bg);
+  border: 1px solid var(--mw-border-strong);
+  border-radius: var(--mw-radius-lg);
+  box-shadow: var(--mw-shadow-md);
+}

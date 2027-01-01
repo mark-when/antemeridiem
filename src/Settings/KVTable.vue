@@ -77,7 +77,7 @@ const del = (sn: string) => {
     <tbody>
       <tr
         v-for="kvPair in kv"
-        class="font-mono text-xs group hover:bg-zinc-100 dark:hover:bg-zinc-800"
+        class="font-mono text-xs group hover:bg-mw-hover"
       >
         <td class="gr cursor-pointer pl-4" @click="edit(kvPair[0], kvPair[1])">
           {{ kvPair[0] }}
@@ -110,7 +110,7 @@ const del = (sn: string) => {
     </tbody>
   </table>
   <button
-    class="text-sm font-bold hover:bg-zinc-100 dark:hover:bg-zinc-800 w-full flex items-center gap-1 px-4"
+    class="text-sm font-bold hover:bg-mw-hover w-full flex items-center gap-1 px-4"
     @click="showDialog = true"
   >
     <svg

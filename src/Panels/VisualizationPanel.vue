@@ -31,7 +31,7 @@ const switchView = () => {
 </script>
 
 <template>
-  <Panel :name="'visualization'">
+  <Panel :name="'visualization'" data-mw-region="view">
     <template #left>
       <VisualizationsBar v-if="isMarkwhen"></VisualizationsBar>
     </template>
@@ -67,7 +67,7 @@ const switchView = () => {
     <Visualizations v-if="isMarkwhen"></Visualizations>
     <div
       v-else
-      class="flex items-center justify-center text-sm text-zinc-500 dark:text-zinc-400 px-6"
+      class="flex items-center justify-center text-sm text-mw-text-muted px-6"
     >
       Preview is not available for this file type.
     </div>

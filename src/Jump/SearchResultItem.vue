@@ -25,7 +25,7 @@ const group = computed(() => matchedEventOrGroup.value as EventGroup);
   <button
     class="px-2 font-bold py-1 flex items-start"
     :class="{
-      'bg-theme-600 text-white': selected,
+      'bg-mw-accent text-mw-text-on-accent': selected,
       'rounded-b': last,
     }"
   >

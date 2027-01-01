@@ -97,7 +97,7 @@ export const useMarkdownHeadingSpaceTrim = (): Extension => {
       },
       ".cm-heading-hash-mark": {
         position: "absolute",
-        right: "calc((100% + 768px) / 2 + 0.5rem)",
+        right: "calc((100% + var(--editor-column-width)) / 2 + 0.5rem)",
         display: "inline-block",
         minWidth: "6ch",
         whiteSpace: "nowrap",
@@ -105,7 +105,8 @@ export const useMarkdownHeadingSpaceTrim = (): Extension => {
         opacity: "0.55",
         userSelect: "none",
         pointerEvents: "none",
-        color: "var(--ink-internal-syntax-processing-instruction-color)",
+        color:
+          "var(--mw-syntax-muted, var(--ink-internal-syntax-processing-instruction-color, #71717a))",
       },
     }),
   ];

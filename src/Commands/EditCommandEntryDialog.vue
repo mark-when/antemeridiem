@@ -222,7 +222,7 @@ const close = () => {
   >
     <template #header>
       <div
-        class="p-2 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold w-full"
+        class="p-mw-dialog flex flex-row items-center text-mw-text text-sm font-bold w-full"
       >
         <span>Command</span>
         <div class="flex flex-row ml-auto gap-2">
@@ -252,7 +252,7 @@ const close = () => {
             ><span>Run</span>
           </button>
           <button
-            class="rounded-sm bg-zinc-200 dark:bg-zinc-700 dark:hover:bg-zinc-600 hover:bg-zinc-300 dark:text-white p-1"
+            class="rounded-sm bg-mw-elevated hover:bg-mw-hover text-mw-text p-1"
             @click="close"
           >
             <svg
@@ -271,7 +271,7 @@ const close = () => {
         </div></div
     ></template>
     <form
-      class="w-full flex px-2 pb-2 flex-col gap-2 h-full overflow-hidden"
+      class="w-full flex px-mw-dialog pb-mw-dialog flex-col gap-2 h-full overflow-hidden"
       @submit.prevent="save"
     >
       <input
@@ -279,7 +279,7 @@ const close = () => {
         type="text"
         placeholder="Name"
         v-model="commandNameRef"
-        class="w-full rounded-sm py-1 px-2 outline-hidden dark:bg-zinc-800 font-bold dark:text-white bg-white font-mono text-sm"
+        class="w-full rounded-sm py-1 px-2 outline-hidden bg-mw-elevated border border-mw-border font-bold text-mw-text font-mono text-sm"
         required
       />
       <div class="flex flex-col grow overflow-hidden">
@@ -299,7 +299,7 @@ const close = () => {
           <div
             id="scriptCodemirrorContainer"
             ref="codeMirrorContainer"
-            class="dark:bg-zinc-800 bg-white overflow-auto grow rounded-sm"
+            class="bg-mw-primary overflow-auto grow rounded-sm"
           ></div>
         </OverflowShadowContainer>
         <span
@@ -328,10 +328,10 @@ const close = () => {
 <style>
 @reference "../index.css";
 #scriptCodemirrorContainer .cm-gutters {
-  @apply dark:bg-zinc-800 bg-white;
+  @apply bg-mw-primary;
 }
 #scriptCodemirrorContainer .cm-gutter {
-  @apply dark:bg-zinc-800 bg-white;
+  @apply bg-mw-primary;
 }
 
 #scriptCodemirrorContainer .cm-content {

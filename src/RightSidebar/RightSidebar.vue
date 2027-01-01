@@ -193,8 +193,9 @@ function getRange(eventGroup: EventGroup) {
   <Transition>
     <div
       id="rightSidebarPanel"
+      data-mw-region="right-sidebar"
       v-show="sidebarStore.rightVisible"
-      class="flex flex-col h-full border-zinc-300 dark:border-zinc-700 overflow-visible bg-zinc-100/90 dark:bg-zinc-900 relative flex-none shrink-0"
+      class="flex flex-col h-full border-mw-border overflow-visible bg-mw-sidebar relative flex-none shrink-0"
       :style="{ '--right-sidebar-width': widthPx }"
     >
       <RightSidebarResizeBar
@@ -204,7 +205,7 @@ function getRange(eventGroup: EventGroup) {
       <RightSidebarTopBar v-model="selectedView"></RightSidebarTopBar>
       <template v-if="selectedView === 'eventDetail'">
         <div
-          class="flex flex-row items-center justify-center border-b dark:border-zinc-700 shrink-0"
+          class="flex flex-row items-center justify-center border-b border-mw-border shrink-0"
           ref="calendarHolder"
         >
           <Calendar
@@ -219,7 +220,7 @@ function getRange(eventGroup: EventGroup) {
         <div class="flex flex-col w-full h-full overflow-hidden pt-2">
           <EventDetailPaneTop></EventDetailPaneTop>
           <div
-            class="flex flex-row items-center justify-between px-3 py-2 border-b dark:border-zinc-700"
+            class="flex flex-row items-center justify-between px-3 py-2 border-b border-mw-border"
             v-if="eventNode"
           >
             <div class="flex flex-col min-w-0">
@@ -241,7 +242,7 @@ function getRange(eventGroup: EventGroup) {
                 <div class="flex flex-col gap-1 pb-2">
                   <div class="flex flex-row" v-if="parentGroup">
                     <button
-                      class="font-medium text-xs dark:text-zinc-400 text-zinc-500 flex flex-row items-center px-3"
+                      class="font-medium text-xs text-mw-text-muted flex flex-row items-center px-3"
                       @click="selectParent"
                     >
                       {{
@@ -294,7 +295,7 @@ function getRange(eventGroup: EventGroup) {
             </div>
           </div>
           <div
-            class="flex items-center justify-center text-sm text-zinc-500 dark:text-zinc-400 h-full"
+            class="flex items-center justify-center text-sm text-mw-text-muted h-full"
             v-else
           >
             No selection

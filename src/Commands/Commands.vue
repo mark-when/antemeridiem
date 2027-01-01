@@ -27,7 +27,7 @@ const createNew = () => {
 
 <template>
   <div class="flex flex-col gap-4">
-    <div class="text-sm text-zinc-500 dark:text-zinc-400 px-4 font-medium">
+    <div class="text-sm text-mw-text-muted px-4 font-medium">
       <span
         >Commands are custom actions that you can write and run yourself. They
         can be run via the command menu </span

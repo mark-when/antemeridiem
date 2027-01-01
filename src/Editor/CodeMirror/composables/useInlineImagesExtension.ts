@@ -44,8 +44,8 @@ class InlineImageWidget extends WidgetType {
     }
     inner.style.top = "0";
     inner.style.bottom = "0";
-    inner.style.left = "calc(max(0px, (100% - 768px) / 2))";
-    inner.style.right = "calc(max(0px, (100% - 768px) / 2) + 1rem)";
+    inner.style.left = "var(--editor-center-inset)";
+    inner.style.right = "calc(var(--editor-center-inset) + 1rem)";
     inner.style.zIndex = "-1";
     for (let i = 0; i < this.imgs.length; i++) {
       const img = this.imgs[i];

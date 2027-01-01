@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
+import { resolveViewBundles } from "./viewBundles.mjs";
 import { readReleases, useCandidateLock } from "./dependencyReleases.mjs";
 
 const scriptRoot = fileURLToPath(new URL(".", import.meta.url));
@@ -39,6 +40,41 @@ const fixture = async (t) => {
   await writeFile(path.join(directory, "releases.json"), JSON.stringify({ packages }));
   return { root, directory, packages };
 };
+
+test("view bundling rejects v1 in isolation and rebuilds only incompatible views in the monorepo", async (t) => {
+  const { root } = await fixture(t);
+  const legacy = { id: "timeline", source: path.join(root, "old.html"), aliases: ["markwhen.timeline"] };
+  const current = { id: "calendar", source: path.join(root, "current.html") };
+  const v2 = "mw:view:ready __markwhen_initial_theme";
+  await writeFile(legacy.source, "window.__markwhen_initial_state");
+  await writeFile(current.source, v2);
+  assert.deepEqual(await resolveViewBundles([current], root), [current]);
+  await assert.rejects(resolveViewBundles([legacy], root), /timeline requires a View Protocol v2 bundle/);
+
+  for (const id of ["view-client", "timeline"]) {
+    const dir = path.join(root, id);
+    await mkdir(path.join(dir, "node_modules"), { recursive: true });
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({
+      name: `@markwhen/${id}`, scripts: { build: "node build.cjs" },
+    }));
+  }
+  await writeFile(path.join(root, "view-client/build.cjs"),
+    'require("node:fs").writeFileSync("client.js", "ready")');
+  const build = path.join(root, "timeline/build.cjs");
+  await writeFile(build, `
+    const fs = require("node:fs");
+    fs.accessSync("../view-client/client.js");
+    fs.mkdirSync("dist", { recursive: true });
+    fs.writeFileSync("dist/index.html", "${v2}");
+  `);
+  const views = await resolveViewBundles([legacy, current], root);
+  assert.deepEqual(views, [
+    { ...legacy, source: path.join(root, "timeline/dist/index.html") },
+    current,
+  ]);
+  await writeFile(build, 'require("node:fs").writeFileSync("dist/index.html", "v1")');
+  await assert.rejects(resolveViewBundles([legacy], root), /does not support View Protocol v2/);
+});
 
 test("local overrides accept rebuilt bytes while release verification rejects them", async (t) => {
   const { root, directory } = await fixture(t);

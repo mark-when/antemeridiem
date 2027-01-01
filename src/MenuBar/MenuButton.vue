@@ -4,7 +4,7 @@ defineProps<{ item: any }>();
 
 <template>
   <button
-    class="shrink-0 flex flex-row items-center w-full px-2 py-px transition-all duration-100 bg-zinc-50 disabled:hover:bg-zinc-50 disabled:text-zinc-400 dark:disabled:hover:bg-zinc-800 dark:disabled:text-zinc-500 hover:bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 font-medium"
+    class="shrink-0 flex flex-row items-center w-full px-2 py-px transition-all duration-100 bg-mw-elevated disabled:hover:bg-mw-elevated disabled:text-mw-text-muted/60 hover:bg-mw-hover text-mw-text-secondary font-medium"
     :disabled="item.disabled"
     @click="item.click"
     style="text-overflow: ellipsis; white-space: nowrap; overflow: hidden"

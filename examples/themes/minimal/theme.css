@@ -1,0 +1,53 @@
+/* Minimal (Obsidian Benchmark) — hairline chrome, flat tabs, low-shadow surfaces */
+
+[data-mw-region="sidebar"] {
+  background-color: var(--mw-sidebar-bg);
+  border-right: 1px solid var(--mw-border-default);
+  box-shadow: none;
+}
+
+[data-mw-region="right-sidebar"] {
+  background-color: var(--mw-sidebar-bg);
+  border-left: 1px solid var(--mw-border-default);
+  box-shadow: none;
+}
+
+[data-mw-region="tabs"] {
+  background-color: var(--mw-tab-bg);
+  border-bottom: 1px solid var(--mw-border-default);
+  box-shadow: none;
+}
+
+[data-mw-region="tabs"] [data-mw-tab] {
+  border-radius: var(--mw-radius-sm);
+  box-shadow: none;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+[data-mw-region="tabs"] [data-mw-tab][data-mw-active="true"] {
+  background-color: var(--mw-tab-active-bg);
+  border-bottom: 2px solid var(--mw-accent);
+}
+
+[data-mw-region="toolbar"] {
+  background-color: var(--mw-toolbar-bg);
+  border-bottom: 1px solid var(--mw-border-subtle);
+  box-shadow: none;
+}
+
+[data-mw-region="editor"],
+[data-mw-region="view"] {
+  box-shadow: none;
+  border-radius: 0;
+}
+
+[data-mw-region="editor"] .cm-content {
+  line-height: 1.65;
+}
+
+[data-mw-region="dialog"]:not([data-mw-protected]) {
+  background-color: var(--mw-dialog-bg);
+  border: 1px solid var(--mw-border-default);
+  border-radius: var(--mw-radius-lg);
+  box-shadow: var(--mw-shadow-md);
+}

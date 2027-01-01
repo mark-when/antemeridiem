@@ -6,7 +6,7 @@ import DialogSecondaryButton from "@/Dialog/DialogSecondaryButton.vue";
   <div class="px-2 flex flex-col gap-2 pb-4">
     <div class="flex flex-col font-bold text-sm px-2 gap-1">
       <span>External</span>
-      <span class="font-bold text-sm text-zinc-400">
+      <span class="font-bold text-sm text-mw-text-muted">
         Subscribers can import calendars and events from external providers.
       </span>
     </div>

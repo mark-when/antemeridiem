@@ -26,11 +26,11 @@ const events = canHover.value
 <template>
   <button
     v-on="events"
-    class="h-7 w-8 p-0 inline-flex items-center justify-center disabled:text-zinc-400 dark:disabled:text-zinc-500 relative dark:ring-zinc-600 ring-zinc-400 rounded-sm active:text-zinc-800 dark:active:text-zinc-200"
+    class="h-7 w-8 p-0 inline-flex items-center justify-center disabled:text-mw-text-muted/60 relative ring-mw-ring rounded-sm active:text-mw-text"
     :class="{
-      'bg-zinc-200 dark:bg-zinc-800': hovering,
-      'dark:text-zinc-400 text-zinc-500': !selected,
-      'bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 dark:border-zinc-700':
+      'bg-mw-hover': hovering,
+      'text-mw-text-muted': !selected,
+      'bg-mw-hover text-mw-text-secondary border-mw-border':
         selected,
     }"
   >

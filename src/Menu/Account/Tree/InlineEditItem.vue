@@ -87,7 +87,7 @@ onMounted(() => {
       :class="
         ui.link({
           class: [
-            'py-[0.2rem] flex items-center gap-1.5 w-full dark:bg-zinc-800 bg-zinc-200 rounded outline',
+            'py-[0.2rem] flex items-center gap-1.5 w-full bg-mw-hover rounded outline',
             props.error
               ? 'outline-red-500 text-red-700 dark:outline-red-400 dark:text-red-200'
               : 'outline-transparent',

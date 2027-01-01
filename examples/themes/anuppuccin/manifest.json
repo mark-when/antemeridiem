@@ -1,0 +1,19 @@
+{
+  "id": "example.obsidian-anuppuccin",
+  "name": "AnuPpuccin",
+  "version": "1.0.0",
+  "apiVersion": "1.0",
+  "author": "Markwhen (inspired by AnuPpuccin by AnubisNekhet & Catppuccin)",
+  "description": "Vibrant Catppuccin Latte & Mocha theme with colorful Markdown headings, callout-tinted quotes, and soft card polish emulating Obsidian AnuPpuccin.",
+  "contributions": {
+    "themes": [
+      {
+        "id": "anuppuccin",
+        "label": "AnuPpuccin",
+        "appearance": "both",
+        "path": "./anuppuccin.theme.json",
+        "cssPath": "./theme.css"
+      }
+    ]
+  }
+}

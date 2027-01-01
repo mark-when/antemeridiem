@@ -9,7 +9,7 @@ const props = defineProps<{ path: string, node: Eventy }>();
 <template>
   <div class="flex flex-row gap-1">
     <div
-      class="text-xs text-zinc-400"
+      class="text-xs text-mw-text-muted"
       v-if="isEvent(node) && (node).firstLine.datePart"
     >
       {{ (node).firstLine.datePart }}

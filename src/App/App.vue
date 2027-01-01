@@ -18,16 +18,20 @@ import { useShortcutDispatcher } from "@/shortcuts/shortcuts";
 import { isElectron } from "@/App/composables/isElectron";
 import SidebarButtons from "./SidebarButtons.vue";
 import { hostedServicesEnabled } from "@/ProductPackages/productProfile";
+import { applyCssSnippetsToDocument, applyThemeToDocument } from "@/Theme";
 
 const appSettingsStore = useSettingsStore();
 const appStore = useAppStore();
 const featureFlags = useFeatureFlagsStore();
 const shortcuts = useShortcutDispatcher();
 
+let disposeDesktopTheming: (() => void) | null = null;
+
 const vp = ref<{ width: number; height: number; vh: number }>();
 onMounted(() => {
   document.documentElement.classList.toggle("electron", isElectron());
   void appSettingsStore.updateCommunityCommands();
+  disposeDesktopTheming = appSettingsStore.initDesktopTheming();
   const setVh = () => {
     vp.value = window.visualViewport
       ? { ...window.visualViewport, vh: window.visualViewport.height * 0.01 }
@@ -66,6 +70,8 @@ onMounted(async () => {
 onUnmounted(() => {
   clearInterval(interval);
   shortcuts.stop();
+  disposeDesktopTheming?.();
+  disposeDesktopTheming = null;
 });
 
 watch(vp, (val, prevVal) => {
@@ -123,16 +129,32 @@ watch(
 );
 
 watch(
-  () => appSettingsStore.inferredDarkMode,
-  (dark) => {
-    document.documentElement.style.backgroundColor = dark
-      ? "#18181b"
-      : "#f4f4f5";
+  () => appSettingsStore.resolvedTheme,
+  (resolved) => {
+    applyThemeToDocument(resolved, document.documentElement);
+    document.documentElement.style.backgroundColor =
+      "var(--mw-bg-secondary, var(--mw-bg-primary))";
     void window.electronAPI
-      ?.setNativeTheme?.(dark ? "dark" : "light")
+      ?.setNativeTheme?.(resolved.isDark ? "dark" : "light")
       .catch(() => {});
   },
   { immediate: true },
+);
+
+watch(
+  [
+    () => appSettingsStore.allCssSnippets,
+    () => appSettingsStore.activeThemeCompanionCss,
+    () => appSettingsStore.safeThemeMode,
+  ],
+  ([snippets, companionCss, safeMode]) => {
+    applyCssSnippetsToDocument(snippets, {
+      targetDocument: document,
+      companionCss,
+      safeMode,
+    });
+  },
+  { immediate: true, deep: true },
 );
 
 const { isStandalone } = useWindowChrome();
@@ -161,7 +183,7 @@ const wheel = (e: WheelEvent) => {
     @wheel.ctrl="wheel"
   >
     <div
-      class="flex flex-col h-full !bg-vscode-editor-background bg-zinc-100 dark:bg-zinc-900 dark:text-white text-zinc-900 relative w-full"
+      class="flex flex-col h-full !bg-vscode-editor-background bg-mw-secondary text-mw-text relative w-full"
     >
       <SidebarButtons />
       <Toolbar></Toolbar>

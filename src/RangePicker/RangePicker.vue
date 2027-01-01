@@ -89,7 +89,7 @@ const select = () => {
     @closed="$emit('isOpen', false)"
     ><template #action-select>
       <button
-        class="ml-auto rounded-sm px-2 dark:bg-theme-200 bg-theme-100 text-theme-800 font-bold flex flex-row items-center justify-center"
+        class="ml-auto rounded-sm px-2 bg-mw-accent-subtle text-mw-accent hover:bg-mw-accent-muted font-bold flex flex-row items-center justify-center"
         role="submit"
         @click="select"
       >
@@ -103,47 +103,43 @@ const select = () => {
 @reference "../index.css";
 
 * {
-  --dp-menu-border-color: var(--color-zinc-300);
-  --dp-background-color: var(--color-zinc-50);
-  --dp-hover-color: var(--color-zinc-200);
-}
-.dark * {
-  --dp-menu-border-color: var(--color-zinc-800);
-  --dp-background-color: var(--color-zinc-800);
-  --dp-hover-color: var(--color-zinc-600);
+  --dp-menu-border-color: var(--mw-border-default);
+  --dp-background-color: var(--mw-bg-elevated);
+  --dp-hover-color: var(--mw-bg-hover);
 }
 #rangePickerPlacement .dp__theme_dark {
-  --dp-background-color: var(--color-zinc-900);
+  --dp-background-color: var(--mw-bg-secondary);
   --dp-border-color: transparent;
   --dp-menu-border-color: transparent;
-  --dp-hover-color: var(--color-zinc-700);
+  --dp-hover-color: var(--mw-bg-hover);
 }
 
 .dp__theme_dark {
-  --dp-background-color: var(--color-zinc-700);
+  --dp-background-color: var(--mw-bg-elevated);
   --dp-border-color: transparent;
   --dp-border-color-hover: transparent;
   --dp-menu-border-color: transparent;
-  --dp-hover-color: var(--color-zinc-700);
-  --dp-success-color: var(--color-theme-200);
-  --dp-primary-color: var(--color-theme-600);
-  --dp-icon-color: var(--color-zinc-400);
+  --dp-hover-color: var(--mw-bg-hover);
+  --dp-success-color: var(--mw-accent-muted);
+  --dp-primary-color: var(--mw-accent);
+  --dp-icon-color: var(--mw-text-muted);
 }
 .dp__theme_light {
   --dp-border-color: transparent;
   --dp-border-color-hover: transparent;
-  --dp-icon-color: var(--color-zinc-400);
-  --dp-background-color: var(--color-white);
+  --dp-icon-color: var(--mw-text-muted);
+  --dp-background-color: var(--mw-bg-primary);
+  --dp-primary-color: var(--mw-accent);
 }
 
 .dp__menu {
   border-width: 2px !important;
   font-family: inherit;
-  @apply shadow rounded border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800;
+  @apply shadow rounded border-mw-border bg-mw-elevated;
 }
 
 .dp__input {
-  @apply font-bold font-mono text-sm bg-white dark:bg-zinc-800;
+  @apply font-bold font-mono text-sm bg-mw-elevated text-mw-text;
 }
 
 .dp__month_year_wrap {

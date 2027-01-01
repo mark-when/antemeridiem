@@ -2,7 +2,7 @@
 
 <template>
   <button
-    class="text-xs font-bold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 mx-2 flex items-center gap-2 py-1 rounded-sm"
+    class="text-xs font-bold text-mw-text-secondary hover:bg-mw-hover mx-2 flex items-center gap-2 py-1 rounded-sm"
     style="padding-left: calc(0.5rem + 1px)"
   >
     <svg

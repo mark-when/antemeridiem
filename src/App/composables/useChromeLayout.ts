@@ -3,11 +3,14 @@ import { clampSidebarWidth, useSidebarStore } from "@/Sidebar/sidebarStore";
 import { useWindowChrome } from "./useWindowChrome";
 
 const titlebarHeight = "var(--titlebar-height)";
-const chromeEdgePadding = "0.5rem";
-const chromeControlGap = "calc(0.25rem + 1px)";
-const chromePanelPadding = "0.75rem";
+const chromeEdgePadding = "clamp(0px, var(--mw-chrome-edge-padding), 24px)";
+// Both the open sidebar (0.5rem inset) and collapsed tab row must clear
+// the toggle, including themes with no leading tab padding.
+const sharedInset = "min(0.5rem, var(--mw-tab-row-padding-left-collapsed))";
+const chromeControlGap = `max(0.25rem + 1px, ${chromeEdgePadding} - ${sharedInset})`;
+const chromePanelPadding = "clamp(0px, var(--mw-chrome-panel-padding), 24px)";
 const leftSidebarToggleSlotWidth = "2rem";
-const toolbarHeight = "28px";
+const toolbarHeight = "var(--toolbar-height)";
 const sidebarTransition = "0.3s cubic-bezier(0.25, 1, 0.5, 1)";
 
 export const useChromeLayout = () => {

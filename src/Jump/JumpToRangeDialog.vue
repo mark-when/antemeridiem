@@ -98,19 +98,19 @@ const submit = () => {
   <Dialog v-model="dialogShowing" overflow="visible">
     <template #header>
       <div
-        class="ml-2 p-2 flex flex-row items-center text-sm  dark:text-white text-zinc-800 font-bold"
+        class="ml-mw-dialog p-mw-dialog flex flex-row items-center text-sm text-mw-text font-bold"
       >
         Jump to date or range or event
       </div></template
     >
-    <form class="w-full flex px-2 pb-2 flex-col" @submit.prevent="submit">
+    <form class="w-full flex px-mw-dialog pb-mw-dialog flex-col" @submit.prevent="submit">
       <div class="w-full relative">
         <input
           ref="input"
           type="text"
           placeholder="now, Oct 2022, 01-1998/2003"
           v-model="rangeInput"
-          class="w-full py-1 px-2 outline-hidden rounded-t dark:bg-zinc-700 font-bold dark:text-white bg-white"
+          class="w-full py-1 px-2 outline-hidden rounded-t bg-mw-elevated border border-mw-border font-bold text-mw-text"
           :class="{
             'rounded-b': !jumpResult || !jumpResult.length,
           }"
@@ -126,7 +126,7 @@ const submit = () => {
         />
       </div>
       <div
-        class="flex flex-row justify-end text-sm font-bold text-zinc-500 dark:text-zinc-400 pt-1"
+        class="flex flex-row justify-end text-sm font-bold text-mw-text-muted pt-1"
       >
         <!-- <div class="flex flex-row items-center mr-2">
           <input

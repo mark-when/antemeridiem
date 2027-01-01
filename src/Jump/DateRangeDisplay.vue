@@ -30,8 +30,8 @@ const dateRangeString = computed(
   <button
     class="px-2 font-bold py-1 flex flex-row font-mono items-start"
     :class="{
-      'bg-theme-700 text-white': selected,
-      'text-zinc-500 dark:text-zinc-400': !selected,
+      'bg-mw-accent text-mw-text-on-accent': selected,
+      'text-mw-text-muted': !selected,
       'rounded-b': last,
     }"
     v-if="range"

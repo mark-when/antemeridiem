@@ -16,7 +16,7 @@ const displayRange = computed(() => {
   <tr class="">
     <th></th>
     <th v-if="displayRange.length === 1">{{ displayRange[0] }}</th>
-    <th v-else class="flex text-zinc-400 font-medium">
+    <th v-else class="flex text-mw-text-muted font-medium">
       <span>{{ displayRange[0] }}</span
       ><span class="ml-auto">{{ displayRange[1] }}</span>
     </th>

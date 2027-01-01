@@ -8,10 +8,10 @@ const props = defineProps<{
 
 <template>
   <div
-    class="px-2 font-bold py-1 flex flex-col hover:bg-theme-700 dark:hover:bg-theme-600 hover:text-white"
+    class="px-2 font-bold py-1 flex flex-col hover:bg-mw-accent hover:text-mw-text-on-accent"
     :class="{
-      'bg-theme-700 text-white dark:bg-theme-600': selected,
-      'dark:text-zinc-200': !selected,
+      'bg-mw-accent text-mw-text-on-accent': selected,
+      'text-mw-text': !selected,
       'rounded-b': last,
     }"
     role="button"

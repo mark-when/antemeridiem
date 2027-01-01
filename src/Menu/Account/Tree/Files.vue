@@ -1216,7 +1216,7 @@ onMounted(() => {
     <div class="ml-auto group-hover:flex flex-row gap-1 hidden">
       <UTooltip text="Open file" arrow>
         <button
-          class="p-1 dark:hover:bg-zinc-800 hover:bg-zinc-200 rounded-sm"
+          class="p-1 hover:bg-mw-hover rounded-sm"
           @click.prevent.stop="openFile"
         >
           <svg
@@ -1240,7 +1240,7 @@ onMounted(() => {
       </UTooltip>
       <UTooltip text="Add folder" arrow>
         <button
-          class="p-1 dark:hover:bg-zinc-800 hover:bg-zinc-200 rounded-sm"
+          class="p-1 hover:bg-mw-hover rounded-sm"
           @click.prevent.stop="addFolder"
         >
           <svg
@@ -1267,7 +1267,7 @@ onMounted(() => {
   <div v-show="!collapsed" class="flex flex-col gap-3 mt-1">
     <div
       v-if="!roots.length"
-      class="px-4 text-sm dark:text-zinc-400 text-zinc-500"
+      class="px-4 text-sm text-mw-text-muted"
     >
       Open a <button class="underline" @click="openFile">file</button> or
       <button class="underline" @click="addFolder">folder</button>

@@ -25,7 +25,7 @@ const showInTimeline = () => {
 <template>
   <div class="flex flex-row items-center gap-1 px-px py-px">
     <button
-      class="p-1 hover:bg-zinc-300 dark:hover:bg-zinc-800"
+      class="p-1 hover:bg-mw-hover"
       title="Show in editor"
       @click="showInEditor"
     >
@@ -41,7 +41,7 @@ const showInTimeline = () => {
       </svg>
     </button>
     <button
-      class="p-1 hover:bg-zinc-300 dark:hover:bg-zinc-800"
+      class="p-1 hover:bg-mw-hover"
       title="Show details"
       @click="select"
     >
@@ -57,22 +57,6 @@ const showInTimeline = () => {
         ></path>
       </svg>
     </button>
-    <!-- <button
-      class="p-1 disabled:text-zinc-400 dark:disabled:text-zinc-500 dark:hover:bg-zinc-800 hover:bg-zinc-300"
-      @click="showInTimeline"
-      title="Show in timeline"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 16 16"
-        class="h-4 w-4"
-      >
-        <path
-          fill="currentColor"
-          d="m 13 13 h -5 c -0.55 0 -1 -0.45 -1 -1 s 0.45 -1 1 -1 h 5 c 0.55 0 1 0.45 1 1 s -0.45 1 -1 1 z m -1 -4 h -7 c -0.55 0 -1 -0.45 -1 -1 s 0.45 -1 1 -1 h 7 c 0.55 0 1 0.45 1 1 s -0.45 1 -1 1 z m -9 -4 h 0 c -0.55 0 -1 -0.45 -1 -1 s 0.45 -1 1 -1 h 2 c 0.55 0 1 0.45 1 1 s -0.45 1 -1 1 z"
-        ></path>
-      </svg>
-    </button> -->
   </div>
 </template>
 

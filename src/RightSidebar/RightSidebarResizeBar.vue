@@ -28,7 +28,7 @@ watch(resizing, (r) => {
   <div
     @mousedown.prevent="resizeMouseDown"
     @touchstart.prevent="resizeMouseDown"
-    class="absolute top-0 bottom-0 w-1 group transition flex flex-row items-center justify-center hover:bg-theme-400 cursor-col-resize z-30"
+    class="absolute top-0 bottom-0 w-1 group transition flex flex-row items-center justify-center hover:bg-mw-accent cursor-col-resize z-30"
     :style="{
       left: '-0.125rem',
     }"
@@ -37,7 +37,7 @@ watch(resizing, (r) => {
       class="w-px h-full transition rounded-sm"
       :class="{
         'bg-transparent': false,
-        'group-hover:bg-theme-400': true,
+        'group-hover:bg-mw-accent': true,
       }"
     ></div>
   </div>

@@ -155,7 +155,7 @@ const openResult = async (result: FileSearchResult) => {
         ref="searchInput"
         type="text"
         placeholder="Search local files"
-        class="w-full px-2 py-1 pr-16 dark:bg-zinc-800 bg-white rounded text-sm focus:outline-0 dark:border-zinc-700 border"
+        class="w-full px-2 py-1 pr-16 bg-mw-elevated text-mw-text rounded text-sm focus:outline-0 border-mw-border border"
         v-model="query"
       />
       <div
@@ -165,7 +165,7 @@ const openResult = async (result: FileSearchResult) => {
         <UTooltip text="Search options" arrow>
           <button
             type="button"
-            class="rounded p-0.5 text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+            class="rounded p-0.5 text-mw-text-muted hover:text-mw-text"
             aria-label="Search options"
             @click.stop="showOptions = !showOptions"
           >
@@ -197,16 +197,16 @@ const openResult = async (result: FileSearchResult) => {
     </div>
     <div
       v-if="showOptions"
-      class="mx-2 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 text-xs z-10"
+      class="mx-2 rounded-md border border-mw-border bg-mw-elevated p-2 text-xs z-10"
       @click.stop
     >
       <label class="flex items-center justify-between gap-2">
-        <span class="text-zinc-600 dark:text-zinc-300"
+        <span class="text-mw-text-secondary"
           >Markdown and markwhen only</span
         >
         <input type="checkbox" class="h-4 w-4" v-model="onlySearchMwMd" />
       </label>
-      <div class="mt-1 text-[11px] text-zinc-400">
+      <div class="mt-1 text-[11px] text-mw-text-muted">
         Only search .mw and .md files
       </div>
     </div>
@@ -221,28 +221,28 @@ const openResult = async (result: FileSearchResult) => {
       class="mx-2 flex flex-col gap-2 overflow-auto"
     >
       <div v-for="group in groupedResults" :key="group.rootName">
-        <div class="text-[11px] uppercase text-zinc-400 px-2">
+        <div class="text-[11px] uppercase text-mw-text-muted px-2">
           {{ group.rootName }}
         </div>
         <div class="flex flex-col gap-1">
           <button
             v-for="result in group.items"
             :key="result.key"
-            class="text-left text-xs px-2 py-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-800"
+            class="text-left text-xs px-2 py-1 rounded hover:bg-mw-hover"
             @click="openResult(result)"
           >
             <div class="flex items-center justify-between">
               <span class="truncate">{{ result.displayName }}</span>
               <span
                 v-if="result.matchCount"
-                class="ml-2 text-[10px] text-zinc-400"
+                class="ml-2 text-[10px] text-mw-text-muted"
               >
                 {{ result.matchCount }}
               </span>
             </div>
             <div
               v-if="result.snippet"
-              class="text-[11px] text-zinc-400"
+              class="text-[11px] text-mw-text-muted"
               style="overflow: hidden; text-overflow: ellipsis"
             >
               <span v-html="highlightSnippet(result.snippet, query)" />

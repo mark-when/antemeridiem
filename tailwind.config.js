@@ -9,41 +9,22 @@ module.exports = {
       },
       colors: {
         theme: {
-          900: "#172617",
-          800: "#273F27",
-          700: "#2F4C2F",
-          600: "#375A37",
-          500: "#467246",
-          400: "#558B55",
-          300: "#74AA74",
-          200: "#8DB98D",
-          100: "#9AC19A",
-          50: "#CCE0CC",
+          950: "var(--mw-accent-950)",
+          900: "var(--mw-accent-900)",
+          800: "var(--mw-accent-800)",
+          700: "var(--mw-accent-700)",
+          600: "var(--mw-accent-600)",
+          500: "var(--mw-accent-500)",
+          400: "var(--mw-accent-400)",
+          300: "var(--mw-accent-300)",
+          200: "var(--mw-accent-200)",
+          100: "var(--mw-accent-100)",
+          50: "var(--mw-accent-50)",
         },
       },
     },
   },
   safelist: ["underline", "w-3"],
-  plugins: [
-    function ({ addBase, theme }) {
-      function extractColorVars(colorObj, colorGroup = "") {
-        return Object.keys(colorObj).reduce((vars, colorKey) => {
-          const value = colorObj[colorKey];
-
-          const newVars =
-            typeof value === "string"
-              ? { [`--color${colorGroup}-${colorKey}`]: value }
-              : extractColorVars(value, `-${colorKey}`);
-
-          return { ...vars, ...newVars };
-        }, {});
-      }
-
-      addBase({
-        ":root": extractColorVars(theme("colors")),
-      });
-    },
-    require("@tailwindcss/container-queries"),
-  ],
+  plugins: [require("@tailwindcss/container-queries")],
   darkMode: "class",
 };

@@ -4,13 +4,420 @@
 
 @config '../tailwind.config.js';
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+@theme inline {
+  --spacing-mw-dialog: clamp(0px, var(--mw-dialog-padding), 1.5rem);
+  --spacing-mw-dialog-double: calc(2 * var(--spacing-mw-dialog));
+  --spacing-mw-button-x: clamp(0px, var(--mw-button-padding-x), 1.5rem);
+  --spacing-mw-button-y: clamp(0px, var(--mw-button-padding-y), 0.75rem);
+  --spacing-mw-menu-x: clamp(0px, var(--mw-menu-item-padding-x), 1.5rem);
+  --spacing-mw-menu-y: clamp(0px, var(--mw-menu-item-padding-y), 0.75rem);
+  --color-mw-primary: var(--mw-bg-primary);
+  --color-mw-secondary: var(--mw-bg-secondary);
+  --color-mw-elevated: var(--mw-bg-elevated);
+  --color-mw-hover: var(--mw-bg-hover);
+  --color-mw-active: var(--mw-bg-active);
+  --color-mw-backdrop: var(--mw-bg-backdrop);
+  --color-mw-sidebar: var(--mw-sidebar-bg);
+  --color-mw-tab: var(--mw-tab-bg);
+  --color-mw-tab-active: var(--mw-tab-active-bg);
+  --color-mw-toolbar: var(--mw-toolbar-bg);
+  --color-mw-dialog: var(--mw-dialog-bg);
+  --color-mw-border-subtle: var(--mw-border-subtle);
+  --color-mw-border: var(--mw-border-default);
+  --color-mw-border-strong: var(--mw-border-strong);
+  --color-mw-ring: var(--mw-ring-focus);
+  --color-mw-text: var(--mw-text-primary);
+  --color-mw-text-secondary: var(--mw-text-secondary);
+  --color-mw-text-muted: var(--mw-text-muted);
+  --color-mw-text-on-accent: var(--mw-text-on-accent);
+  --color-mw-accent: var(--mw-accent);
+  --color-mw-accent-hover: var(--mw-accent-hover);
+  --color-mw-accent-subtle: var(--mw-accent-subtle);
+  --color-mw-accent-muted: var(--mw-accent-muted);
+  --color-mw-accent-border: var(--mw-accent-border);
+  --color-mw-accent-50: var(--mw-accent-50);
+  --color-mw-accent-100: var(--mw-accent-100);
+  --color-mw-accent-200: var(--mw-accent-200);
+  --color-mw-accent-300: var(--mw-accent-300);
+  --color-mw-accent-400: var(--mw-accent-400);
+  --color-mw-accent-500: var(--mw-accent-500);
+  --color-mw-accent-600: var(--mw-accent-600);
+  --color-mw-accent-700: var(--mw-accent-700);
+  --color-mw-accent-800: var(--mw-accent-800);
+  --color-mw-accent-900: var(--mw-accent-900);
+  --color-mw-accent-950: var(--mw-accent-950);
+  --color-mw-error: var(--mw-status-error);
+  --color-mw-error-bg: var(--mw-status-error-bg);
+  --color-mw-warning: var(--mw-status-warning);
+  --color-mw-warning-bg: var(--mw-status-warning-bg);
+  --color-mw-success: var(--mw-status-success);
+  --color-mw-success-bg: var(--mw-status-success-bg);
+  --color-mw-info: var(--mw-status-info);
+  --color-mw-info-bg: var(--mw-status-info-bg);
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+/*
+  Default Light (:root) and Default Dark (:root.dark) --mw-* baseline tokens.
+  Matches packages/public/antemeridiem/src/Theme/defaultTheme.ts.
+  Scoped to :root.dark so inner .dark containers (e.g. <div class="app dark">)
+  never shadow the root theme. Keep defaults below theme and snippet rules.
+*/
+:where(:root) {
+  color-scheme: light;
+
+  /* Core surfaces */
+  --mw-bg-primary: #ffffff;
+  --mw-bg-secondary: #f4f4f5;
+  --mw-bg-elevated: #fafafa;
+  --mw-bg-hover: #e4e4e7;
+  --mw-bg-active: #d4d4d8;
+  --mw-bg-backdrop: rgba(9, 9, 11, 0.35);
+
+  /* Borders & dividers */
+  --mw-border-subtle: #f4f4f5;
+  --mw-border-default: #e4e4e7;
+  --mw-border-strong: #d4d4d8;
+  --mw-ring-focus: #598f58;
+
+  /* Text */
+  --mw-text-primary: #18181b;
+  --mw-text-secondary: #3f3f46;
+  --mw-text-muted: #71717a;
+  --mw-text-on-accent: #ffffff;
+
+  /* Accent */
+  --mw-accent: #467445;
+  --mw-accent-hover: #375a37;
+  --mw-accent-subtle: #e8f1e7;
+  --mw-accent-muted: #cfe3cf;
+  --mw-accent-border: #a9cca9;
+  --mw-accent-50: #f4f9f4;
+  --mw-accent-100: #e8f1e7;
+  --mw-accent-200: #cfe3cf;
+  --mw-accent-300: #a9cca9;
+  --mw-accent-400: #7cad7b;
+  --mw-accent-500: #598f58;
+  --mw-accent-600: #467445;
+  --mw-accent-700: #375a37;
+  --mw-accent-800: #304b30;
+  --mw-accent-900: #293e29;
+  --mw-accent-950: #132013;
+
+  /* Semantic status */
+  --mw-status-error: #dc2626;
+  --mw-status-error-bg: #fef2f2;
+  --mw-status-warning: #a16207;
+  --mw-status-warning-bg: #fefce8;
+  --mw-status-success: #15803d;
+  --mw-status-success-bg: #f0fdf4;
+  --mw-status-info: #1d4ed8;
+  --mw-status-info-bg: #eff6ff;
+
+  /* Chrome & shape */
+  --mw-radius-sm: 0.25rem;
+  --mw-radius-md: 0.375rem;
+  --mw-radius-lg: 0.5rem;
+  --mw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --mw-shadow-md: 0 8px 18px rgba(0, 0, 0, 0.14);
+  --mw-sidebar-bg: #f4f4f5;
+  --mw-tab-bg: #e4e4e7;
+  --mw-tab-active-bg: #ffffff;
+  --mw-toolbar-bg: #ffffff;
+  --mw-dialog-bg: #ffffff;
+
+  /* Layout */
+  --mw-tab-width: 13rem;
+  --mw-tab-radius: 0.4375rem;
+  --mw-tab-padding-y: 0.2rem;
+  --mw-tab-gap: 0.0625rem;
+  --mw-tab-row-height: 40px;
+  --mw-tab-row-padding-top: 0.275rem;
+  --mw-tab-row-padding-left: 1.5rem;
+  --mw-tab-row-padding-left-collapsed: 0.75rem;
+  --mw-toolbar-height: 28px;
+  --mw-toolbar-padding-x: 0.5rem;
+  --mw-chrome-edge-padding: 0.5rem;
+  --mw-chrome-panel-padding: 0.75rem;
+  --mw-sidebar-row-padding-y: 0.2rem;
+  --mw-sidebar-row-padding-x: 0.5rem;
+  --mw-menu-item-padding-x: 0.5rem;
+  --mw-menu-item-padding-y: 1px;
+  --mw-dialog-padding: 0.5rem;
+  --mw-button-padding-x: 0.5rem;
+  --mw-button-padding-y: 0.25rem;
+  --mw-editor-max-width: 768px;
+  --mw-editor-padding-x: 1rem;
+  --mw-editor-gutter-gap: 0px;
+
+  /* Typography */
+  --mw-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mw-font-mono: "iA-Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mw-font-editor: "iA-Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mw-font-size-ui: 14px;
+
+  /* Editor & syntax */
+  --mw-editor-bg: #ffffff;
+  --mw-editor-fg: #3f3f46;
+  --mw-editor-gutter-bg: #ffffff;
+  --mw-editor-gutter-fg: #a1a1aa;
+  --mw-editor-cursor: #18181b;
+  --mw-editor-selection: #d4d4d8;
+  --mw-editor-active-line: rgba(24, 24, 27, 0.05);
+  --mw-editor-tooltip-bg: #fafafa;
+  --mw-editor-tooltip-fg: #71717a;
+  --mw-editor-tooltip-border: #d4d4d8;
+  --mw-editor-tooltip-selected-bg: #dbeafe;
+  --mw-editor-tooltip-selected-fg: #1d4ed8;
+  --mw-syntax-date: #78350f;
+  --mw-syntax-recurrence: #c2410c;
+  --mw-syntax-section: #6b21a8;
+  --mw-syntax-tag: #1e40af;
+  --mw-syntax-list: #a16207;
+  --mw-syntax-key: #b45309;
+  --mw-syntax-value: #64748b;
+  --mw-syntax-comment: #71717a;
+  --mw-syntax-muted: #71717a;
+  --mw-syntax-link: #2563eb;
+  --mw-syntax-code-bg: rgba(228, 228, 231, 0.6);
+  --mw-syntax-heading: #18181b;
+  --mw-syntax-blockquote-border: #d4d4d8;
+
+  /* Timeline view */
+  --mw-timeline-bg: #ffffff;
+  --mw-timeline-header-bg: #fafafa;
+  --mw-timeline-marker-stroke: #d4d4d8;
+  --mw-timeline-marker-hover-stroke: #a1a1aa;
+  --mw-timeline-weekend-fill: rgba(161, 161, 170, 0.14);
+  --mw-timeline-now-line: #93c5fd;
+  --mw-timeline-group-fill: rgba(161, 161, 170, 0.1);
+  --mw-timeline-group-stroke: rgba(113, 113, 122, 0.3);
+  --mw-timeline-group-text: #27272a;
+  --mw-timeline-event-title: #18181b;
+  --mw-timeline-event-date: #52525b;
+  --mw-timeline-event-bar-fill: rgba(59, 130, 246, 0.3);
+  --mw-timeline-event-bar-stroke: rgba(37, 99, 235, 0.8);
+  --mw-timeline-percent-fill: rgba(22, 163, 74, 0.7);
+
+  /* Calendar view */
+  --mw-calendar-bg: #ffffff;
+  --mw-calendar-grid-border: #e4e4e7;
+  --mw-calendar-today-bg: #f4f9f4;
+  --mw-calendar-header-bg: #fafafa;
+  --mw-calendar-event-text: #18181b;
+
+  /* Resume view */
+  --mw-resume-bg: #ffffff;
+  --mw-resume-surface: #fafafa;
+  --mw-resume-border: #e4e4e7;
+  --mw-resume-heading: #18181b;
+  --mw-resume-link: #1e40af;
+}
+
+:where(:root.dark) {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --mw-bg-primary: #27272a;
+  --mw-bg-secondary: #18181b;
+  --mw-bg-elevated: #303036;
+  --mw-bg-hover: #3f3f46;
+  --mw-bg-active: #52525b;
+  --mw-bg-backdrop: rgba(0, 0, 0, 0.55);
+
+  /* Borders & dividers */
+  --mw-border-subtle: #303036;
+  --mw-border-default: #3f3f46;
+  --mw-border-strong: #52525b;
+  --mw-ring-focus: #7cad7b;
+
+  /* Text */
+  --mw-text-primary: #f4f4f5;
+  --mw-text-secondary: #d4d4d8;
+  --mw-text-muted: #a1a1aa;
+  --mw-text-on-accent: #ffffff;
+
+  /* Accent */
+  --mw-accent: #598f58;
+  --mw-accent-hover: #7cad7b;
+  --mw-accent-subtle: #293e29;
+  --mw-accent-muted: #304b30;
+  --mw-accent-border: #467445;
+  --mw-accent-50: #f4f9f4;
+  --mw-accent-100: #e8f1e7;
+  --mw-accent-200: #cfe3cf;
+  --mw-accent-300: #a9cca9;
+  --mw-accent-400: #7cad7b;
+  --mw-accent-500: #598f58;
+  --mw-accent-600: #467445;
+  --mw-accent-700: #375a37;
+  --mw-accent-800: #304b30;
+  --mw-accent-900: #293e29;
+  --mw-accent-950: #132013;
+
+  /* Semantic status */
+  --mw-status-error: #f87171;
+  --mw-status-error-bg: rgba(220, 38, 38, 0.16);
+  --mw-status-warning: #facc15;
+  --mw-status-warning-bg: rgba(202, 138, 4, 0.16);
+  --mw-status-success: #4ade80;
+  --mw-status-success-bg: rgba(22, 163, 74, 0.16);
+  --mw-status-info: #60a5fa;
+  --mw-status-info-bg: rgba(37, 99, 235, 0.16);
+
+  /* Chrome & shape */
+  --mw-radius-sm: 0.25rem;
+  --mw-radius-md: 0.375rem;
+  --mw-radius-lg: 0.5rem;
+  --mw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --mw-shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
+  --mw-sidebar-bg: #18181b;
+  --mw-tab-bg: #121215;
+  --mw-tab-active-bg: #27272a;
+  --mw-toolbar-bg: #27272a;
+  --mw-dialog-bg: #27272a;
+
+  /* Layout */
+  --mw-tab-width: 13rem;
+  --mw-tab-radius: 0.4375rem;
+  --mw-tab-padding-y: 0.2rem;
+  --mw-tab-gap: 0.0625rem;
+  --mw-tab-row-height: 40px;
+  --mw-tab-row-padding-top: 0.275rem;
+  --mw-tab-row-padding-left: 1.5rem;
+  --mw-tab-row-padding-left-collapsed: 0.75rem;
+  --mw-toolbar-height: 28px;
+  --mw-toolbar-padding-x: 0.5rem;
+  --mw-chrome-edge-padding: 0.5rem;
+  --mw-chrome-panel-padding: 0.75rem;
+  --mw-sidebar-row-padding-y: 0.2rem;
+  --mw-sidebar-row-padding-x: 0.5rem;
+  --mw-menu-item-padding-x: 0.5rem;
+  --mw-menu-item-padding-y: 1px;
+  --mw-dialog-padding: 0.5rem;
+  --mw-button-padding-x: 0.5rem;
+  --mw-button-padding-y: 0.25rem;
+  --mw-editor-max-width: 768px;
+  --mw-editor-padding-x: 1rem;
+  --mw-editor-gutter-gap: 0px;
+
+  /* Typography */
+  --mw-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mw-font-mono: "iA-Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mw-font-editor: "iA-Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mw-font-size-ui: 14px;
+
+  /* Editor & syntax */
+  --mw-editor-bg: #27272a;
+  --mw-editor-fg: #d4d4d8;
+  --mw-editor-gutter-bg: #27272a;
+  --mw-editor-gutter-fg: #71717a;
+  --mw-editor-cursor: #f4f4f5;
+  --mw-editor-selection: #52525b;
+  --mw-editor-active-line: rgba(244, 244, 245, 0.06);
+  --mw-editor-tooltip-bg: #3f3f46;
+  --mw-editor-tooltip-fg: #a1a1aa;
+  --mw-editor-tooltip-border: #52525b;
+  --mw-editor-tooltip-selected-bg: #1e3a8a;
+  --mw-editor-tooltip-selected-fg: #bfdbfe;
+  --mw-syntax-date: #f59e0b;
+  --mw-syntax-recurrence: #fb923c;
+  --mw-syntax-section: #c084fc;
+  --mw-syntax-tag: #93c5fd;
+  --mw-syntax-list: #fde047;
+  --mw-syntax-key: #fbbf24;
+  --mw-syntax-value: #94a3b8;
+  --mw-syntax-comment: #a1a1aa;
+  --mw-syntax-muted: #a1a1aa;
+  --mw-syntax-link: #93c5fd;
+  --mw-syntax-code-bg: rgba(24, 24, 27, 0.7);
+  --mw-syntax-heading: #f4f4f5;
+  --mw-syntax-blockquote-border: #52525b;
+
+  /* Timeline view */
+  --mw-timeline-bg: #27272a;
+  --mw-timeline-header-bg: #18181b;
+  --mw-timeline-marker-stroke: #52525b;
+  --mw-timeline-marker-hover-stroke: #a1a1aa;
+  --mw-timeline-weekend-fill: rgba(113, 113, 122, 0.18);
+  --mw-timeline-now-line: #94a3b8;
+  --mw-timeline-group-fill: rgba(113, 113, 122, 0.12);
+  --mw-timeline-group-stroke: rgba(161, 161, 170, 0.3);
+  --mw-timeline-group-text: #f4f4f5;
+  --mw-timeline-event-title: #f4f4f5;
+  --mw-timeline-event-date: #d4d4d8;
+  --mw-timeline-event-bar-fill: rgba(37, 99, 235, 0.35);
+  --mw-timeline-event-bar-stroke: rgba(59, 130, 246, 0.8);
+  --mw-timeline-percent-fill: rgba(34, 197, 94, 0.7);
+
+  /* Calendar view */
+  --mw-calendar-bg: #27272a;
+  --mw-calendar-grid-border: #3f3f46;
+  --mw-calendar-today-bg: rgba(89, 143, 88, 0.18);
+  --mw-calendar-header-bg: #18181b;
+  --mw-calendar-event-text: #f4f4f5;
+
+  /* Resume view */
+  --mw-resume-bg: #27272a;
+  --mw-resume-surface: #303036;
+  --mw-resume-border: #3f3f46;
+  --mw-resume-heading: #f4f4f5;
+  --mw-resume-link: #93c5fd;
+}
+
+/* Keep the outer tab strip aligned with secondary chrome so inactive tabs using
+   --mw-tab-bg can contrast cleanly against it; themes can still override via
+   <style data-mw-theme-css> or user snippets. */
+[data-mw-region="tabs"] {
+  background-color: var(--mw-bg-secondary);
+}
+
+/* Wire @nuxt/ui semantic variables directly to --mw-* tokens */
+:root,
+.light,
+.dark {
+  --ui-bg: var(--mw-bg-primary);
+  --ui-bg-muted: var(--mw-bg-secondary);
+  --ui-bg-elevated: var(--mw-bg-elevated);
+  --ui-bg-accented: var(--mw-bg-hover);
+  --ui-bg-inverted: var(--mw-text-primary);
+
+  --ui-text: var(--mw-text-primary);
+  --ui-text-highlighted: var(--mw-text-primary);
+  --ui-text-toned: var(--mw-text-secondary);
+  --ui-text-muted: var(--mw-text-muted);
+  --ui-text-dimmed: var(--mw-text-muted);
+  --ui-text-inverted: var(--mw-bg-primary);
+
+  --ui-border: var(--mw-border-default);
+  --ui-border-muted: var(--mw-border-subtle);
+  --ui-border-accented: var(--mw-border-strong);
+  --ui-border-inverted: var(--mw-text-primary);
+
+  --ui-primary: var(--mw-accent);
+  --ui-secondary: var(--mw-accent-hover);
+  --ui-success: var(--mw-status-success);
+  --ui-info: var(--mw-status-info);
+  --ui-warning: var(--mw-status-warning);
+  --ui-error: var(--mw-status-error);
+
+  --ui-color-primary-50: var(--mw-accent-50);
+  --ui-color-primary-100: var(--mw-accent-100);
+  --ui-color-primary-200: var(--mw-accent-200);
+  --ui-color-primary-300: var(--mw-accent-300);
+  --ui-color-primary-400: var(--mw-accent-400);
+  --ui-color-primary-500: var(--mw-accent-500);
+  --ui-color-primary-600: var(--mw-accent-600);
+  --ui-color-primary-700: var(--mw-accent-700);
+  --ui-color-primary-800: var(--mw-accent-800);
+  --ui-color-primary-900: var(--mw-accent-900);
+  --ui-color-primary-950: var(--mw-accent-950);
+
+  --ui-radius: var(--mw-radius-sm);
+  --ink-mde-indent-marker-border: var(--mw-border-strong);
+}
+
+/*
+  Default border color compatibility backed by --mw-border-default.
 */
 @layer base {
   *,
@@ -18,7 +425,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--mw-border-default, currentcolor);
   }
 }
 
@@ -28,47 +435,22 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   touch-action: none;
   --titlebar-height: auto;
-
-  --theme-primary-50: #f4f9f4;
-  --theme-primary-100: #e8f1e7;
-  --theme-primary-200: #cfe3cf;
-  --theme-primary-300: #a9cca9;
-  --theme-primary-400: #7cad7b;
-  --theme-primary-500: #598f58;
-  --theme-primary-600: #467445;
-  --theme-primary-700: #375a37;
-  --theme-primary-800: #304b30;
-  --theme-primary-900: #293e29;
-  --theme-primary-950: #132013;
-  --ink-mde-indent-marker-border: #d4d4d8;
+  --toolbar-height: clamp(24px, var(--mw-toolbar-height), 64px);
+  background-color: var(--mw-bg-primary);
+  color: var(--mw-text-primary);
 }
 
 @media (min-width: 48rem) {
   html,
   body {
-    --titlebar-height: env(titlebar-area-height, 40px);
+    --titlebar-height: env(titlebar-area-height, clamp(32px, var(--mw-tab-row-height), 64px));
   }
 }
 
-.dark {
-  color-scheme: dark;
-  --ink-mde-indent-marker-border: #424447;
+.system-ui {
+  font-family: var(--mw-font-ui);
 }
 
-.system-ui {
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    "Open Sans",
-    "Helvetica Neue",
-    sans-serif;
-}
 .noScrollBar::-webkit-scrollbar {
   display: none;
 }

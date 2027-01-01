@@ -26,7 +26,7 @@ const remove = () => {
 
 <template>
   <div
-    class="rounded-sm dark:bg-zinc-800 group bg-zinc-100 hover:bg-zinc-100 flex flex-col px-2 py-2 dark:hover:bg-zinc-700 dark:text-zinc-300 cursor-pointer gap-2"
+    class="rounded-sm bg-mw-elevated group hover:bg-mw-hover flex flex-col px-2 py-2 text-mw-text-secondary cursor-pointer gap-2"
     style="min-width: 0"
     @click="$emit('preview')"
   >
@@ -36,7 +36,7 @@ const remove = () => {
           {{ command.name }}
         </span>
         <div
-          class="flex flex-row items-center gap-1 text-xs font-bold dark:text-zinc-500 text-zinc-400"
+          class="flex flex-row items-center gap-1 text-xs font-bold text-mw-text-muted"
         >
           <span class=""> v{{ command.version }} </span>
           <span>·</span>
@@ -47,30 +47,30 @@ const remove = () => {
       </div>
       <button
         v-if="!added"
-        class="rounded-sm text-xs font-bold px-2 py-[2px] ml-auto bg-zinc-600 text-zinc-50 hover:bg-zinc-500"
+        class="rounded-sm text-xs font-bold px-2 py-[2px] ml-auto bg-mw-accent text-mw-text-on-accent hover:bg-mw-accent-hover"
         @click.stop="addCommunityCommand"
       >
         Add
       </button>
       <button
         v-else
-        class="rounded-sm text-xs font-bold px-2 py-[2px] ml-auto hover:bg-zinc-500 dark:text-zinc-300 dark:hover:text-zinc-50 text-zinc-600 hover:text-zinc-50"
+        class="rounded-sm text-xs font-bold px-2 py-[2px] ml-auto hover:bg-mw-active text-mw-text-secondary hover:text-mw-text"
         @click.stop="remove"
       >
         Remove
       </button>
     </div>
-    <hr class="dark:border-zinc-700" />
-    <span class="text-sm font-medium text-zinc-600 dark:text-zinc-300">
+    <hr class="border-mw-border" />
+    <span class="text-sm font-medium text-mw-text-secondary">
       {{ command.description }}
     </span>
-    <hr class="dark:border-zinc-700" />
+    <hr class="border-mw-border" />
     <div
       class="text-xs font-medium font-mono whitespace-pre overflow-hidden text-ellipsis relative"
     >
       <span>{{ command.script.split("\n").slice(0, 3).join("\n") }}</span>
       <div
-        class="absolute inset-0 pointer-events-none bg-linear-to-b from-transparent dark:to-zinc-800 dark:group-hover:to-zinc-700 to-zinc-100 group-hover:to-zinc-200"
+        class="absolute inset-0 pointer-events-none bg-linear-to-b from-transparent to-mw-elevated group-hover:to-mw-hover"
       ></div>
     </div>
   </div>

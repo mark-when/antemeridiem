@@ -26,7 +26,7 @@ const emit = defineEmits<{ (event: "del"): void; (event: "select"): void }>();
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="h-full w-full group-hover:text-theme-500 dark:group-hover:text-theme-400"
+          class="h-full w-full group-hover:text-mw-accent"
         >
           <rect x="3" y="3" width="18" height="18" rx="2" />
           <rect x="8" y="8" width="8" height="8" rx="1" />
@@ -37,7 +37,7 @@ const emit = defineEmits<{ (event: "del"): void; (event: "select"): void }>();
       </div>
       <div class="ml-auto shrink-0 hidden group-hover:block" v-if="isDeletable">
         <button
-          class="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:text-zinc-800 dark:active:text-zinc-300 dark:text-zinc-400 text-zinc-600 rounded-sm"
+          class="p-1 hover:bg-mw-hover active:text-mw-text text-mw-text-muted rounded-sm"
           @click.stop="emit('del')"
         >
           <svg

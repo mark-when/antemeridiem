@@ -32,7 +32,7 @@ const props = defineProps<{
     width="1em"
     height="1em"
     viewBox="0 0 24 24"
-    class="h-4 w-4 dark:text-slate-400 text-slate-600 shrink-0"
+    class="h-4 w-4 text-mw-text-muted shrink-0"
   >
     <g
       fill="none"

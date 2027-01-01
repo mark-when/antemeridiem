@@ -16,10 +16,10 @@ const isMoving = page.panels.isMoving;
   <div class="flex flex-row items-center justify-center pointer-events-none ml-auto">
     <slot></slot>
     <div
-      class="flex flex-row items-center justify-center dark:bg-zinc-800 pointer-events-auto h-8"
+      class="flex flex-row items-center justify-center bg-mw-primary pointer-events-auto h-8"
     >
       <div
-        class="px-2 py-1 dark:text-zinc-600 text-zinc-300"
+        class="px-2 py-1 text-mw-border-strong"
         :class="{
           'cursor-grab': !isMoving,
           'cursor-grabbing': isMoving,

@@ -82,7 +82,7 @@ const toggleCollapsed = () => {
 <template>
   <div class="flex flex-col gap-1">
     <div
-      class="group flex items-center px-4 py-0.5 text-xs font-semibold dark:text-zinc-400 dark:hover:text-zinc-300 text-zinc-500/90 hover:text-zinc-600 cursor-pointer select-none"
+      class="group flex items-center px-4 py-0.5 text-xs font-semibold text-mw-text-muted hover:text-mw-text cursor-pointer select-none"
       @contextmenu.prevent="emit('root-contextmenu', $event)"
       @click="toggleCollapsed"
     >
@@ -107,13 +107,13 @@ const toggleCollapsed = () => {
       >
         <span
           v-if="!supportsFileObserver"
-          class="text-[10px] uppercase text-zinc-500"
+          class="text-[10px] uppercase text-mw-text-muted"
         >
           Live updates unavailable
         </span>
         <UTooltip text="Refresh" arrow>
           <button
-            class="p-1 rounded-sm dark:hover:bg-zinc-800 hover:bg-zinc-200"
+            class="p-1 rounded-sm hover:bg-mw-hover"
             @click.prevent.stop="emit('refresh')"
             title="Refresh"
           >
@@ -136,7 +136,7 @@ const toggleCollapsed = () => {
         </UTooltip>
         <UTooltip text="Remove" arrow>
           <button
-            class="p-1 rounded-sm dark:hover:bg-zinc-800 hover:bg-zinc-200"
+            class="p-1 rounded-sm hover:bg-mw-hover"
             @click.prevent.stop="emit('remove')"
             title="Remove"
           >
@@ -207,7 +207,7 @@ const toggleCollapsed = () => {
             >{{ item.label }}</span
           ><span v-else
             ><span>{{ item.label.substring(0, item.label.length - 3) }}</span
-            ><span class="dark:text-zinc-500 text-zinc-400">{{
+            ><span class="text-mw-text-muted">{{
               item.label.substring(item.label.length - 3)
             }}</span></span
           ></template

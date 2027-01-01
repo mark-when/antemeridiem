@@ -211,7 +211,7 @@ const onLoaded = () => {
 </script>
 
 <template>
-  <div class="w-full h-full flex flex-col dark:bg-zinc-800">
+  <div class="w-full h-full flex flex-col bg-mw-primary">
     <Picker
       @select="select"
       v-show="visualizations.showingVisualizationsPicker.value"
@@ -219,7 +219,7 @@ const onLoaded = () => {
     </Picker>
     <iframe
       ref="frame"
-      class="w-full h-full dark:border-zinc-700 border-zinc-200"
+      class="w-full h-full border-mw-border"
       v-show="loaded && !visualizations.showingVisualizationsPicker.value"
       allow="web-share; clipboard-read; clipboard-write;"
       :src="url"

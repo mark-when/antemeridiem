@@ -1,6 +1,6 @@
 <template>
   <a
-    class="shrink-0 flex flex-col w-full px-2 py-1 transition-all duration-100 bg-zinc-50 hover:bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 font-medium"
+    class="shrink-0 flex flex-col w-full px-2 py-1 transition-all duration-100 bg-mw-elevated hover:bg-mw-hover text-mw-text-secondary font-medium"
     :href="item.link"
     target="_blank"
   >
@@ -12,7 +12,7 @@
       {{ item.text }}
       →
     </div>
-    <div class="text-zinc-500 ml-10 text-xs" v-if="item.subtext">
+    <div class="text-mw-text-muted ml-10 text-xs" v-if="item.subtext">
       {{ item.subtext }}
     </div>
   </a>

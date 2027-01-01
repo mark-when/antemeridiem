@@ -54,7 +54,7 @@ const openMenu = (event: MouseEvent) => {
   <button
     @click.stop="openMenu"
     aria-label="Sidebar sections"
-    class="p-1 dark:hover:bg-zinc-800 hover:bg-zinc-200 rounded-sm"
+    class="p-1 hover:bg-mw-hover rounded-sm"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"

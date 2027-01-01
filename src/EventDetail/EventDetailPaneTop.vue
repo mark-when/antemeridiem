@@ -170,7 +170,7 @@ const selectNext = () => {
       </div>
     </CommandBarButton>
     <div
-      class="flex-1 text-center text-xs text-zinc-500 dark:text-zinc-400 truncate"
+      class="flex-1 text-center text-xs text-mw-text-muted truncate"
     >
       {{ fileName || "" }}
     </div>

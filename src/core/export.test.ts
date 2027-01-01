@@ -120,11 +120,19 @@ describe("core/export", () => {
     expect(html).toContain('<link rel="icon" href="/custom.svg?v=1&amp;t=2" />');
     expect(html).not.toContain('href="/favicon.ico"');
 
+    // View Protocol v2 theme CSS vars, root attributes, and bootstrap globals
+    expect(html).toContain('<html data-theme="dark" class="dark">');
+    expect(html).toContain("<style data-mw-theme>:root {");
+    expect(html).toContain("--mw-bg-primary: #27272a;");
+    expect(html).toContain("window.__markwhen_initial_theme =");
+    expect(html).toContain("window.__markwhen_initial_document =");
+
     // Injected script appears before module script and has no raw </script> breakout
-    const injectedIndex = html.indexOf("window.__markwhen_initial_state =");
+    const injectedIndex = html.indexOf("window.__markwhen_initial_theme =");
     const moduleIndex = html.indexOf('<script type="module">');
     expect(injectedIndex).toBeGreaterThan(-1);
     expect(injectedIndex).toBeLessThan(moduleIndex);
+    expect(html).toContain("window.__markwhen_initial_state =");
     expect(html).toContain("window.__markwhen_initial_app_state =");
     expect(html).toContain('window.__markwhen_wss_url = "ws://localhost:3001";');
     expect(html).not.toContain("Beware </script>");

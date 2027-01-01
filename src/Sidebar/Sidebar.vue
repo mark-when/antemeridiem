@@ -56,11 +56,12 @@ watch(selected, (s) => {
     <div
       class="flex flex-col h-full"
       id="sidebarPanel"
+      data-mw-region="sidebar"
       v-show="sidebarStore.visible"
     >
       <div
         id="sidebarTop"
-        class="flex flex-row shrink-0 transition-[padding] dark:bg-zinc-900 bg-zinc-100 relative"
+        class="flex flex-row shrink-0 transition-[padding] bg-mw-sidebar relative"
         :style="{
           height: titlebarHeight,
         }"
@@ -75,7 +76,7 @@ watch(selected, (s) => {
         ></DrawerSidebarSpacer>
       </div>
       <div
-        class="flex flex-row text-zinc-600 dark:text-zinc-200 overflow-y-auto items-center grow dark:bg-zinc-900 bg-zinc-100"
+        class="flex flex-row text-mw-text-secondary overflow-y-auto items-center grow bg-mw-sidebar"
         :style="{ marginTop: '-1px' }"
       >
         <SidebarPanel>

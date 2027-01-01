@@ -2,7 +2,7 @@
 
 <template>
   <a
-    class="p-1 gap-1 flex flex-row items-center dark:disabled:text-zinc-600 disabled:text-zinc-400 dark:hover:bg-zinc-600 hover:bg-zinc-200 text-xs"
+    class="p-1 gap-1 flex flex-row items-center disabled:text-mw-text-muted/60 hover:bg-mw-hover text-xs"
   >
     <slot></slot>
   </a>

@@ -24,13 +24,13 @@ export class SeparatorWidget extends WidgetType {
     div.style.height = `${this.height}px`;
     const top = div.appendChild(document.createElement("div"));
     const bottom = div.appendChild(document.createElement("div"));
-    top.classList.add("rounded-b-full", "bg-zinc-600/50");
+    top.classList.add("rounded-b-full", "cm-event-spacer-bar");
     top.style.height = "2px";
-    top.style.marginRight = "calc(max(0px, (100% - 768px) / 2) + 1rem)";
-    top.style.marginLeft = "calc(max(0px, (100% - 768px) / 2))";
-    bottom.classList.add("rounded-t-full", "bg-zinc-600/50", "mt-auto");
-    bottom.style.marginRight = "calc(max(0px, (100% - 768px) / 2) + 1rem)";
-    bottom.style.marginLeft = "calc(max(0px, (100% - 768px) / 2))";
+    top.style.marginRight = "calc(var(--editor-center-inset) + 1rem)";
+    top.style.marginLeft = "var(--editor-center-inset)";
+    bottom.classList.add("rounded-t-full", "cm-event-spacer-bar", "mt-auto");
+    bottom.style.marginRight = "calc(var(--editor-center-inset) + 1rem)";
+    bottom.style.marginLeft = "var(--editor-center-inset)";
     bottom.style.height = "2px";
     return div;
   }

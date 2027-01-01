@@ -1,0 +1,19 @@
+{
+  "id": "example.obsidian-border",
+  "name": "Border",
+  "version": "1.0.0",
+  "apiVersion": "1.0",
+  "author": "Markwhen (inspired by Border for Obsidian by Akifyss)",
+  "description": "Architectural framed-pane workspace theme with a recessed outer canvas and crisp bordered cards emulating Obsidian Border.",
+  "contributions": {
+    "themes": [
+      {
+        "id": "border",
+        "label": "Border",
+        "appearance": "both",
+        "path": "./border.theme.json",
+        "cssPath": "./theme.css"
+      }
+    ]
+  }
+}

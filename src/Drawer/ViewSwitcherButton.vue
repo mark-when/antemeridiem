@@ -23,12 +23,12 @@ const events = canHover.value
 <template>
   <button
     v-on="events"
-    class="p-1 m-1 outline-2 outline-solid disabled:text-zinc-400 dark:disabled:text-zinc-500 relative rounded-sm transition"
+    class="p-1 m-1 outline-2 outline-solid disabled:text-mw-text-muted/60 relative rounded-sm transition"
     :class="
       selected
-        ? 'outline-theme-500 dark:outline-theme-400 text-theme-800 dark:text-theme-100'
+        ? 'outline-mw-accent text-mw-accent'
         : hovering
-        ? 'outline-zinc-300 dark:outline-zinc-600'
+        ? 'outline-mw-border-strong'
         : 'outline-transparent'
     "
   >

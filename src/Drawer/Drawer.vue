@@ -25,7 +25,8 @@ const { drawerStyle } = useChromeLayout();
 
 <template>
   <div
-    class="py-2 md:py-0 text-zinc-500 dark:text-zinc-300 z-10 pointer-events-auto dark:bg-zinc-900 flex flex-row bg-zinc-100 drawer shrink-0 w-full min-w-0"
+    data-mw-region="tabs"
+    class="py-2 md:py-0 text-mw-text-muted z-10 pointer-events-auto bg-mw-tab flex flex-row drawer shrink-0 w-full min-w-0"
     :class="{
       'md:h-10': !!!drawerStyle,
     }"
@@ -47,15 +48,6 @@ button {
 }
 
 @media (display-mode: window-controls-overlay) {
-  .dark .drawer::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    width: 100%;
-    height: 1px;
-    left: 0;
-    background: black;
-  }
   .drawer::before {
     content: "";
     position: absolute;
@@ -63,7 +55,7 @@ button {
     width: 100%;
     height: 1px;
     left: 0;
-    background: white;
+    background: var(--mw-border-default);
   }
   .drawer {
     position: fixed;

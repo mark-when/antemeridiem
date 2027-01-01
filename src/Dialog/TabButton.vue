@@ -4,11 +4,11 @@ const props = defineProps<{ selected: boolean }>();
 
 <template>
   <button
-    class="py-1 px-2 lg:mx-2 rounded-sm flex flex-row items-center snap-start hover:bg-zinc-100 dark:hover:bg-zinc-800"
+    class="py-mw-button-y px-mw-button-x lg:mx-mw-dialog rounded-sm flex flex-row items-center snap-start hover:bg-mw-hover"
     :class="{
-      'text-zinc-600 dark:text-zinc-400 active:text-zinc-800 dark:active:text-zinc-300':
+      'text-mw-text-muted active:text-mw-text':
         !selected,
-      'dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 border-zinc-400 bg-zinc-100':
+      'bg-mw-elevated text-mw-text border-mw-border-strong':
         selected,
     }"
     @click="$emit('click')"

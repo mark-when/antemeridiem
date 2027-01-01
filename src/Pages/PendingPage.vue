@@ -52,13 +52,13 @@ onMounted(() => {
 <template>
   <div
     v-if="pending.error"
-    class="h-full w-full flex flex-col gap-4 items-center justify-center rounded-lg bg-white dark:bg-zinc-800 px-6 text-center"
+    class="h-full w-full flex flex-col gap-4 items-center justify-center rounded-lg bg-mw-primary px-6 text-center"
   >
-    <p role="alert" class="text-sm text-zinc-600 dark:text-zinc-300">
+    <p role="alert" class="text-sm text-mw-text-secondary">
       {{ pending.error.message || "Could not open this document." }}
     </p>
     <button
-      class="px-4 py-2 border rounded text-sm dark:border-zinc-600"
+      class="px-4 py-2 border rounded text-sm border-mw-border"
       @click="pageStore.createNew()"
     >
       New local document
@@ -66,7 +66,7 @@ onMounted(() => {
   </div>
   <EmptyPage v-else-if="!pending.storage"></EmptyPage>
   <div
-    class="h-full w-full flex items-center justify-center overflow-hidden dark:bg-zinc-800 bg-white rounded-lg shadow cursor-pointer"
+    class="h-full w-full flex items-center justify-center overflow-hidden bg-mw-primary rounded-lg shadow cursor-pointer"
     @click="load"
     v-else-if="pending.storage!.type === 'fileHandle'"
   >
@@ -77,11 +77,11 @@ onMounted(() => {
         <FileIcon :type="`fileHandle`" class="w-4 h-4"></FileIcon
         ><span>{{ pending.name }}</span>
       </div>
-      <button class="px-2 py-px border font-sans" @click="load">Open</button>
+      <button class="px-2 py-px border border-mw-border font-sans" @click="load">Open</button>
     </div>
   </div>
   <div
-    class="h-full w-full flex items-center justify-center overflow-hidden dark:bg-zinc-800 bg-white rounded-lg dark:border-zinc-600"
+    class="h-full w-full flex items-center justify-center overflow-hidden bg-mw-primary rounded-lg border-mw-border"
     v-else
   >
     <Spinner class="h-5 w-5"></Spinner>

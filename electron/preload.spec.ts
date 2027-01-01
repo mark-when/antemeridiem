@@ -44,5 +44,15 @@ test("local preload exposes native menus without sync or update capabilities", a
   expect(state.invoke).toHaveBeenCalledWith("cli:install");
   await api.uninstallCliFromPath();
   expect(state.invoke).toHaveBeenCalledWith("cli:uninstall");
+  await api.listThemes();
+  expect(state.invoke).toHaveBeenCalledWith("themes:list");
+  await api.openThemesFolder();
+  expect(state.invoke).toHaveBeenCalledWith("themes:openFolder");
+  await api.listSnippets();
+  expect(state.invoke).toHaveBeenCalledWith("snippets:list");
+  await api.openSnippetsFolder();
+  expect(state.invoke).toHaveBeenCalledWith("snippets:openFolder");
+  await api.isSafeThemeMode();
+  expect(state.invoke).toHaveBeenCalledWith("themes:is-safe-mode");
 });
 

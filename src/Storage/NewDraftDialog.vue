@@ -81,18 +81,18 @@ const close = () => {
   <Dialog v-model="draftsStore.showingDialog">
     <template #header>
       <div
-        class="p-2 pl-4 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold"
+        class="p-mw-dialog pl-mw-dialog-double flex flex-row items-center text-mw-text text-sm font-bold"
       >
         New
       </div></template
     >
-    <form class="w-full flex px-2 pb-2 flex-col" @submit.prevent="save">
+    <form class="w-full flex px-mw-dialog pb-mw-dialog flex-col" @submit.prevent="save">
       <input
         ref="input"
         type="text"
         :placeholder="computedName"
         v-model="name"
-        class="w-full py-1 px-2 outline-hidden rounded-sm dark:bg-zinc-700 font-bold dark:text-white bg-white"
+        class="w-full py-1 px-2 outline-hidden rounded-sm bg-mw-elevated border border-mw-border font-bold text-mw-text"
       />
       <div class="flex flex-row mt-2 gap-1 justify-end">
         <DialogSecondaryButton @click.prevent="close">

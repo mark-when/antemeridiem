@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <hr class="mx-4 dark:border-zinc-800 border-zinc-100" />
+  <hr class="mx-4 border-mw-border-subtle" />
 </template>
 
 <style scoped></style>

@@ -16,10 +16,10 @@ const newPage = () => {
         aria-label="New tab"
         @click="newPage"
         :class="{
-          'dark:hover:bg-zinc-800 hover:bg-zinc-200 hover:border-inherit dark:hover:border-zinc-700 rounded-sm':
+          'hover:bg-mw-hover hover:border-mw-border rounded-sm':
             canHover,
         }"
-        class="text-zinc-500 dark:text-zinc-400 flex items-center justify-center shrink-0 p-1 m-[2px] active:text-zinc-800 dark:active:text-zinc-200"
+        class="text-mw-text-muted flex items-center justify-center shrink-0 p-1 m-[2px] active:text-mw-text"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

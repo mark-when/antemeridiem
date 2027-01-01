@@ -1,0 +1,19 @@
+{
+  "id": "example.obsidian-things",
+  "name": "Things",
+  "version": "1.0.0",
+  "apiVersion": "1.0",
+  "author": "Markwhen (inspired by Things for Obsidian by colineckert)",
+  "description": "Crisp, tactile macOS/iOS-inspired theme with soft pill tabs, azure accents, and gentle card elevation emulating Obsidian Things.",
+  "contributions": {
+    "themes": [
+      {
+        "id": "things",
+        "label": "Things",
+        "appearance": "both",
+        "path": "./things.theme.json",
+        "cssPath": "./theme.css"
+      }
+    ]
+  }
+}

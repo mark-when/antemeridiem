@@ -4,7 +4,7 @@ import ShadowCard from "./ShadowCard.vue";
 
 <template>
   <div
-    class="flex flex-col gap-2 col-span-1 w-full dark:text-zinc-400 text-zinc-500 group"
+    class="flex flex-col gap-2 col-span-1 w-full text-mw-text-muted group"
   >
     <ShadowCard
       ><div class="flex flex-row items-center gap-4 h-10">
@@ -29,20 +29,6 @@ import ShadowCard from "./ShadowCard.vue";
       </div>
       <div class="flex text-sm">Create and edit visualizations with an in-browser editor.</div>
     </ShadowCard>
-    <!-- <div
-      class="flex flex-row items-center transition dark:text-zinc-400 text-zinc-500 px-1"
-    >
-      <span class="text-xs">Template:</span>
-      <select
-        name=""
-        id=""
-        class="ml-auto cursor-pointer transition-all rounded-sm px-1 text-xs dark:group-hover:bg-theme-700 bg-transparent font-medium group-hover:bg-theme-600 group-hover:text-white disabled:text-zinc-400 dark:disabled:text-zinc-500"
-      >
-        <option value="">JSON/Vue</option>
-        <option value="">Timeline/Vue</option>
-        <option value="">Calendar/React</option>
-      </select>
-    </div> -->
   </div>
 </template>
 

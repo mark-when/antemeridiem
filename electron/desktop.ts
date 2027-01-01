@@ -22,6 +22,10 @@ import {
   extractOpenFilePaths,
 } from "./nativeFiles";
 import { createCliPathInstaller } from "./cliPathInstaller";
+import {
+  createDesktopThemeWatcher,
+  type DesktopThemeWatcher,
+} from "./themeDiscovery";
 
 declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
 declare const MAIN_WINDOW_VITE_NAME: string;
@@ -47,6 +51,8 @@ export const startDesktop = (options: {
   let mainWindow: BrowserWindow | null = null;
   let pendingDeepLink: string | null = null;
   let rendererReadyForOpenFiles = false;
+  let themeWatcher: DesktopThemeWatcher | null = null;
+  const isSafeThemeArg = process.argv.includes("--safe-theme");
   const nativeFileRegistry = new AuthorizedNativeFileRegistry();
   const MAX_CUSTOM_DOCK_ICON_BYTES = 2 * 1024 * 1024;
   const CUSTOM_DOCK_ICON_SCALE_FACTOR = 2;
@@ -242,6 +248,7 @@ export const startDesktop = (options: {
       titleBarOverlay: titleBarOverlayOptions(),
       webPreferences: {
         preload: path.join(__dirname, "preload.js"),
+        ...(isSafeThemeArg ? { additionalArguments: ["--safe-theme"] } : {}),
       },
       trafficLightPosition: { x: 20, y: 12 },
     });
@@ -553,6 +560,27 @@ export const startDesktop = (options: {
       void restoreDockIcon();
       registerDeepLinkProtocol();
       createWindow();
+
+      themeWatcher = createDesktopThemeWatcher({
+        userDataPath: app.getPath("userData"),
+        onThemesChanged: (snapshot) => {
+          if (mainWindow && !mainWindow.isDestroyed()) {
+            mainWindow.webContents.send("themes:changed", snapshot);
+          }
+        },
+        onSnippetsChanged: (snapshot) => {
+          if (mainWindow && !mainWindow.isDestroyed()) {
+            mainWindow.webContents.send("snippets:changed", snapshot);
+          }
+        },
+        onError: (error) => {
+          log.warn("theme watcher error", { error });
+        },
+      });
+      void themeWatcher.start().catch((error) => {
+        log.warn("failed to start desktop theme watcher", { error });
+      });
+
       nativeTheme.on("updated", applyWin32TitleBarTheme);
       if (mainWindow) {
         attachPermissionHandlers(mainWindow.webContents.session, "mainWindow");
@@ -594,9 +622,47 @@ export const startDesktop = (options: {
   }
 
   app.on("before-quit", (event) => {
+    void themeWatcher?.close();
     // Squirrel also applies staged updates on normal quit; close the tray first.
     services?.beforeQuit(event);
   });
+
+  const getOrCreateThemeWatcher = () => {
+    if (!themeWatcher) {
+      themeWatcher = createDesktopThemeWatcher({
+        userDataPath: app.getPath("userData"),
+      });
+    }
+    return themeWatcher;
+  };
+
+  ipcMain.handle("themes:list", async () =>
+    getOrCreateThemeWatcher().listThemes(),
+  );
+
+  ipcMain.handle("themes:openFolder", async () => {
+    const watcher = getOrCreateThemeWatcher();
+    await watcher.ensureDirectories();
+    const errorMessage = await shell.openPath(watcher.themesDir);
+    return errorMessage
+      ? { ok: false, path: watcher.themesDir, error: errorMessage }
+      : { ok: true, path: watcher.themesDir };
+  });
+
+  ipcMain.handle("snippets:list", async () =>
+    getOrCreateThemeWatcher().listSnippets(),
+  );
+
+  ipcMain.handle("snippets:openFolder", async () => {
+    const watcher = getOrCreateThemeWatcher();
+    await watcher.ensureDirectories();
+    const errorMessage = await shell.openPath(watcher.snippetsDir);
+    return errorMessage
+      ? { ok: false, path: watcher.snippetsDir, error: errorMessage }
+      : { ok: true, path: watcher.snippetsDir };
+  });
+
+  ipcMain.handle("themes:is-safe-mode", () => isSafeThemeArg);
 
   ipcMain.handle("open-external", async (_event, url: string) => {
     await shell.openExternal(url);

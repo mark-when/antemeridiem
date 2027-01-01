@@ -22,7 +22,7 @@ const hasAny = computed(
 
 <template>
   <div class="flex flex-col" v-if="hasAny">
-    <p class="py-0 px-4 font-medium text-sm text-zinc-400">Recent</p>
+    <p class="py-0 px-4 font-medium text-sm text-mw-text-muted">Recent</p>
     <div class="grid md:grid-cols-2 gap-2 md:gap-4">
       <div class="flex flex-col self-start md:max-h-80" v-if="numDrafts">
         <div class="flex px-4 font-medium py-1 text-sm">Offline</div>

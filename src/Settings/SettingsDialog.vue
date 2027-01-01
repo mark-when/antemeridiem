@@ -60,7 +60,7 @@ const selectedOption = computed(
   >
     <template #header>
       <div
-        class="ml-2 p-2 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold"
+        class="ml-mw-dialog p-mw-dialog flex flex-row items-center text-mw-text text-sm font-bold"
       >
         Settings
       </div></template

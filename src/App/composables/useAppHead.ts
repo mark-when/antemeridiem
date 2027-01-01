@@ -10,8 +10,10 @@ export const useAppHead = () => {
 
   const description = "Create, view, and share markwhen";
 
-  const theme = computed(() =>
-    settings.inferredDarkMode ? "#0b0809" : "#e4e4e7"
+  const theme = computed(
+    () =>
+      settings.resolvedTheme.tokens["bg-secondary"] ||
+      settings.resolvedTheme.tokens["bg-primary"],
   );
 
   useHead({

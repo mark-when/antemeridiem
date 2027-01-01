@@ -67,7 +67,7 @@ const closePage = (pageId: number) => {
 
 <template>
   <div
-    class="shrink-0 flex md:hidden items-center flex-row pl-2 lg:pr-0 pr-2 justify-center grow dark:border-zinc-700"
+    class="shrink-0 flex md:hidden items-center flex-row pl-2 lg:pr-0 pr-2 justify-center grow border-mw-border"
   >
     <div class="flex items-center flex-row gap-1 grow justify-evenly">
       <PanelButton
@@ -98,7 +98,7 @@ const closePage = (pageId: number) => {
         <UDrawer v-model:open="showingDrawer">
           <button
             @click="showingDrawer = true"
-            class="dark:text-zinc-300 text-zinc-600 h-7 w-8 p-0 inline-flex items-center justify-center rounded-sm border-2 border-zinc-600/50 dark:border-zinc-300/50"
+            class="text-mw-text-secondary h-7 w-8 p-0 inline-flex items-center justify-center rounded-sm border-2 border-mw-border-strong"
           >
             <span class="h-5 w-5 font-bold">{{
               pageStore.allPagesOrdered.length
@@ -123,10 +123,10 @@ const closePage = (pageId: number) => {
               </button>
               <div class="flex flex-col gap-2 mb-2">
                 <div
-                  class="flex flex-row mx-2 bg-zinc-100 rounded-lg dark:bg-zinc-700 border-2"
+                  class="flex flex-row mx-2 bg-mw-secondary rounded-lg border-2"
                   :class="
                     pageStore.activePageId === page.id
-                      ? 'border-zinc-400'
+                      ? 'border-mw-border-strong'
                       : 'border-transparent'
                   "
                   v-for="page in pageStore.allPagesOrdered"
@@ -142,7 +142,7 @@ const closePage = (pageId: number) => {
                     {{ pageName(page) }}
                   </button>
                   <button
-                    class="px-3 bg-zinc-100 rounded-lg dark:bg-zinc-700"
+                    class="px-3 bg-mw-secondary rounded-lg"
                     @click="closePage(page.id)"
                   >
                     <svg

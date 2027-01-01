@@ -18,7 +18,7 @@ const collapsed = ref(false);
         >BROWSER (LOCAL/OFFLINE)</span
       ><button
         @click.prevent.stop="draftsStore.showingDialog = true"
-        class="ml-auto p-1 dark:hover:bg-zinc-800 hover:bg-zinc-200 bg-zinc-200/50 dark:bg-zinc-800/50 rounded-sm"
+        class="ml-auto p-1 hover:bg-mw-hover bg-mw-hover/50 rounded-sm"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

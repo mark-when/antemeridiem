@@ -19,7 +19,7 @@ const props = withDefaults(
 <template>
   <transition>
     <div
-      class="text-sm hintRight absolute -right-1 top-0 bottom-0 whitespace-nowrap flex items-center justify-center ml-2 bg-zinc-50 dark:bg-zinc-900 dark:text-theme-200 dark:border-zinc-700 shadow-lg rounded-sm px-2 font-bold text-zinc-600 pointer-events-none border"
+      class="text-sm hintRight absolute -right-1 top-0 bottom-0 whitespace-nowrap flex items-center justify-center ml-2 bg-mw-elevated text-mw-text-secondary border-mw-border shadow-lg rounded-sm px-2 font-bold pointer-events-none border"
       style="transform: translateX(100%)"
       v-if="hovering && hoverPosition === 'right'"
     >
@@ -29,11 +29,11 @@ const props = withDefaults(
       </div>
       <!-- <ShortcutKey :keyboardKey="shortcut" v-if="shortcut" /> -->
       <div
-        class="absolute top-0 bottom-0 -left-[2px] rotate-45 bg-zinc-50 dark:bg-zinc-900 h-1/2 aspect-square translate-y-2/4 rounded-sm"
+        class="absolute top-0 bottom-0 -left-[2px] rotate-45 bg-mw-elevated h-1/2 aspect-square translate-y-2/4 rounded-sm"
       ></div>
     </div>
     <div
-      class="text-sm hintTop absolute -top-1 whitespace-nowrap flex items-center justify-center bg-zinc-50 shadow-lg rounded-sm px-2 font-bold text-theme-900 pointer-events-none"
+      class="text-sm hintTop absolute -top-1 whitespace-nowrap flex items-center justify-center bg-mw-elevated shadow-lg rounded-sm px-2 font-bold text-mw-text pointer-events-none"
       :style="{
         transform: `translateY(-100%)`,
         left: `${left ? left : 2}px`,
@@ -46,7 +46,7 @@ const props = withDefaults(
       </div>
       <!-- <ShortcutKey :keyboardKey="shortcut" v-if="shortcut" /> -->
       <div
-        class="absolute left-0 -bottom-[2px] rotate-45 bg-zinc-50 h-1/2 aspect-square translate-x-2/4 rounded-sm"
+        class="absolute left-0 -bottom-[2px] rotate-45 bg-mw-elevated h-1/2 aspect-square translate-x-2/4 rounded-sm"
       ></div>
     </div>
   </transition>

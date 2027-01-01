@@ -61,7 +61,7 @@ watch(jump.selectedIndex,
   <div
     ref="list"
     v-if="jumpResult.length"
-    class="absolute left-0 right-0 bg-zinc-100 dark:bg-zinc-700 dark:text-zinc-100 rounded-b shadow-lg flex flex-col overflow-y-scroll overflow-x-auto"
+    class="absolute left-0 right-0 bg-mw-elevated text-mw-text border border-mw-border rounded-b shadow-lg flex flex-col overflow-y-scroll overflow-x-auto"
     style="top: 100%; max-height: 700%"
   >
     <JumpResultListItem

@@ -109,46 +109,18 @@ onMounted(() => {
     @touchstart.prevent.stop="scrollStart"
     v-show="shouldShow"
   >
-    <!-- <svg
-      class="h-5 w-5 px-px"
-      focusable="false"
-      aria-hidden="true"
-      viewBox="8 7 8 8"
-      fill="currentColor"
-      :class="{
-        'text-zinc-300 dark:text-zinc-700': !scrollActive,
-        'text-zinc-400 dark:text-zinc-500': scrollActive,
-      }"
-    >
-      <path
-        d="M8.71 12.29 11.3 9.7c.39-.39 1.02-.39 1.41 0l2.59 2.59c.63.63.18 1.71-.71 1.71H9.41c-.89 0-1.33-1.08-.7-1.71"
-      ></path>
-    </svg> -->
+    <!-- scroller chevron up -->
     <div class="grid grid-cols-2">
       <div
         v-for="i in 28"
         class="h-[0.4rem] w-[0.4rem] rounded-full m-[2px] scrollerCircle"
         :class="{
-          'bg-zinc-300 dark:bg-zinc-700': !scrollActive,
-          'bg-zinc-400 dark:bg-zinc-500': scrollActive,
+          'bg-mw-border-strong': !scrollActive,
+          'bg-mw-text-muted': scrollActive,
         }"
       ></div>
     </div>
-    <!-- <svg
-      class="h-5 w-5 px-px"
-      focusable="false"
-      aria-hidden="true"
-      viewBox="8 9 8 8"
-      fill="currentColor"
-      :class="{
-        'text-zinc-300 dark:text-zinc-700': !scrollActive,
-        'text-zinc-400 dark:text-zinc-500': scrollActive,
-      }"
-    >
-      <path
-        d="m8.71 11.71 2.59 2.59c.39.39 1.02.39 1.41 0l2.59-2.59c.63-.63.18-1.71-.71-1.71H9.41c-.89 0-1.33 1.08-.7 1.71"
-      ></path>
-    </svg> -->
+    <!-- scroller chevron down -->
   </div>
 </template>
 

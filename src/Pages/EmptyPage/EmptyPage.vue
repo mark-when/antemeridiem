@@ -81,9 +81,9 @@ const openExampleAcrossPanes = async () => {
 
 <template>
   <OverflowShadowContainer
-    class="overflow-hidden rounded-lg shadow-xs dark:bg-zinc-800 bg-white h-full"
+    class="overflow-hidden rounded-lg shadow-xs bg-mw-primary h-full"
   >
-    <div class="w-full h-full @container dark:border-zinc-600">
+    <div class="w-full h-full @container border-mw-border">
       <div
         class="mx-auto px-2 py-24 gap-4 flex flex-col"
         style="width: min(768px, 100%)"
@@ -91,9 +91,9 @@ const openExampleAcrossPanes = async () => {
         <div class="flex flex-col gap-1 mx-4">
           <div class="flex flex-row items-end gap-2">
             <LogoFlat
-              class="text-zinc-200 p-px h-8 w-8 dark:text-zinc-700"
+              class="text-mw-border-strong p-px h-8 w-8"
             ></LogoFlat>
-            <h1 class="text-4xl font-black text-zinc-200 dark:text-zinc-700">
+            <h1 class="text-4xl font-black text-mw-border-strong">
               {{ productName }}
             </h1>
             <div class="flex"></div>
@@ -104,45 +104,19 @@ const openExampleAcrossPanes = async () => {
         >
           <button
             v-if="productUi.signInDialog && !session?.isSignedIn()"
-            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-theme-600 dark:bg-theme-700 bg-theme-400 border-theme-300 text-zinc-100 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400"
+            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm border-mw-accent-border bg-mw-accent hover:bg-mw-accent-hover text-mw-text-on-accent flex flex-row items-center gap-2 disabled:text-mw-text-muted/60"
             @click="goToAccountSettings"
           >
             Sign in
           </button>
-          <!-- <button
-            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-zinc-600 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400"
-            @click="newShared"
-            :disabled="!canShare"
-          >
-            <svg
-              class="w-5 h-5"
-              focusable="false"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M 16 11 C 17.66 11 18.99 9.66 18.99 8 S 17.66 5 16 5 C 14.34 5 13 6.34 13 8 S 14.34 11 16 11 Z"
-              ></path>
-              <path
-                d="M 8 11 C 9.66 11 10.99 9.66 10.99 8 S 9.66 5 8 5 C 6.34 5 5 6.34 5 8 S 6.34 11 8 11 Z"
-              ></path>
-              <path
-                d="M 8 13 C 5.67 13 1 14.17 1 16.5 V 19 H 15 V 16.5 C 15 14.17 10.33 13 8 13 Z"
-              ></path>
-              <path
-                d="M 16 13 C 15.71 13 15.38 13.02 15.03 13.05 C 16.19 13.89 17 15.02 17 16.5 V 19 H 23 V 16.5 C 23 14.17 18.33 13 16 13 Z"
-              ></path></svg
-            >New shared
-          </button> -->
           <button
-            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-zinc-600 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400 dark:hover:bg-zinc-700/50 hover:bg-zinc-50"
+            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm border-mw-border flex flex-row items-center gap-2 disabled:text-mw-text-muted/60 hover:bg-mw-hover"
             @click="createNew"
           >
             <FileIcon file-type=".mw" />New .mw
           </button>
           <button
-            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-zinc-600 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400 dark:hover:bg-zinc-700/50 hover:bg-zinc-50"
+            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm border-mw-border flex flex-row items-center gap-2 disabled:text-mw-text-muted/60 hover:bg-mw-hover"
             @click="createNewMarkdown"
           >
             <FileIcon file-type=".md" />
@@ -151,14 +125,14 @@ const openExampleAcrossPanes = async () => {
           <!-- <LoadFromUrl></LoadFromUrl> -->
         </div>
         <div
-          class="flex flex-row gap-2 pl-4 overflow-scroll noScrollBar border-t border-zinc-100 dark:border-zinc-700 pt-4 shrink-0"
+          class="flex flex-row gap-2 pl-4 overflow-scroll noScrollBar border-t border-mw-border-subtle pt-4 shrink-0"
         >
           <Links />
         </div>
         <div class="pl-4 flex flex-row overflow-scroll noScrollBar shrink-0">
           <button
             @click="openExampleAcrossPanes"
-            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-zinc-600 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400 dark:hover:bg-zinc-700/50 hover:bg-zinc-50"
+            class="px-4 py-2 border font-medium font-sans shrink-0 text-sm border-mw-border flex flex-row items-center gap-2 disabled:text-mw-text-muted/60 hover:bg-mw-hover"
           >
             <img src="/images/example.png" height="867" width="192" />
             <p>View an example timeline</p>

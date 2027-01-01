@@ -61,10 +61,10 @@ const checked = computed(() => unref(props.menu.checked));
 
 <template>
   <a
-    class="flex flex-row md:py-px py-1 px-2 cursor-default whitespace-nowrap items-center gap-2 relative mx-1 rounded-xs"
+    class="flex flex-row md:py-mw-menu-y py-1 px-mw-menu-x cursor-default whitespace-nowrap items-center gap-2 relative mx-1 rounded-xs"
     :class="{
-      'hover:bg-theme-600 hover:text-zinc-100': !disabled,
-      'text-zinc-400 dark:text-zinc-500': disabled,
+      'hover:bg-mw-accent hover:text-mw-text-on-accent': !disabled,
+      'text-mw-text-muted/60': disabled,
     }"
     @mouseenter="setActive"
     target="_blank"
@@ -87,11 +87,11 @@ const checked = computed(() => unref(props.menu.checked));
   ></a>
   <button
     v-else
-    class="flex flex-row md:py-px py-1 px-2 cursor-default whitespace-nowrap items-center gap-1 relative mx-1 rounded-xs"
+    class="flex flex-row md:py-mw-menu-y py-1 px-mw-menu-x cursor-default whitespace-nowrap items-center gap-1 relative mx-1 rounded-xs"
     :class="{
-      'bg-theme-600 text-zinc-100': isActive,
-      'hover:bg-theme-600 hover:text-zinc-100': !disabled,
-      'text-zinc-400 dark:text-zinc-500': disabled,
+      'bg-mw-accent text-mw-text-on-accent': isActive,
+      'hover:bg-mw-accent hover:text-mw-text-on-accent': !disabled,
+      'text-mw-text-muted/60': disabled,
     }"
     @mouseenter="setActive"
     @click.stop="click"

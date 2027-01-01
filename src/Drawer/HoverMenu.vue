@@ -38,11 +38,7 @@ const allToldHovering = computed(() => selfHover.value || props.hovering);
       }"
       v-if="allToldHovering"
     >
-      <!-- <div
-        class="absolute left-0 -bottom-[2px] rotate-45 bg-theme-600 h-3 aspect-square translate-x-2/4 rounded-sm shadow-xs"
-        style="z-index: -1"
-      ></div> -->
-      <div class="absolute inset-0 bg-zinc-800 border-3 border-theme-600 rounded-sm"></div>
+      <div class="absolute inset-0 bg-mw-elevated border-3 border-mw-accent rounded-sm"></div>
       <div
         class="absolute -inset-2"
         @mouseover="mouseover"

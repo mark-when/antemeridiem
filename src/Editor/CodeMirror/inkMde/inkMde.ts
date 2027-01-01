@@ -399,7 +399,8 @@ export const inkMdeLists = (config: {
         justifyContent: "center",
       },
       ":where(.ink-mde-indent-marker)": {
-        borderLeft: "1px solid var(--ink-mde-indent-marker-border)",
+        borderLeft:
+          "1px solid var(--mw-border-strong, var(--ink-mde-indent-marker-border, #d4d4d8))",
         bottom: "0",
         overflow: "hidden",
         position: "absolute",
@@ -416,7 +417,7 @@ export const inkMdeLists = (config: {
       },
       ":where(.ink-mde-list-marker)": {
         alignItems: "center",
-        color: "#475569",
+        color: "var(--mw-syntax-value, #64748b)",
         display: "inline-flex",
         justifyContent: "center",
         minWidth: "2rem",
@@ -429,7 +430,7 @@ export const inkMdeLists = (config: {
       },
       ":where(.ink-mde-task-list.ink-mde-task-checked)": {
         textDecoration: "line-through",
-        textDecorationColor: "#94a3b8",
+        textDecorationColor: "var(--mw-syntax-muted, #71717a)",
       },
     }),
   ];

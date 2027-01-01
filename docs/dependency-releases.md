@@ -30,8 +30,10 @@ dependencies remain peers so consumers share the same editor state types.
 
 ## Prepare and verify before publishing
 
-From Antemeridiem in the development checkout, after installing dependencies in
-the four sibling source packages:
+Run `npm ci` in the editor, view-client, timeline, calendar and resume source
+packages. Then run the following commands from Antemeridiem.
+Preparation builds view-client before packing the editor and three views.
+It checks that each HTML bundle supports the v2 handshake and theme bootstrap.
 
 ```sh
 npm run prepare:dependency-releases -- /tmp/antemeridiem-releases

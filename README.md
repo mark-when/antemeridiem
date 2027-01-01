@@ -53,7 +53,7 @@ The declared package exports (`application`, `documents`, `services`, `ui`, etc.
 
 `@markwhen/editor` is installed as a built JavaScript library with TypeScript declarations. `@markwhen/timeline`, `@markwhen/resume`, and `@markwhen/calendar` ship prebuilt HTML assets; `npm run prepare:assets:local` copies them into the app for offline use.
 
-Versions are pinned in `package.json` and `package-lock.json`, so normal `npm ci` installs directly from npm without requiring sibling source checkouts. See [docs/dependency-releases.md](docs/dependency-releases.md) for the candidate workflow used when preparing new editor or view releases.
+Asset preparation checks the installed HTML for View Protocol v2 support. If a pinned npm package still uses v1, the monorepo builds the local view client and the affected views, installing their locked tooling if missing. Standalone source checkouts need v2 packages from npm or the [dependency candidate workflow](docs/dependency-releases.md).
 
 ## License
 

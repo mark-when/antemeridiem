@@ -9,7 +9,7 @@ const addToCalendar = () => {
 
 <template>
   <button
-    class="px-3 gap-2 flex flex-row grow items-center dark:disabled:text-zinc-600 disabled:text-zinc-400 dark:hover:bg-zinc-700 hover:bg-zinc-200 h-full"
+    class="px-3 gap-2 flex flex-row grow items-center disabled:text-mw-text-muted/60 hover:bg-mw-hover h-full"
     @click="addToCalendar"
   >
     <svg

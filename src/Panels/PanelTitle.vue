@@ -17,7 +17,7 @@ const title = computed(() => {
 </script>
 <template>
   <span
-    class="max-w-[min(18rem,45vw)] truncate px-1.5 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-300"
+    class="max-w-[min(18rem,45vw)] truncate px-1.5 py-1 text-xs font-medium text-mw-text-secondary"
     >{{ title }}</span
   >
 </template>

@@ -28,11 +28,11 @@ const events = canHover.value
   <button
     v-on="events"
     style="text-overflow: ellipsis; overflow: hidden"
-    class="text-zinc-500  md:py-[0.2rem] md:px-[0.3rem] p-2 rounded-lg md:rounded-sm dark:border-zinc-700 text-center justify-center flex flex-row gap-1 shrink-0 items-center disabled:text-zinc-400 dark:disabled:text-zinc-500 relative dark:ring-zinc-600 ring-zinc-400"
+    class="text-mw-text-muted md:py-[0.2rem] md:px-[0.3rem] p-2 rounded-lg md:rounded-sm border-mw-border text-center justify-center flex flex-row gap-1 shrink-0 items-center disabled:text-mw-text-muted/60 relative ring-mw-ring"
     :class="{
-      'dark:bg-zinc-700/75 bg-zinc-50 dark:text-zinc-200': selected,
-      'bg-zinc-100 dark:bg-zinc-800': hovering && !selected,
-      'dark:text-zinc-400': !selected,
+      'bg-mw-elevated text-mw-text': selected,
+      'bg-mw-hover': hovering && !selected,
+      'text-mw-text-muted': !selected,
     }"
   >
     <slot></slot>

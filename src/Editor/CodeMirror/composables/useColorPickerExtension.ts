@@ -7,16 +7,16 @@ import {
   ViewUpdate,
 } from "@codemirror/view";
 import { ColorPickerWidget } from "../utilities/ColorPickerWidget";
-import type { Range, Timeline } from "@markwhen/parser";
-import { parseResult } from "./markwhenField";
+import { RangeType, type Range, type Timeline } from "@markwhen/parser";
+import { StateEffect } from "@codemirror/state";
+import { watch, type Ref } from "vue";
+import { markwhenField, parseResult } from "./markwhenField";
 import { set } from "../utilities/header";
-import {
-  colorMapAndRangesFromMarkwhen,
-  type ColorMap,
-} from "@/Pages/composables/useColors";
-import { markwhenField } from "./markwhenField";
+import type { ColorMap } from "@/core/colorMap";
 
-export const useColorPickerExtension = () => {
+export const tagColorsChanged = StateEffect.define<void>();
+
+export const useColorPickerExtension = (colorMap: Ref<ColorMap>) => {
   const doneChoosingColor = (e: MouseEvent | TouchEvent) => {
     // codeMirrorStore.setChoosingColor(false);
     document.removeEventListener("mousedown", doneChoosingColor);
@@ -44,21 +44,35 @@ export const useColorPickerExtension = () => {
   const colorPickerExtension = ViewPlugin.fromClass(
     class ColorPickerPlugin implements PluginValue {
       ranges: Range[] = [];
-      colorIndex = 0;
-      colorMap: ColorMap = {};
+      private readonly stopWatchingColors: () => void;
 
       constructor(editorView: EditorView) {
         const mw = editorView.state.field(markwhenField);
         this.setRangesFromMarkwhen(mw);
+        // The page updates its shared map after parsing and on theme changes.
+        // Refresh just the mounted editor, without changing or reparsing text.
+        this.stopWatchingColors = watch(
+          () => colorMap.value.default,
+          (colors, previous) => {
+            if (
+              Object.keys(previous).length === Object.keys(colors).length &&
+              Object.entries(colors).every(([tag, color]) => previous[tag] === color)
+            ) {
+              return;
+            }
+            editorView.dispatch({ effects: tagColorsChanged.of() });
+          },
+        );
+      }
+
+      destroy() {
+        this.stopWatchingColors();
       }
 
       setRangesFromMarkwhen(mw: Timeline) {
-        this.colorIndex = 0;
-        const [unused, ranges, _] = colorMapAndRangesFromMarkwhen(
-          mw,
-          this.colorIndex
+        this.ranges = (mw.ranges ?? []).filter(
+          (r) => r.type === RangeType.Tag && r.content?.tag,
         );
-        this.ranges = ranges;
       }
 
       update(viewUpdate: ViewUpdate): void {
@@ -82,8 +96,11 @@ export const useColorPickerExtension = () => {
     {
       decorations(p) {
         const ranges = p.ranges
-          .map((r) => {
-            const asHex = rgbStringToHex(r.content.color);
+          .flatMap((r) => {
+            // The shared map already accounts for frontmatter and the active palette.
+            const color = colorMap.value.default?.[r.content.tag];
+            if (!color) return [];
+            const asHex = rgbStringToHex(color);
             const widget = Decoration.widget({
               widget: new ColorPickerWidget(asHex, r.content.tag),
               side: 0,

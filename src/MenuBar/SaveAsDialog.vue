@@ -95,18 +95,18 @@ const reset = () => {
   <Dialog v-model="dialogShowing">
     <template #header>
       <div
-        class="px-4 py-2 flex flex-row items-center dark:text-white text-zinc-800 font-bold text-sm"
+        class="px-mw-dialog-double py-mw-dialog flex flex-row items-center text-mw-text font-bold text-sm"
       >
         Save as
       </div></template
     >
-    <form class="w-full flex px-2 pb-2 flex-col" @submit.prevent="save">
+    <form class="w-full flex px-mw-dialog pb-mw-dialog flex-col" @submit.prevent="save">
       <input
         ref="input"
         type="text"
         placeholder="Name"
         v-model="name"
-        class="w-full py-1 px-2 outline-hidden rounded-sm dark:bg-zinc-700 font-bold dark:text-white bg-white"
+        class="w-full py-1 px-2 outline-hidden rounded-sm bg-mw-elevated border border-mw-border font-bold text-mw-text"
         required
       />
       <div class="flex flex-row mt-2 gap-1 justify-end">

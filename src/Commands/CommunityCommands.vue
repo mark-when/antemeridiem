@@ -38,7 +38,7 @@ const fork = () => {
 <template>
   <div class="flex flex-col gap-1">
     <a
-      class="font-bold dark:text-zinc-100 mx-4 hover:underline flex items-center gap-1 text-sm"
+      class="font-bold text-mw-text mx-4 hover:underline flex items-center gap-1 text-sm"
       href="https://github.com/mark-when/commands"
       target="_blank"
       >Community Commands

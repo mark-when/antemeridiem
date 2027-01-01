@@ -52,7 +52,7 @@ const isFirst = computed(() => {
   <div
     role="region"
     :aria-label="`Document pane ${i + 1}`"
-    class="flex flex-col w-full h-full flex-1 min-w-0 dark:border-l-zinc-950 border-l-zinc-200 border-t-transparent"
+    class="flex flex-col w-full h-full flex-1 min-w-0 border-l-mw-border border-t-transparent"
     @mousedown="mouseDown"
   >
     <div
@@ -92,7 +92,7 @@ const isFirst = computed(() => {
     >
       <template v-if="i === 0" #left>
         <div
-          class="flex"
+          class="flex shrink-0"
           v-if="isWco"
           style="transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1)"
           :style="paneLeftReservationStyle"

@@ -5,6 +5,8 @@ import { contextBridge, ipcRenderer } from "electron";
 declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
 import type {
   DesktopElectronAPI,
+  DesktopSnippetsSnapshot,
+  DesktopThemesSnapshot,
   ElectronContextMenuOptions,
   ElectronMenuTemplateItem,
   NativeOpenFileDescriptor,
@@ -13,10 +15,14 @@ import type {
 export const exposeDesktopApi = <T extends Partial<DesktopElectronAPI>>(
   contributions: T = {} as T,
 ) => {
+  const safeTheme =
+    Array.isArray(process.argv) && process.argv.includes("--safe-theme");
+
   contextBridge.exposeInMainWorld("envVars", {
     isElectron: true,
     isElectronDev: !!MAIN_WINDOW_VITE_DEV_SERVER_URL,
     platform: process.platform,
+    safeTheme,
   });
 
   contextBridge.exposeInMainWorld("electronAPI", {
@@ -75,6 +81,25 @@ export const exposeDesktopApi = <T extends Partial<DesktopElectronAPI>>(
       ipcRenderer.on("context-menu-action", listener);
       return () => ipcRenderer.removeListener("context-menu-action", listener);
     },
+    listThemes: () => ipcRenderer.invoke("themes:list"),
+    openThemesFolder: () => ipcRenderer.invoke("themes:openFolder"),
+    onThemesChanged: (callback: (snapshot: DesktopThemesSnapshot) => void) => {
+      const listener = (_event: unknown, snapshot: DesktopThemesSnapshot) =>
+        callback(snapshot);
+      ipcRenderer.on("themes:changed", listener);
+      return () => ipcRenderer.removeListener("themes:changed", listener);
+    },
+    listSnippets: () => ipcRenderer.invoke("snippets:list"),
+    openSnippetsFolder: () => ipcRenderer.invoke("snippets:openFolder"),
+    onSnippetsChanged: (
+      callback: (snapshot: DesktopSnippetsSnapshot) => void,
+    ) => {
+      const listener = (_event: unknown, snapshot: DesktopSnippetsSnapshot) =>
+        callback(snapshot);
+      ipcRenderer.on("snippets:changed", listener);
+      return () => ipcRenderer.removeListener("snippets:changed", listener);
+    },
+    isSafeThemeMode: () => ipcRenderer.invoke("themes:is-safe-mode"),
     ...contributions,
   });
 };

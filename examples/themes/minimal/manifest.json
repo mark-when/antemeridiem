@@ -1,0 +1,19 @@
+{
+  "id": "example.obsidian-minimal",
+  "name": "Minimal",
+  "version": "1.0.0",
+  "apiVersion": "1.0",
+  "author": "Markwhen (inspired by Minimal by kepano)",
+  "description": "Distraction-free, hairline-bordered utilitarian theme emulating Obsidian Minimal in light and dark variants.",
+  "contributions": {
+    "themes": [
+      {
+        "id": "minimal",
+        "label": "Minimal",
+        "appearance": "both",
+        "path": "./minimal.theme.json",
+        "cssPath": "./theme.css"
+      }
+    ]
+  }
+}

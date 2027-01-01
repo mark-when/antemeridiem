@@ -1,6 +1,6 @@
 <template>
   <button
-    class="rounded-sm flex flex-row items-center px-2 py-1 dark:hover:bg-theme-600 dark:bg-theme-700 bg-theme-600 text-zinc-100 dark:text-zinc-100 font-bold hover:bg-theme-700 text-sm"
+    class="rounded-sm flex flex-row items-center px-mw-button-x py-mw-button-y bg-mw-accent text-mw-text-on-accent font-bold hover:bg-mw-accent-hover text-sm"
     role="submit"
   >
     <slot></slot>

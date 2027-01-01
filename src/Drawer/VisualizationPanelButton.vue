@@ -70,7 +70,7 @@ const showPicker = () => {
     </div>
     <button
       @click.stop="showPicker"
-      class="hidden md:block rounded-sm hover:bg-zinc-200 dark:hover:bg-zinc-700"
+      class="hidden md:block rounded-sm hover:bg-mw-hover"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

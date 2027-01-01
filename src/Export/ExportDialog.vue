@@ -7,6 +7,7 @@ import { FileHandleStorage, inferFileType } from "@/Storage/Storager";
 import { PendingPage } from "@/Pages/src/Page";
 import { usePageStore } from "@/Pages/pageStore";
 import { useSettingsStore } from "@/Settings/settingsStore";
+import { storageKey } from "@/Storage/storageKey";
 import { fileSave } from "browser-fs-access";
 import { productUi } from "@/ProductPackages/productComposition";
 import { parse } from "@markwhen/parser";
@@ -154,23 +155,27 @@ const exportAsHtml = async (viewId: BundledViewId) => {
     const rawText = codeMirror.currentText();
     const parsed = parse(rawText);
     const baseName = getExportBaseName();
+    const rawTransformed = toRaw(transform.transformedEvents.value);
+    const rawColorMap = toRaw(colorMap.value);
     const html = renderSelfContainedHtml(
       templateHtml,
       {
         markwhenState: {
           rawText,
           parsed,
-          transformed: toRaw(transform.transformedEvents.value),
+          transformed: rawTransformed,
         },
         appState: {
           isDark: settingsStore.inferredDarkMode,
-          colorMap: toRaw(colorMap.value),
+          colorMap: rawColorMap,
         },
       },
       {
         title:
           (typeof parsed.header?.title === "string" && parsed.header.title) ||
           baseName,
+        theme: settingsStore.viewThemePayload,
+        documentKey: storageKey(page.storage),
       },
     );
     await fileSave(new Blob([html], { type: "text/html;charset=utf-8" }), {
@@ -260,7 +265,7 @@ const exportAsIcal = async () => {
     class="md:max-w-72"
     ><template #header>
       <div
-        class="ml-2 p-2 flex flex-row items-center dark:text-white text-zinc-800 text-sm font-bold w-full"
+        class="ml-mw-dialog p-mw-dialog flex flex-row items-center text-mw-text text-sm font-bold w-full"
       >
         {{ productUi.exportOptions ? "Share & Export" : "Export" }}
       </div></template
@@ -271,9 +276,9 @@ const exportAsIcal = async () => {
     >
       <component :is="productUi.exportOptions" v-if="productUi.exportOptions" />
       <!-- <ExportToImage /> -->
-      <div class="flex flex-col px-2">
+      <div class="flex flex-col px-mw-dialog">
         <button
-          class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
+          class="flex flex-row items-center gap-2 rounded-sm px-2 bg-mw-dialog hover:bg-mw-hover text-mw-text font-medium disabled:text-mw-text-muted py-2"
           @click="copyToClipboard"
         >
           <svg
@@ -292,7 +297,7 @@ const exportAsIcal = async () => {
           >Copy text to clipboard
         </button>
         <button
-          class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
+          class="flex flex-row items-center gap-2 rounded-sm px-2 bg-mw-dialog hover:bg-mw-hover text-mw-text font-medium disabled:text-mw-text-muted py-2"
           @click="saveToFile"
         >
           <svg
@@ -310,10 +315,10 @@ const exportAsIcal = async () => {
 
         <template v-if="isMarkwhen">
           <div
-            class="mt-2 pt-2 border-t border-zinc-200 dark:border-zinc-800 flex flex-col"
+            class="mt-2 pt-2 border-t border-mw-border flex flex-col"
           >
             <div
-              class="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400"
+              class="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-mw-text-muted"
             >
               Export as HTML
             </div>
@@ -321,7 +326,7 @@ const exportAsIcal = async () => {
               v-for="view in htmlViews"
               :key="view.id"
               :disabled="exportingKey !== null"
-              class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
+              class="flex flex-row items-center gap-2 rounded-sm px-2 bg-mw-dialog hover:bg-mw-hover text-mw-text font-medium disabled:text-mw-text-muted py-2"
               @click="exportAsHtml(view.id)"
             >
               <svg
@@ -347,11 +352,11 @@ const exportAsIcal = async () => {
           </div>
 
           <div
-            class="mt-2 pt-2 border-t border-zinc-200 dark:border-zinc-800 flex flex-col"
+            class="mt-2 pt-2 border-t border-mw-border flex flex-col"
           >
             <button
               :disabled="exportingKey !== null"
-              class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
+              class="flex flex-row items-center gap-2 rounded-sm px-2 bg-mw-dialog hover:bg-mw-hover text-mw-text font-medium disabled:text-mw-text-muted py-2"
               @click="exportAsJson"
             >
               <svg
@@ -372,7 +377,7 @@ const exportAsIcal = async () => {
             </button>
             <button
               :disabled="exportingKey !== null"
-              class="flex flex-row items-center gap-2 rounded-sm px-2 dark:bg-zinc-950 dark:hover:bg-zinc-800 dark:text-white font-medium hover:bg-zinc-100 bg-white disabled:text-zinc-400 dark:disabled:text-zinc-500 py-2"
+              class="flex flex-row items-center gap-2 rounded-sm px-2 bg-mw-dialog hover:bg-mw-hover text-mw-text font-medium disabled:text-mw-text-muted py-2"
               @click="exportAsIcal"
             >
               <svg
@@ -397,7 +402,7 @@ const exportAsIcal = async () => {
         <p
           v-if="exportError"
           role="alert"
-          class="mt-2 px-2 py-1.5 text-xs rounded-sm bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300"
+          class="mt-2 px-2 py-1.5 text-xs rounded-sm bg-mw-error-bg text-mw-error"
         >
           {{ exportError }}
         </p>

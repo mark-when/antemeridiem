@@ -124,7 +124,7 @@ const positionStyle = computed<StyleValue>(() => {
     class="bg-transparent"
   >
     <div
-      class="flex dark:bg-zinc-950 bg-white text-zinc-600 font-semibold rounded p-1 border border-zinc-300 dark:border-zinc-700 text-sm shadow-sm flex-col dark:text-zinc-200 mb-1 mx-1 system-ui"
+      class="flex bg-mw-elevated text-mw-text-secondary font-semibold rounded p-1 border border-mw-border text-sm shadow-sm flex-col mb-1 mx-1 system-ui"
     >
       <slot></slot>
     </div>

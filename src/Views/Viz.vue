@@ -161,7 +161,7 @@ const screenshots = computed(() =>
 </script>
 
 <template>
-  <div class="flex flex-col gap-2 w-full dark:text-zinc-400 text-zinc-500">
+  <div class="flex flex-col gap-2 w-full text-mw-text-muted">
     <ShadowCard
       v-bind="$attrs"
       v-if="viz"
@@ -176,7 +176,7 @@ const screenshots = computed(() =>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
-            class="h-8 w-8 shrink-0 group-hover:text-theme-500 dark:group-hover:text-theme-400"
+            class="h-8 w-8 shrink-0 group-hover:text-mw-accent"
           >
             <path
               fill="none"
@@ -188,7 +188,7 @@ const screenshots = computed(() =>
             ></path>
           </svg>
           <div class="flex flex-col col-start-2">
-            <div class="">{{ viz.name }}</div>
+            <div class="text-mw-text">{{ viz.name }}</div>
             <div class="flex flex-row gap-1 text-xs">
               <span>{{ host }}</span>
               ·
@@ -201,7 +201,7 @@ const screenshots = computed(() =>
           v-if="isDeletable"
         >
           <button
-            class="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:text-zinc-800 dark:active:text-zinc-300 dark:text-zinc-400 text-zinc-600 rounded-sm"
+            class="p-1 hover:bg-mw-hover active:text-mw-text text-mw-text-muted rounded-sm"
             @click.stop="del"
           >
             <svg
@@ -223,7 +223,7 @@ const screenshots = computed(() =>
         <a
           v-if="viz.repo"
           :href="viz.repo"
-          class="text-xs flex flex-row items-center hover:underline gap-1"
+          class="text-xs flex flex-row items-center hover:underline gap-1 text-mw-text-secondary"
           @click.prevent.stop="goToRepo"
           ><span
             ><svg

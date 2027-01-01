@@ -60,7 +60,7 @@ const importIcalFile = async () => {
     <div class="flex flex-row flex-wrap gap-2">
       <button
         @click="openFile"
-        class="border-2 dark:border-zinc-700 flex flex-row items-center md:px-2 md:py-0 px-1 rounded-sm bg-zinc-50 hover:bg-zinc-100 transition dark:bg-zinc-800 tagButton font-bold text-sm lg:text-base dark:hover:bg-zinc-900"
+        class="border-2 border-mw-border flex flex-row items-center md:px-2 md:py-0 px-1 rounded-sm bg-mw-elevated hover:bg-mw-hover transition tagButton font-bold text-sm lg:text-base"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -76,7 +76,7 @@ const importIcalFile = async () => {
       </button>
       <button
         @click="importIcalFile"
-        class="border-2 dark:border-zinc-700 flex flex-row items-center md:px-2 md:py-0 px-1 rounded-sm bg-zinc-50 hover:bg-zinc-100 transition dark:bg-zinc-800 tagButton font-bold text-sm lg:text-base dark:hover:bg-zinc-900"
+        class="border-2 border-mw-border flex flex-row items-center md:px-2 md:py-0 px-1 rounded-sm bg-mw-elevated hover:bg-mw-hover transition tagButton font-bold text-sm lg:text-base"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

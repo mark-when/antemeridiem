@@ -35,7 +35,7 @@ const click = () => {
 <template>
   <button
     @click="click"
-    class="h-6 flex flex-row items-center rounded-sm hover:bg-zinc-300 transition dark:border-zinc-900 dark:hover:bg-zinc-600 dark:hover:text-zinc-100 px-1 text-sm lg:text-base font-bold relative"
+    class="h-6 flex flex-row items-center rounded-sm hover:bg-mw-hover transition border-mw-border hover:text-mw-text px-1 text-sm lg:text-base font-bold relative"
     v-on="events"
   >
     <slot></slot>

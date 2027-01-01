@@ -97,7 +97,7 @@ export class ImportWidget extends WidgetType {
     div.style.height = "10px";
     div.style.width = "10px";
     div.dataset.path = this.path;
-    div.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-full h-full" width="40" height="40" viewBox="0 0 24 24" stroke="red" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    div.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-full h-full" width="40" height="40" viewBox="0 0 24 24" stroke="var(--mw-status-error, #dc2626)" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
     <path d="M18 6l-12 12" stroke-width="4"></path>
     <path d="M6 6l12 12" stroke-width="4"></path>

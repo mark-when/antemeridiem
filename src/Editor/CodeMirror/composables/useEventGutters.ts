@@ -16,6 +16,7 @@ import {
   type ViewUpdate,
 } from "@codemirror/view";
 import { hoveringPathEffect } from "./hoveringPath";
+import { tagColorsChanged } from "./useColorPickerExtension";
 import { useHoverExtension } from "./useHoverExtension";
 import { iter, type Timeline } from "@markwhen/parser";
 import { type Ref } from "vue";
@@ -174,20 +175,16 @@ function setColor(
     if (color) {
       e.style.backgroundColor = `rgb(${color})`;
     } else {
-      e.classList.add("dark:bg-zinc-500", "bg-zinc-400");
+      e.classList.add("cm-gutter-marker-default");
     }
   } else {
     if (color) {
       e.style.backgroundColor = `rgba(${color}, ${muted ? 0.5 : 1})`;
     } else {
       if (muted) {
-        e.classList.add(
-          "dark:bg-zinc-500/50",
-          "bg-zinc-400/50",
-          "rounded-full",
-        );
+        e.classList.add("cm-gutter-marker-muted", "rounded-full");
       } else {
-        e.classList.add("dark:bg-zinc-500", "bg-zinc-400");
+        e.classList.add("cm-gutter-marker-default");
       }
     }
   }
@@ -225,7 +222,7 @@ class MwGutterMarker extends GutterMarker {
     const { primary, hasFold, folded, color, end, muted, foldOnly } = this.opts;
     const container = document.createElement("div");
     container.className =
-      "flex flex-row items-center justify-end h-full text-zinc-400 dark:text-zinc-500";
+      "flex flex-row items-center justify-end h-full cm-gutter-marker-container";
     const buttonHolder = document.createElement("div");
     buttonHolder.classList.add(
       "flex",
@@ -317,7 +314,10 @@ export const useEventGutters = (
       return undefined;
     },
     update(activeEvents, transaction) {
-      if (!transaction.selection) {
+      if (
+        !transaction.selection &&
+        !transaction.effects.some((effect) => effect.is(tagColorsChanged))
+      ) {
         if (activeEvents && transaction.docChanged) {
           return {
             ...activeEvents,
@@ -527,6 +527,7 @@ export const useEventGutters = (
           if (
             effect.is(hoveringPathEffect) ||
             effect.is(hoverGutterEffect) ||
+            effect.is(tagColorsChanged) ||
             effect.is(parseResult) ||
             effect.is(foldEffect) ||
             effect.is(unfoldEffect)

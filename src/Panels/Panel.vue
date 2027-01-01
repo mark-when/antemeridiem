@@ -98,10 +98,10 @@ const split = () => page.split();
     }"
   >
     <div
-      class="flex flex-col @container bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-200"
+      class="flex flex-col @container bg-mw-primary text-mw-text-secondary"
       :style="`width: ${width === 'auto' ? '100%' : width}`"
     >
-      <div class="w-full flex flex-row dark:text-zinc-400 text-zinc-500 px-2">
+      <div class="w-full flex flex-row text-mw-text-muted px-2">
         <div
           class="overflow-scroll flex flex-row noScrollBar transition grow py-1 h-8"
         >

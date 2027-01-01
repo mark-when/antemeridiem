@@ -10,7 +10,7 @@ import OverflowShadowContainer from "@/Storage/OverflowShadowContainer.vue";
       inner-div-classes="noScrollBar snap-x snap-mandatory lg:snap-y ml-2 lg:ml-0"
     >
       <div
-        class="flex flex-row lg:flex-col font-bold dark:border-zinc-900 noScrollBar gap-1"
+        class="flex flex-row lg:flex-col font-bold border-mw-border noScrollBar gap-1"
       >
         <slot name="tabs" />
       </div>

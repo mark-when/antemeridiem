@@ -50,11 +50,11 @@ const formattedValue = (value: any): string => {
     :class="['properties-table', { 'nested-table': nested }]"
     v-if="properties && Object.keys(properties).length > 0"
   >
-    <table class="w-full border-collapse text-xs text-zinc-500 dark:text-zinc-400 px-3">
+    <table class="w-full border-collapse text-xs text-mw-text-muted px-3">
       <tbody>
         <template v-for="(value, key) in properties" :key="key">
           <tr
-            class="property-row border-t dark:border-zinc-700 border-zinc-200"
+            class="property-row border-t border-mw-border"
             :class="{
               'cursor-pointer':
                 isObject(value) || (isArray(value) && value.length > 0),
@@ -68,7 +68,7 @@ const formattedValue = (value: any): string => {
             </td>
             <td class="py-1 align-top">
               <template v-if="isObject(value) || isArray(value)">
-                <span class="text-zinc-500 dark:text-zinc-400">{{
+                <span class="text-mw-text-muted">{{
                   formattedValue(value)
                 }}</span>
               </template>
@@ -97,7 +97,7 @@ const formattedValue = (value: any): string => {
       </tbody>
     </table>
   </div>
-  <div v-else-if="nested" class="text-zinc-500 dark:text-zinc-400 pl-3 py-1">
+  <div v-else-if="nested" class="text-mw-text-muted pl-3 py-1">
     Empty object
   </div>
 </template>

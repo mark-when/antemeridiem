@@ -33,7 +33,7 @@ const switchView = () => {
 </script>
 
 <template>
-  <Panel :name="'editor'">
+  <Panel :name="'editor'" data-mw-region="editor">
     <template #right>
       <UTooltip v-if="supportsPreview" arrow :text="switchTooltip">
         <command-bar-button :aria-label="switchTooltip" @click="switchView">
@@ -55,7 +55,7 @@ const switchView = () => {
       </UTooltip>
     </template>
     <div
-      class="w-full dark:bg-zinc-800 h-full flex flex-col relative overflow-auto noScrollBar"
+      class="w-full bg-mw-primary h-full flex flex-col relative overflow-auto noScrollBar"
       ref="codemirrorScrollElement"
     >
       <component :is="productUi.editorOverlay" v-if="hasEditorOverlay && productUi.editorOverlay" class="grow" />

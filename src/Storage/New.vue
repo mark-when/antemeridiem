@@ -15,7 +15,7 @@ const canShare = computed(() => {
   <div class="flex flex-col pl-3 gap-2">
     <div class="flex">
       <button
-        class="border-2 dark:border-zinc-700 flex flex-row gap-2 items-center md:px-2 md:py-0 px-1 rounded-sm bg-zinc-50 hover:bg-zinc-100 transition dark:bg-zinc-800 tagButton font-bold text-sm lg:text-base dark:hover:bg-zinc-900"
+        class="border-2 border-mw-border flex flex-row gap-2 items-center md:px-2 md:py-0 px-1 rounded-sm bg-mw-elevated hover:bg-mw-hover transition tagButton font-bold text-sm lg:text-base"
         @click="draftsStore.showingDialog = true"
       >
         <svg
@@ -34,7 +34,7 @@ const canShare = computed(() => {
     </div>
     <div class="flex" v-if="productUi.shareDialog">
       <button
-        class="border-2 dark:border-zinc-700 flex flex-row gap-2 items-center md:px-2 md:py-0 px-1 rounded-sm bg-zinc-50 hover:bg-zinc-100 transition dark:bg-zinc-800 tagButton font-bold text-sm lg:text-base dark:hover:bg-zinc-900 disabled:text-zinc-400"
+        class="border-2 border-mw-border flex flex-row gap-2 items-center md:px-2 md:py-0 px-1 rounded-sm bg-mw-elevated hover:bg-mw-hover transition tagButton font-bold text-sm lg:text-base disabled:text-mw-text-muted/60"
         @click="showShare = true"
         :disabled="!canShare"
       >

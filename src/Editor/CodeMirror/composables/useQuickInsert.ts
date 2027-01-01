@@ -33,7 +33,7 @@ export class InlineQuickInsertWidget extends WidgetType {
   toDOM(view: EditorView): HTMLElement {
     const container = document.createElement("div");
     container.style.display = "flex";
-    container.style.marginLeft = `calc(max(0px, (100% - 768px) / 2))`;
+    container.style.marginLeft = `var(--editor-center-inset)`;
     container.style.padding = `0 2px 0 6px`;
     container.className = "quickInsertContainer";
     container.dataset.toInsert = this.timeText;

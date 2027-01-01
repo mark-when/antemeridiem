@@ -675,10 +675,10 @@ export const inkMdeCodeBlockRenderer = (
     // Widget wrapper
     ".cm-codeblock-widget": {
       margin: "0rem 0",
-      borderRadius: "0.5rem",
-      border: "1px solid rgba(0, 0, 0, 0.1)",
+      borderRadius: "var(--mw-radius-lg, 0.5rem)",
+      border: "1px solid var(--mw-border-default, #e4e4e7)",
       overflow: "hidden",
-      backgroundColor: "rgba(0, 0, 0, 0.02)",
+      backgroundColor: "var(--mw-bg-elevated, #fafafa)",
     },
     // Header with toggle button
     ".cm-codeblock-header": {
@@ -686,13 +686,13 @@ export const inkMdeCodeBlockRenderer = (
       alignItems: "center",
       justifyContent: "space-between",
       padding: "0.375rem 0.75rem",
-      backgroundColor: "rgba(0, 0, 0, 0.04)",
-      borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
+      backgroundColor: "var(--mw-bg-secondary, #f4f4f5)",
+      borderBottom: "1px solid var(--mw-border-default, #e4e4e7)",
       fontSize: "0.75rem",
     },
     ".cm-codeblock-lang": {
-      fontFamily: "ui-monospace, monospace",
-      color: "#6b7280",
+      fontFamily: "var(--mw-font-mono, ui-monospace, monospace)",
+      color: "var(--mw-text-muted, #71717a)",
       fontWeight: "500",
       textTransform: "uppercase",
       letterSpacing: "0.025em",
@@ -703,17 +703,17 @@ export const inkMdeCodeBlockRenderer = (
       gap: "0.375rem",
       padding: "0.25rem 0.5rem",
       border: "none",
-      borderRadius: "0.25rem",
+      borderRadius: "var(--mw-radius-sm, 0.25rem)",
       backgroundColor: "transparent",
-      color: "#6b7280",
+      color: "var(--mw-text-muted, #71717a)",
       cursor: "pointer",
       fontSize: "0.75rem",
       fontFamily: "inherit",
       transition: "background-color 0.15s, color 0.15s",
     },
     ".cm-codeblock-toggle:hover": {
-      backgroundColor: "rgba(0, 0, 0, 0.08)",
-      color: "#374151",
+      backgroundColor: "var(--mw-bg-hover, #e4e4e7)",
+      color: "var(--mw-text-primary, #18181b)",
     },
     ".cm-codeblock-toggle-label": {
       display: "none",
@@ -729,15 +729,15 @@ export const inkMdeCodeBlockRenderer = (
       overflow: "auto",
     },
     ".cm-codeblock-loading": {
-      color: "#6b7280",
+      color: "var(--mw-text-muted, #71717a)",
       fontStyle: "italic",
       fontSize: "0.875rem",
     },
     ".cm-codeblock-render-error": {
-      color: "#dc2626",
+      color: "var(--mw-status-error, #dc2626)",
       fontSize: "0.875rem",
       whiteSpace: "pre-wrap",
-      fontFamily: "ui-monospace, monospace",
+      fontFamily: "var(--mw-font-mono, ui-monospace, monospace)",
     },
     // Mermaid specific
     ".cm-mermaid-container": {
@@ -758,7 +758,8 @@ export const inkMdeCodeBlockRenderer = (
       padding: "0.75rem 1rem",
       fontSize: "0.75rem",
       lineHeight: "1.4",
-      fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+      fontFamily:
+        "var(--mw-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace)",
       whiteSpace: "pre-wrap",
       wordBreak: "break-word",
       maxHeight: "400px",
@@ -775,28 +776,6 @@ export const inkMdeCodeBlockRenderer = (
       minHeight: "300px",
       border: "none",
       borderRadius: "0 0 0.375rem 0.375rem",
-    },
-    // Dark mode styles
-    "&.dark .cm-codeblock-widget, .dark & .cm-codeblock-widget": {
-      backgroundColor: "rgba(255, 255, 255, 0.03)",
-      borderColor: "rgba(255, 255, 255, 0.1)",
-    },
-    "&.dark .cm-codeblock-header, .dark & .cm-codeblock-header": {
-      backgroundColor: "rgba(255, 255, 255, 0.05)",
-      borderBottomColor: "rgba(255, 255, 255, 0.08)",
-    },
-    "&.dark .cm-codeblock-lang, .dark & .cm-codeblock-lang": {
-      color: "#9ca3af",
-    },
-    "&.dark .cm-codeblock-toggle, .dark & .cm-codeblock-toggle": {
-      color: "#9ca3af",
-    },
-    "&.dark .cm-codeblock-toggle:hover, .dark & .cm-codeblock-toggle:hover": {
-      backgroundColor: "rgba(255, 255, 255, 0.1)",
-      color: "#d1d5db",
-    },
-    "&.dark .cm-codeblock-loading, .dark & .cm-codeblock-loading": {
-      color: "#9ca3af",
     },
   });
 

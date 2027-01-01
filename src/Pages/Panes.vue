@@ -125,7 +125,7 @@ onBeforeUnmount(() => stopResize());
       @mousedown.prevent="startResize(i, $event)"
       @touchstart.prevent="startResize(i, $event)"
     >
-      <div class="w-1 h-full transition group-hover:bg-theme-400"></div>
+      <div class="w-1 h-full transition group-hover:bg-mw-accent"></div>
     </div>
   </div>
   <EmptyPage

@@ -27,7 +27,7 @@ const scan = () => visualizations.scan();
 </script>
 
 <template>
-  <div class="flex flex-col dark:text-zinc-400 text-zinc-500 gap-2">
+  <div class="flex flex-col text-mw-text-muted gap-2">
     <ShadowCard>
       <span>Add view by url</span>
       <form @submit.prevent="add" class="flex flex-col gap-1">

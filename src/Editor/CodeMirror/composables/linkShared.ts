@@ -5,7 +5,7 @@ import {
 } from "@/Search/useFileSearch";
 import { openFileByKey } from "@/Search/openFile";
 
-const linkSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="height: 1ch; width: 1ch; min-height: 12px; min-width: 12px;" class="text-blue-600 dark:text-blue-300">
+const linkSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="height: 1ch; width: 1ch; min-height: 12px; min-width: 12px; color: var(--mw-syntax-link, #2563eb);" class="cm-link-icon">
 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14">
 </path>
 </svg>`;

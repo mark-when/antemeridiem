@@ -16,7 +16,7 @@ const { isStandalone } = useWindowChrome();
       :key="paneId"
       class="flex flex-col w-full h-full flex-1"
       :class="{
-        'border-l dark:border-zinc-700 border-zinc-300': i > 0,
+        'border-l border-mw-border': i > 0,
       }"
       @mousedown="pageStore.setActivePane(paneId)"
     >

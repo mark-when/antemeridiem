@@ -41,7 +41,10 @@ const baseHighlight = HighlightStyle.define([
   { tag: t.link, textDecoration: "underline" },
   { tag: t.emphasis, fontStyle: "italic" },
   { tag: t.strong, fontWeight: "700" },
-  { tag: t.monospace, backgroundColor: "#f1f5f9" },
+  {
+    tag: t.monospace,
+    backgroundColor: "var(--mw-syntax-code-bg, rgba(228, 228, 231, 0.6))",
+  },
 ]);
 
 type InkMdeOptions = {

@@ -8,8 +8,8 @@ const emit = defineEmits<{ (event: "update:modelValue", v: boolean): void }>();
     @click="emit('update:modelValue', !modelValue)"
     class="flex flex-col items-center justify-center px-px border-transparent border-2 rounded-sm"
     :class="{
-      'bg-zinc-200 text-zinc-700': modelValue,
-      'text-zinc-600 bg-transparent': !modelValue,
+      'bg-mw-hover text-mw-text': modelValue,
+      'text-mw-text-secondary bg-transparent': !modelValue,
     }"
   >
     <svg

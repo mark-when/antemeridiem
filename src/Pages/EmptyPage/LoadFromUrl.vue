@@ -23,7 +23,7 @@ const submit = () => {
 
 <template>
   <div
-    class="px-4 py-2 border font-medium font-sans shrink-0 text-sm dark:border-zinc-600 flex flex-row items-center gap-2 dark:disabled:text-zinc-500 disabled:text-zinc-400"
+    class="px-4 py-2 border font-medium font-sans shrink-0 text-sm border-mw-border flex flex-row items-center gap-2 disabled:text-mw-text-muted/60"
   >
     <span class="">Load from url:</span>
     <form
@@ -33,7 +33,7 @@ const submit = () => {
     >
       <input
         type="text"
-        class="dark:bg-zinc-900 rounded-sm px-1"
+        class="bg-mw-secondary text-mw-text rounded-sm px-1"
         placeholder="markwhen.com/..."
         v-model="url"
       />

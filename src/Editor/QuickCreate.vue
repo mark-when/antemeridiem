@@ -143,7 +143,7 @@ const createEvent = (when: FromNow, duration: QuickDurationAmount) => {
 <template>
   <div class="flex flex-col rounded-sm inline-flex group">
     <div
-      class="flex flex-row items-center group-hover:text-zinc-500 dark:group-hover:text-zinc-400 gap-1 text-zinc-400"
+      class="flex flex-row items-center group-hover:text-mw-text-secondary gap-1 text-mw-text-muted"
     >
       <QuickCreateButton @click="yesterday">
         <svg
@@ -193,7 +193,7 @@ const createEvent = (when: FromNow, duration: QuickDurationAmount) => {
           ></path></svg
       ></QuickCreateButton>
     </div>
-    <div class="flex flex-row text-zinc-500 dark:text-zinc-400">
+    <div class="flex flex-row text-mw-text-muted">
       <QuickDuration v-model="duration"></QuickDuration>
     </div>
   </div>

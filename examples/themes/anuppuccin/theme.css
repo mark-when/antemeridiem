@@ -1,0 +1,75 @@
+/* AnuPpuccin (Obsidian Benchmark) — vibrant Markdown headings, callout quotes, soft card polish */
+
+[data-mw-region="sidebar"] {
+  background-color: var(--mw-sidebar-bg);
+  border-right: 1px solid var(--mw-border-subtle);
+}
+
+[data-mw-region="right-sidebar"] {
+  background-color: var(--mw-sidebar-bg);
+  border-left: 1px solid var(--mw-border-subtle);
+}
+
+[data-mw-region="tabs"] {
+  background-color: var(--mw-tab-bg);
+  border-bottom: 1px solid var(--mw-border-subtle);
+}
+
+[data-mw-region="tabs"] [data-mw-tab] {
+  border-radius: var(--mw-radius-md);
+}
+
+[data-mw-region="tabs"] [data-mw-tab][data-mw-active="true"] {
+  background-color: var(--mw-tab-active-bg);
+  color: var(--mw-accent);
+  box-shadow: var(--mw-shadow-sm);
+}
+
+[data-mw-region="toolbar"] {
+  background-color: var(--mw-toolbar-bg);
+  border-bottom: 1px solid var(--mw-border-subtle);
+}
+
+[data-mw-region="editor"],
+[data-mw-region="view"] {
+  border-radius: var(--mw-radius-lg);
+  box-shadow: var(--mw-shadow-sm);
+}
+
+[data-mw-region="editor"] .markdown-preview__body h1,
+[data-mw-region="view"] .markdown-preview__body h1 {
+  color: var(--mw-syntax-heading);
+  border-bottom: 1px solid var(--mw-border-default);
+  padding-bottom: 0.25rem;
+}
+
+[data-mw-region="editor"] .markdown-preview__body h2,
+[data-mw-region="view"] .markdown-preview__body h2 {
+  color: var(--mw-accent);
+}
+
+[data-mw-region="editor"] .markdown-preview__body h3,
+[data-mw-region="view"] .markdown-preview__body h3 {
+  color: var(--mw-syntax-tag);
+}
+
+[data-mw-region="editor"] .markdown-preview__body blockquote,
+[data-mw-region="view"] .markdown-preview__body blockquote {
+  background-color: var(--mw-accent-subtle);
+  border-left: 3px solid var(--mw-syntax-blockquote-border);
+  border-radius: 0 var(--mw-radius-md) var(--mw-radius-md) 0;
+  padding: 0.5rem 0.875rem;
+}
+
+[data-mw-region="editor"] .markdown-preview__body code,
+[data-mw-region="view"] .markdown-preview__body code {
+  background-color: var(--mw-syntax-code-bg);
+  border-radius: var(--mw-radius-sm);
+}
+
+[data-mw-region="dialog"]:not([data-mw-protected]) {
+  background-color: var(--mw-dialog-bg);
+  border: 1px solid var(--mw-accent-border);
+  border-radius: var(--mw-radius-lg);
+  box-shadow: var(--mw-shadow-md);
+}

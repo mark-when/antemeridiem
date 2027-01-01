@@ -24,11 +24,11 @@ const refresh = () => draftsStore.refreshDrafts();
   <div class="flex flex-col">
     <div class="pb-1" v-for="day in days">
       <div
-        class="sticky top-0 z-10 px-2 py-1 mb-1 text-sm dark:bg-zinc-800 bg-zinc-50 flex flex-row"
+        class="sticky top-0 z-10 px-2 py-1 mb-1 text-sm bg-mw-elevated flex flex-row"
       >
-        <span class="text-zinc-400">{{ titleForGroup(day) }}</span>
+        <span class="text-mw-text-muted">{{ titleForGroup(day) }}</span>
         <button
-          class="hover:underline text-xs dark:text-zinc-400 text-zinc-500 ml-auto"
+          class="hover:underline text-xs text-mw-text-muted ml-auto"
           @click="delDay(day)"
         >
           Delete {{ titleForGroup(day) === "Other" ? "" : "day" }}

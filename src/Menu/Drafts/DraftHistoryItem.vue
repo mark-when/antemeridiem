@@ -63,10 +63,10 @@ watch(copied, (val, oldVal) => {
   <div class="flex flex-col">
     <div class="flex flex-row pb-2">
       <div
-        class="flex flex-col w-full group border-l border-transparent px-2 hover:border-zinc-500 dark:hover:border-zinc-400"
+        class="flex flex-col w-full group border-l border-transparent px-2 hover:border-mw-border-strong"
       >
         <button
-          class="lg:hover:underline lg:hover:bg-zinc-100 lg:dark:hover:bg-zinc-900 flex flex-row text-zinc-800 dark:text-zinc-200 lg:hover:text-black lg:dark:hover:text-zinc-100"
+          class="lg:hover:underline lg:hover:bg-mw-hover flex flex-row text-mw-text lg:hover:text-mw-text"
           @click="restore"
         >
           <!-- <div class="text-sm">{{ summary }}</div> -->
@@ -78,20 +78,20 @@ watch(copied, (val, oldVal) => {
           </div>
           <div
             title="Number of letters"
-            class="ml-auto text-xs flex flex-row items-center dark:text-zinc-400 text-zinc-500"
+            class="ml-auto text-xs flex flex-row items-center text-mw-text-muted"
           >
             {{ props.draft.rawString.length }} chars
           </div>
         </button>
         <div class="flex">
           <button
-            class="hover:underline text-xs ml-auto mr-2 text-transparent dark:group-hover:text-zinc-400 group-hover:text-zinc-500"
+            class="hover:underline text-xs ml-auto mr-2 text-transparent group-hover:text-mw-text-muted"
             @click="copy"
           >
             {{ copied === "idle" ? "Copy" : "Copied to clipboard" }}
           </button>
           <button
-            class="hover:underline text-xs text-transparent dark:group-hover:text-red-400 group-hover:text-red-500"
+            class="hover:underline text-xs text-transparent group-hover:text-mw-error"
             @click="del"
           >
             Delete

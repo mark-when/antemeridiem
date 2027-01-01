@@ -55,7 +55,7 @@ const goToEditor = () => {
       <div class="flex flex-col gap-4">
         <div class="flex">
           <button
-            class="flex flex-row items-center gap-2 px-4 py-2 p-4 shadow-xs hover:shadow-sm dark:hover:bg-zinc-950 dark:hover:border-theme-500 dark:bg-zinc-900 dark:border-zinc-800 bg-zinc-100 hover:bg-zinc-50 hover:border-theme-800 border cursor-pointer"
+            class="flex flex-row items-center gap-2 px-4 py-2 p-4 shadow-xs hover:shadow-sm hover:bg-mw-hover hover:border-mw-accent bg-mw-secondary border-mw-border border cursor-pointer"
             @click="goToEditor"
           >
             <svg
@@ -80,10 +80,10 @@ const goToEditor = () => {
           </button>
           <div class="flex flex-col w-full">
             <div
-              class="flex-1 border-b ml-4 mr-6 border-r border-zinc-400 relative"
+              class="flex-1 border-b ml-4 mr-6 border-r border-mw-border-strong relative"
             >
               <div
-                class="w-2 h-2 border-t border-r border-zinc-400 absolute right-[-0.5px] -top-[px]"
+                class="w-2 h-2 border-t border-r border-mw-border-strong absolute right-[-0.5px] -top-[px]"
                 style="transform: rotate(-45deg); transform-origin: top right"
               ></div>
             </div>

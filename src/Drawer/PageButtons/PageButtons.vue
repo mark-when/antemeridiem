@@ -57,25 +57,18 @@ const computedStyle = computed<StyleValue>(() => {
   return style;
 });
 
-const computedClass = computed(() => {
-  const wco = "pt-[0.275rem]";
-  if (isFirst.value) {
-    return wco + " " + (sidebarStore.visible ? "pl-6" : "pl-3");
-  }
-  return wco + " " + "pl-6";
-});
-
 const isFirst = computed(() => pageStore.paneOrder.indexOf(props.paneId) === 0);
 </script>
 
 <template>
   <div
-    class="hidden md:flex flex-1 min-w-0 flex-row items-center noScrollBar gap-0.25"
-    :class="computedClass"
+    class="tabRow hidden md:flex flex-1 min-w-0 flex-row items-center noScrollBar"
+    :class="{ collapsed: isFirst && !sidebarStore.visible }"
     :style="computedStyle"
   >
     <div
       v-if="!isWco && isFirst"
+      class="shrink-0"
       style="transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1)"
       :style="{
         width: sidebarStore.visible ? 0 : leftSidebarToggleReservedWidth,
@@ -109,9 +102,22 @@ const isFirst = computed(() => pageStore.paneOrder.indexOf(props.paneId) === 0);
       <div class="w-px shrink-0 h-1/2" :class="dividerClass(page, i)"></div>
     </template>
     <NewPageButton></NewPageButton>
-    <div class="grow bg-zinc-200 dark:bg-zinc-950"></div>
+    <div class="grow bg-mw-tab"></div>
   </div>
   <PanelButtons></PanelButtons>
 </template>
 
-<style scoped></style>
+<style scoped>
+.tabRow {
+  gap: clamp(0px, var(--mw-tab-gap), 1rem);
+  --row-top: clamp(0px, var(--mw-tab-row-padding-top), 0.5rem);
+  /* Reserve the label line, borders and bottom margin in short title bars. */
+  --tab-padding-limit: calc((var(--titlebar-height) - var(--row-top) - 1.25rem - 4px) / 2);
+  --tab-padding: clamp(0px, var(--mw-tab-padding-y), min(0.5rem, var(--tab-padding-limit)));
+  padding-top: var(--row-top);
+  padding-left: clamp(0px, var(--mw-tab-row-padding-left), 4rem);
+}
+.tabRow.collapsed {
+  padding-left: clamp(0px, var(--mw-tab-row-padding-left-collapsed), 4rem);
+}
+</style>
